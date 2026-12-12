@@ -118,6 +118,21 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwee
 .bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:99px;box-shadow:0 10px 30px #0003;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;margin-bottom:env(safe-area-inset-bottom)}
 .bar .btn{min-height:46px;padding:0 8px;font-size:15px}
 @media(min-width:761px){.bar{display:none}body{padding-bottom:0}}
+
+/* meniu rapid + buton sus */
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:inherit;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:22px;height:2.5px;border-radius:2px;background:currentColor;transition:.2s}
+.burger.on span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}.burger.on span:nth-child(2){opacity:0}.burger.on span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media(max-width:760px){.burger{display:flex}}
+.quick{display:flex;flex-direction:column;padding:6px 18px 14px}
+.quick[hidden]{display:none}
+.quick a{text-decoration:none;padding:13px 6px;font-weight:600;font-size:17px}
+.totop{position:fixed;right:16px;bottom:24px;z-index:25;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:760px){.totop{bottom:calc(86px + env(safe-area-inset-bottom))}}
+.burger:focus-visible,.totop:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.quick{border-top:1px solid var(--line)}.quick a{border-bottom:1px solid var(--line)}.quick a:last-child{border:0;color:var(--acc)}
+.totop{background:var(--acc);color:#fff;box-shadow:0 8px 22px #0003}
 </style>
 
 </head>
@@ -173,7 +188,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwee
 <section class="res" id="rezervari"><div class="w">
   <div>
     <h2>Rezervă o masă</h2>
-    <p>Fără avans. Trimiți cererea, iar noi te confirmăm prin email sau SMS cât mai repede.</p>
+    <p>Fără avans. Trimiți cererea, iar noi vom confirma prin email sau SMS cât mai repede.</p>
     <ol class="steps">
       <li>Alegi data, ora și câte persoane sunteți</li>
       <li>Primim cererea instant pe telefon</li>
@@ -315,5 +330,8 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
 });
 }
 </script>
+<script src="/assets/config.js"></script>
+<script src="/assets/pub.js" defer></script>
+<script src="/assets/ui.js" defer></script>
 </body>
 </html>

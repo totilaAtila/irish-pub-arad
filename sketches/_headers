@@ -1,0 +1,13 @@
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: DENY
+  Referrer-Policy: same-origin
+
+/admin/sw.js
+  Cache-Control: no-cache
+
+/admin/app.js
+  Cache-Control: no-cache
+
+/assets/*
+  Cache-Control: public, max-age=300
