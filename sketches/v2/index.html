@@ -6,8 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Irish Pub Arad – schiță site v2</title>
 <meta name="claude:search" content="Schiță de site pentru un pub irlandez din Arad: prezentare cu poze, program, meniu cu prețuri, gramaje și alergeni, evenimente, formular de rezervare și buton de livrare. Design luminos și modern, alb cu accent portocaliu, gândit întâi pentru telefon. Prototip de website de restaurant / bar.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Archivo+Narrow:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts/v2.css">
 <style>
 :root{color-scheme:light dark;--acc:#ff5a1f;--sage:light-dark(#dfe8de,#1d2a22);--bg:light-dark(#fbfbf8,#111312);--card:light-dark(#fff,#191c1a);--ink:light-dark(#121212,#f2f2ee);--mut:light-dark(#6b6b66,#a3a6a0);--line:light-dark(#e8e7e1,#2a2d2a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -90,6 +89,8 @@ label.f{grid-column:1/-1}
 input,select,textarea{font:16px Archivo;min-height:50px;padding:10px 14px;border-radius:14px;border:0;background:var(--sage);color:var(--ink);width:100%}
 textarea{min-height:84px;resize:vertical}
 form .btn{grid-column:1/-1}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.4}
+label.chk input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;padding:0;accent-color:var(--acc,var(--g))}
 .ok{grid-column:1/-1;background:var(--sage);border-radius:14px;padding:14px;display:none}
 .steps{display:grid;gap:14px;margin-top:22px;padding:0;list-style:none;counter-reset:s}
 .steps li{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:center}
@@ -115,6 +116,8 @@ form .btn{grid-column:1/-1}
 @media(max-width:760px){.ct .w{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);color:var(--mut);padding:28px 0;font-size:14px}
 footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer .legal-id{font-size:12px;opacity:.85}footer mark{background:#ffe9a8;color:#3d2c00;border-radius:3px;padding:0 3px}
+footer .anpc a.sal{display:block;margin-top:8px}footer .anpc img{width:180px;height:auto;display:block;border-radius:8px}
 .bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:99px;box-shadow:0 10px 30px #0003;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;margin-bottom:env(safe-area-inset-bottom)}
 .bar .btn{min-height:46px;padding:0 8px;font-size:15px}
 @media(min-width:761px){.bar{display:none}body{padding-bottom:0}}
@@ -211,6 +214,7 @@ input::-webkit-date-and-time-value{text-align:left}
     <label>Telefon<input id="fph" type="tel" autocomplete="tel" required placeholder="07xx xxx xxx"></label>
     <label>Email<input id="fe" type="email" autocomplete="email" placeholder="opțional"></label>
     <label class="f">Mențiuni<textarea id="fm" placeholder="Ex: zi de naștere, scaun pentru copil"></textarea></label>
+    <label class="f chk"><input type="checkbox" id="fa" required> <span>Am citit <a href="/termeni/" target="_blank">termenii și politica de confidențialitate</a> și sunt de acord ca datele mele să fie folosite pentru rezervare.</span></label>
     <button class="btn gold" type="submit">Trimite cererea</button>
     <div class="ok" id="ok" role="status"></div>
   </form>
@@ -239,8 +243,9 @@ input::-webkit-date-and-time-value{text-align:left}
 </div></section>
 
 <footer><div class="w">
-  <div>© The Irish PUBlic House, Arad</div>
-  <div><a href="https://www.facebook.com/irishpubarad" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/irish_pub_arad/" target="_blank" rel="noopener">Instagram</a></div>
+  <div>© The Irish PUBlic House, Arad<br><small class="legal-id"><mark>DE COMPLETAT: firma</mark> · CUI <mark>…</mark> · <mark>J02/…</mark></small></div>
+  <div><a href="https://www.facebook.com/irishpubarad" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/irish_pub_arad/" target="_blank" rel="noopener">Instagram</a> · <a href="/termeni/">Termeni și confidențialitate</a></div>
+  <div class="anpc"><a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a> · Telefonul Consumatorilor 021 9551<a class="sal" href="https://reclamatiisal.anpc.ro" target="_blank" rel="noopener"><img src="/assets/img/anpc-sal.webp" alt="ANPC — Soluționarea alternativă a litigiilor" width="250" height="63" loading="lazy"></a></div>
   <div>Schiță de lucru v2, decembrie 2026</div>
 </div></footer>
 
@@ -337,7 +342,7 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
 }
 </script>
 <script src="/assets/config.js"></script>
-<script src="/assets/pub.js" defer></script>
+<script src="/assets/pub.js?v=gdpr1" defer></script>
 <script src="/assets/ui.js" defer></script>
 </body>
 </html>

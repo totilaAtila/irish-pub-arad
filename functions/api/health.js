@@ -1,6 +1,7 @@
-// GET /api/health — ce e configurat pe server (fără a arăta secretele). Folosit și ca keep-alive.
+// GET /api/health — ce e configurat pe server (fără a arăta secretele). Folosit și ca keep-alive și pentru ștergerea datelor vechi.
 import { withConfig } from '../../lib/config.js'
 import { mailConfigured } from '../../lib/mail.js'
+import { applyRetention } from '../../lib/retention.js'
 
 export async function onRequestGet({ env: rawEnv }) {
   const env = withConfig(rawEnv)
@@ -13,7 +14,9 @@ export async function onRequestGet({ env: rawEnv }) {
     })
     db = r.ok
   } catch {}
-  return new Response(JSON.stringify({ db, secretKey: !!env.SUPABASE_SECRET_KEY, mail: mailConfigured(env) }), {
+  // ștergerea automată a datelor vechi (politica de confidențialitate)
+  const retention = await applyRetention(env).catch((e) => { console.error(e); return { error: true } })
+  return new Response(JSON.stringify({ db, retention, secretKey: !!env.SUPABASE_SECRET_KEY, mail: mailConfigured(env) }), {
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
   })
 }

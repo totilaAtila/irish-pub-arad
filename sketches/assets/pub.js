@@ -164,9 +164,10 @@
       const data = {
         date: fd.value, time: ft.value, persons: fp.value, zone: $('fz')?.value,
         name: $('fn').value.trim(), phone: $('fph').value.trim(), email: $('fe')?.value.trim(), note: $('fm')?.value.trim(),
-        website: $('fweb').value,
+        website: $('fweb').value, agree: !!$('fa')?.checked,
       }
       if (!data.name || !data.phone) { ok.textContent = 'Completează numele și telefonul.'; return }
+      if ($('fa') && !data.agree) { ok.textContent = 'Bifează acordul pentru folosirea datelor (vezi termenii și politica de confidențialitate).'; $('fa').focus(); return }
       if (!data.time) { ok.textContent = 'În ziua aleasă suntem închiși. Alege altă zi.'; return }
       btn.disabled = true
       const label = btn.textContent
@@ -178,7 +179,7 @@
         const d = new Date(data.date + 'T12:00:00Z').toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long' })
         ok.textContent = `Mulțumim, ${data.name}! Am primit cererea pentru ${data.persons} ${data.persons === '1' ? 'persoană' : 'persoane'}, ${d}, ora ${data.time}. ` +
           (data.email ? 'Îți trimitem confirmarea pe email.' : 'Te sunăm sau îți scriem pe telefon pentru confirmare.')
-        f.querySelectorAll('#fn,#fph,#fe,#fm').forEach((x) => { x.value = '' })
+        f.querySelectorAll('#fn,#fph,#fe,#fm').forEach((x) => { x.value = '' }); if ($('fa')) $('fa').checked = false
       } catch (err) {
         ok.textContent = `${err.message} Dacă problema persistă, sună-ne la ${C.phone}.`
       } finally {
