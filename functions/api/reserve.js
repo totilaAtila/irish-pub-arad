@@ -5,6 +5,7 @@ import { checkSlot, nowLocal, fmtDate } from '../../lib/time.js'
 import { sendPush } from '../../lib/webpush.js'
 import { sendMail, mailConfigured } from '../../lib/mail.js'
 import { receivedEmail } from '../../lib/emails.js'
+import { applyRetention } from '../../lib/retention.js'
 
 const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max)
 
@@ -13,6 +14,9 @@ export const onRequestPost = handle(async ({ request, env: rawEnv, waitUntil }) 
   let b
   try { b = await request.json() } catch { throw httpError(400, 'Cerere invalidă') }
   if (b.website) return json({ ok: true }) // capcană anti-roboți: câmpul ascuns trebuie să fie gol
+
+  // acordul pentru prelucrarea datelor (bifa din formular) e obligatoriu și verificat aici, nu doar în browser
+  if (b.agree !== true) throw httpError(400, 'Bifează acordul pentru folosirea datelor (vezi termenii și politica de confidențialitate).')
 
   const name = clean(b.name, 80)
   const phone = clean(b.phone, 30).replace(/[^\d+]/g, '')
@@ -69,6 +73,7 @@ export const onRequestPost = handle(async ({ request, env: rawEnv, waitUntil }) 
       url: `/admin/#rezervari/${day}`,
     }),
     email && mailConfigured(env) ? sendMail(env, { to: email, ...receivedEmail(r) }) : null,
+    applyRetention(env),
   ]).then((rs) => rs.forEach((x) => x.status === 'rejected' && console.error(x.reason))))
 
   return json({ ok: true, id: r.id, emailed: !!(email && mailConfigured(env)) })
