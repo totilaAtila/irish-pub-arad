@@ -36,6 +36,8 @@ create table if not exists public.settings (
   updated_at           timestamptz not null default now()
 );
 insert into public.settings (id) values (1) on conflict do nothing;
+-- texte pentru mesajele WhatsApp/SMS către client (editabile din admin → Program); {} = textele implicite
+alter table public.settings add column if not exists templates jsonb not null default '{}';
 
 create table if not exists public.closed_days (
   day    date primary key,

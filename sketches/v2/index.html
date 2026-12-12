@@ -133,6 +133,12 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwee
 .burger:focus-visible,.totop:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .quick{border-top:1px solid var(--line)}.quick a{border-bottom:1px solid var(--line)}.quick a:last-child{border:0;color:var(--acc)}
 .totop{background:var(--acc);color:#fff;box-shadow:0 8px 22px #0003}
+
+/* iOS: câmpurile nu ies din formular */
+form>*{min-width:0}
+input,select,textarea{min-width:0;max-width:100%}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block}
+input::-webkit-date-and-time-value{text-align:left}
 </style>
 
 </head>

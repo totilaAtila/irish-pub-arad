@@ -97,7 +97,7 @@ form .btn{grid-column:1/-1}
 .steps{display:grid;gap:12px;margin-top:20px;padding:0;list-style:none;counter-reset:s}
 .steps li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center}
 .steps li::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700}
-@media(max-width:760px){.res .w{grid-template-columns:1fr}form{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.res .w{grid-template-columns:1fr}form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* delivery */
 .del{background:#ff8000;color:#fff;padding:36px 0}
 .del .w{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
@@ -135,6 +135,12 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwee
 .burger:focus-visible,.totop:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .quick{background:var(--g);border-top:1px solid #ffffff22}.quick a{border-bottom:1px solid #ffffff1a}.quick a:last-child{border:0;color:var(--gold)}
 .totop{background:var(--gold);color:#13241c;box-shadow:0 6px 18px #0004}
+
+/* iOS: câmpurile nu ies din formular */
+form>*{min-width:0}
+input,select,textarea{min-width:0;max-width:100%}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block}
+input::-webkit-date-and-time-value{text-align:left}
 </style>
 </head>
 <body>

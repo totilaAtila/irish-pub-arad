@@ -233,7 +233,7 @@ function resCard(r) {
     <div class="t">${hhmm(r.time)}${showDay ? `<small>${esc(relDay(r.day))}</small>` : ''}</div>
     <div>
       <div class="row"><span class="nm grow">${esc(r.name)}</span><span class="pill ${r.status}">${STATUS[r.status]}</span></div>
-      <div><b>${r.persons} pers.</b>${r.zone && r.zone !== 'Oriunde' ? ` · ${esc(r.zone)}` : ''} · <a href="tel:${esc(phoneIntl)}">${esc(r.phone)}</a>${r.email ? ` · <span class="small mut">${esc(r.email)}</span>` : ''}</div>
+      <div><b>${r.persons} pers.</b>${r.zone && r.zone !== 'Oriunde' ? ` · ${esc(r.zone)}` : ''} · <a href="tel:${esc(phoneIntl)}">${esc(r.phone)}</a>${r.email ? ` · <span class="small mut">${esc(r.email)}</span>` : ' · <span class="noemail">fără email</span>'}</div>
       ${r.note ? `<div class="small" style="margin-top:3px">📝 ${esc(r.note)}</div>` : ''}
       ${r.reply ? `<div class="small mut" style="margin-top:3px">↩ ${esc(r.reply)}</div>` : ''}
       <div class="small mut" style="margin-top:3px">${r.source === 'site' ? 'De pe site' : 'Adăugată manual'} · ${new Date(r.created_at).toLocaleString('ro-RO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}${r.status !== 'pending' && r.email ? (r.email_sent ? ' · email trimis ✓' : ' · email netrimis') : ''}</div>
@@ -243,39 +243,56 @@ function resCard(r) {
       ${r.status === 'confirmed' ? `<button class="btn bad sm" data-act="cancelled" data-id="${r.id}">Anulează</button>` : ''}
       ${r.status === 'refused' || r.status === 'cancelled' ? `<button class="btn sm" data-act="pending" data-id="${r.id}">Redeschide</button>` : ''}
       <a class="btn sm ghost" href="tel:${esc(phoneIntl)}">Sună</a>
+      ${r.status !== 'pending' ? `<button class="btn sm ghost" data-act="msg" data-id="${r.id}">WhatsApp / SMS</button>` : ''}
       <button class="btn sm ghost" data-act="edit" data-id="${r.id}">Modifică</button>
     </div></div>`
 }
 
-function messageText(r, status, reply) {
-  const when = `${fmtDay(r.day)}, ora ${hhmm(r.time)}, ${r.persons} pers.`
-  const base = status === 'confirmed' ? `Bună, ${r.name}! Rezervarea ta la Irish Pub Arad este confirmată: ${when}. Te așteptăm!`
-    : status === 'cancelled' ? `Bună, ${r.name}! Rezervarea ta la Irish Pub Arad (${when}) a fost anulată.`
-    : `Bună, ${r.name}! Ne pare rău, nu mai avem loc pentru ${when} la Irish Pub Arad.`
-  return base + (reply ? ' ' + reply : '') + ` Tel: ${C.phone}`
+// Texte implicite pentru mesajele către client (proprietarul le poate schimba din Program).
+const TPL_DEFAULT = {
+  confirmed: 'Bună, {nume}! Rezervarea ta la Irish Pub Arad este confirmată: {data}, ora {ora}, {persoane} pers. Te așteptăm!',
+  refused: 'Bună, {nume}! Ne pare rău, nu mai avem loc pentru {data}, ora {ora}, {persoane} pers. la Irish Pub Arad.',
+  cancelled: 'Bună, {nume}! Rezervarea ta la Irish Pub Arad ({data}, ora {ora}, {persoane} pers.) a fost anulată.',
+  quick_confirmed: ['Masa vă așteaptă pe terasă.', 'Vă rugăm să ajungeți la timp; masa se păstrează 15 minute.'],
+  quick_refused: ['Suntem complet rezervați la ora aceasta.', 'Vă putem primi o oră mai târziu, sunați-ne.', 'Avem un eveniment privat în seara aceea.'],
+}
+async function loadTpl() {
+  const { data } = await sb.from('settings').select('*').eq('id', 1).single()
+  const t = data?.templates || {}
+  const out = { ...TPL_DEFAULT }
+  for (const k of Object.keys(TPL_DEFAULT)) {
+    if (Array.isArray(TPL_DEFAULT[k]) ? Array.isArray(t[k]) : typeof t[k] === 'string' && t[k].trim()) out[k] = t[k]
+  }
+  return out
+}
+function messageText(r, status, reply, tpl) {
+  const vars = { nume: r.name, data: fmtDay(r.day), ora: hhmm(r.time), persoane: r.persons, telefon: C.phone }
+  const base = (tpl[status] || tpl.refused).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m))
+  return base + (reply ? ' ' + reply : '') + (base.includes(C.phone) ? '' : ` Tel: ${C.phone}`)
 }
 
 async function resAction(r, act) {
   if (act === 'edit') return editReservation(r)
+  if (act === 'msg') return offerMessage(r, r.status, r.reply)
   if (act === 'pending') {
     await api('/api/decide', { id: r.id, status: 'pending', notify: false }); toast('Rezervarea e din nou în așteptare.'); return renderRoute()
   }
   const titles = { confirmed: 'Confirmă rezervarea', refused: 'Refuză rezervarea', cancelled: 'Anulează rezervarea' }
-  const quick = act === 'confirmed' ? ['Masa vă așteaptă pe terasă.', 'Vă rugăm să ajungeți la timp; masa se păstrează 15 minute.']
-    : ['Suntem complet rezervați la ora aceasta.', 'Vă putem primi o oră mai târziu, sunați-ne.', 'Avem un eveniment privat în seara aceea.']
+  const tpl = await loadTpl()
+  const quick = act === 'confirmed' ? tpl.quick_confirmed : tpl.quick_refused
   const res = await dialog(`
     <h3>${titles[act]}</h3>
     <div class="small"><b>${esc(r.name)}</b> · ${esc(relDay(r.day))} ${hhmm(r.time)} · ${r.persons} pers.</div>
     <label class="f">Mesaj pentru client (opțional)<textarea name="reply" placeholder="${act === 'confirmed' ? 'Ex: Masa vă așteaptă pe terasă.' : 'Ex: Suntem plini la 20:00, dar avem loc la 21:30.'}"></textarea></label>
     <div class="quick">${quick.map((q) => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-    <div class="small mut">${r.email ? `Clientul primește email la ${esc(r.email)}.` : 'Clientul nu a lăsat email: după salvare îi poți trimite mesaj pe WhatsApp sau SMS.'}</div>
+    <div class="small mut">${r.email ? `Clientul primește email la ${esc(r.email)}.` : '<b>Clientul nu a lăsat email.</b> După ce apeși butonul, apare mesajul gata scris pentru WhatsApp sau SMS — îl poți modifica, apoi îl trimiți de pe telefon (sau îl suni).'}</div>
     <div class="acts"><button class="btn" value="cancel">Înapoi</button><button class="btn ${act === 'confirmed' ? 'ok' : 'bad'}" value="go">${act === 'confirmed' ? '✓ Confirmă' : act === 'refused' ? '✕ Refuză' : 'Anulează rezervarea'}</button></div>`,
   async (fd) => api('/api/decide', { id: r.id, status: act, reply: fd.get('reply') }))
   // (butoanele rapide sunt legate după deschidere)
   if (!res) return renderRoute()
   if (res.emailError) toast(res.emailError, true)
   else toast(res.emailed ? 'Salvat. Clientul a primit email.' : 'Salvat.')
-  if (!r.email) offerMessage(r, act, res.reservation?.reply || '')
+  if (!r.email) await offerMessage(r, act, res.reservation?.reply || '', tpl)
   renderRoute()
 }
 // legăm butoanele de mesaje rapide din dialog
@@ -284,14 +301,20 @@ document.addEventListener('click', (e) => {
   const ta = $('#dlg textarea[name=reply]'); ta.value = (ta.value ? ta.value + ' ' : '') + q.dataset.q
 })
 
-function offerMessage(r, status, reply) {
-  const text = messageText(r, status, reply)
+async function offerMessage(r, status, reply, tpl) {
+  const text = messageText(r, status, reply, tpl || await loadTpl())
   const intl = r.phone.replace(/^0/, '40').replace(/^\+/, '').replace(/\D/g, '')
-  dialog(`<h3>Anunță clientul</h3><p class="small">${esc(text)}</p>
+  const links = (t) => ({ wa: `https://wa.me/${intl}?text=${encodeURIComponent(t)}`, sms: `sms:${r.phone}?&body=${encodeURIComponent(t)}` })
+  const l = links(text)
+  const p = dialog(`<h3>Anunță clientul${r.email ? '' : ' (nu are email)'}</h3><p class="small mut">Poți modifica mesajul înainte de trimitere; apoi apeși WhatsApp sau SMS.</p>
+    <label class="f">Mesaj<textarea name="msg" rows="6" style="min-height:130px">${esc(text)}</textarea></label>
     <div class="acts" style="justify-content:stretch">
-      <a class="btn ok grow" href="https://wa.me/${intl}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn p grow" href="sms:${esc(r.phone)}?&body=${encodeURIComponent(text)}">SMS</a>
+      <a class="btn ok grow" id="m-wa" href="${esc(l.wa)}" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn p grow" id="m-sms" href="${esc(l.sms)}">SMS</a>
       <button class="btn grow" value="cancel">Gata</button></div>`)
+  const ta = $('#dlg textarea[name=msg]')
+  ta.addEventListener('input', () => { const x = links(ta.value); $('#m-wa').href = x.wa; $('#m-sms').href = x.sms })
+  return p
 }
 
 async function editReservation(r) {
@@ -456,6 +479,7 @@ async function viewHours(v) {
     sb.from('settings').select('*').eq('id', 1).single().then(must),
     sb.from('closed_days').select('*').gte('day', addDays(todayLocal(), -7)).order('day').then(must),
   ])
+  const tpl = await loadTpl()
   const ro = !isOwner()
   const dis = ro ? ' disabled' : ''
   v.innerHTML = `
@@ -480,10 +504,20 @@ async function viewHours(v) {
       ${ro ? '' : '<button class="btn p" style="width:100%;margin-top:12px">Salvează programul</button>'}
     </form>
     <h2>Zile închise / sărbători</h2>
-    <div class="card">
+    <div class="card" id="closedcard">
       ${closed.map((c) => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><b class="grow">${esc(fmtDay(c.day))}</b><span class="mut small">${esc(c.reason)}</span>${ro ? '' : `<button class="btn sm bad" data-del="${c.day}">Șterge</button>`}</div>`).join('') || '<div class="small mut">Nicio zi închisă programată.</div>'}
       ${ro ? '' : `<form id="cf" class="row" style="margin-top:10px"><input type="date" name="day" required min="${todayLocal()}" style="flex:1 1 140px"><input name="reason" placeholder="Motiv (ex: Crăciun)" style="flex:2 1 160px"><button class="btn p">Adaugă</button></form>`}
-    </div>`
+    </div>
+    ${ro ? '' : `<h2>Mesaje către client (WhatsApp / SMS)</h2>
+    <form class="card" id="tf">
+      <p class="small mut" style="margin-top:0">Poți folosi: <b>{nume}</b>, <b>{data}</b>, <b>{ora}</b>, <b>{persoane}</b>, <b>{telefon}</b>. Mesajul de la ospătar se adaugă la final, apoi telefonul pubului.</p>
+      <label class="f">La confirmare<textarea name="confirmed" rows="3">${esc(tpl.confirmed)}</textarea></label>
+      <label class="f">La refuz<textarea name="refused" rows="3">${esc(tpl.refused)}</textarea></label>
+      <label class="f">La anulare<textarea name="cancelled" rows="3">${esc(tpl.cancelled)}</textarea></label>
+      <label class="f">Mesaje rapide la confirmare (câte unul pe rând)<textarea name="quick_confirmed" rows="3">${esc(tpl.quick_confirmed.join('\n'))}</textarea></label>
+      <label class="f">Mesaje rapide la refuz / anulare (câte unul pe rând)<textarea name="quick_refused" rows="4">${esc(tpl.quick_refused.join('\n'))}</textarea></label>
+      <div class="row" style="margin-top:12px"><button class="btn" type="button" id="tpl-reset">Textele inițiale</button><button class="btn p grow">Salvează mesajele</button></div>
+    </form>`}`
   if (ro) return
   $$('#hf input[type=checkbox][name^=x]', v).forEach((cb) => cb.onchange = () => {
     const k = cb.name.slice(1); $$(`[name=o${k}],[name=c${k}]`, v).forEach((x) => { x.style.opacity = cb.checked ? '.4' : '1' })
@@ -511,6 +545,16 @@ async function viewHours(v) {
     try { must(await sb.from('closed_days').upsert({ day: fd.get('day'), reason: fd.get('reason').trim() })); toast('Zi închisă adăugată.'); renderRoute() } catch (err) { toast(err.message, true) }
   }
   $$('[data-del]', v).forEach((b) => b.onclick = async () => { must(await sb.from('closed_days').delete().eq('day', b.dataset.del)); renderRoute() })
+  const saveTpl = async (templates, msg) => {
+    try { must(await sb.from('settings').update({ templates, updated_at: new Date().toISOString() }).eq('id', 1)); toast(msg); renderRoute() } catch (err) { toast(err.message, true) }
+  }
+  $('#tf', v).onsubmit = async (e) => {
+    e.preventDefault()
+    const fd = new FormData(e.target), lines = (k) => fd.get(k).split('\n').map((x) => x.trim()).filter(Boolean)
+    await saveTpl({ confirmed: fd.get('confirmed').trim(), refused: fd.get('refused').trim(), cancelled: fd.get('cancelled').trim(),
+      quick_confirmed: lines('quick_confirmed'), quick_refused: lines('quick_refused') }, 'Mesaje salvate.')
+  }
+  $('#tpl-reset', v).onclick = async () => { if (confirm('Revii la textele inițiale?')) await saveTpl({}, 'Am revenit la textele inițiale.') }
 }
 
 // ── ECHIPĂ ───────────────────────────────────────────────────────────────
