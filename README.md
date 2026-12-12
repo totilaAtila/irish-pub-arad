@@ -1,5 +1,7 @@
 # Irish Pub Arad
 
+> Idei și pași de viitor (încă neimplementate): vezi [TODO.md](TODO.md).
+
 Site public + aplicația de administrare, pe Cloudflare Pages (irishpubarad.pages.dev) + Supabase (proiect `irish-pub-arad`, Frankfurt).
 
 ## Structură

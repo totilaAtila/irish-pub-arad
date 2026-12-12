@@ -1,0 +1,65 @@
+# TODO / idei — Irish Pub Arad
+
+Lista cu ce **putem** face pe viitor. Nimic de aici nu e în lucru și nu se implementează până nu decidem explicit.
+Fiecare idee are: ce face, ce trebuie, întrebări pentru bar și un efort estimativ (mic ≈ o zi, mediu ≈ câteva zile, mare ≈ o săptămână sau mai mult).
+
+---
+
+## 0. Înainte de lansare (obligatoriu)
+
+- [ ] **Clientul alege designul**: v1 (verde/auriu) sau v2 (deschis/portocaliu). Celălalt se șterge, iar cel ales devine pagina principală.
+- [ ] **Șterge valorile nutriționale demo** de la cele 6 produse completate ca exemplu (Pub Burger, Nachos & sos cașcaval, Salată cu pui, Ham & cheese „The Classic”, Guinness 500 ml, Shot cozonac). Sunt estimări, nu rețetele barului.
+- [ ] **Prețuri, gramaje și alergeni reali** pentru tot meniul. Multe prețuri din schiță sunt inventate; meniul tipărit le are pe cele reale.
+- [ ] **Câmpurile galbene** din `/termeni` (firmă, CUI, Reg. Com., sediu, email, cât se păstrează masa).
+- [ ] **Domeniu .ro** pe numele clientului, legat la Cloudflare Pages.
+- [ ] **Google Business Profile**: linkul „Website” să ducă la site, nu la Just Eat.
+- [ ] **Redenumește organizația Supabase** (numele s-a stricat la creare).
+- [ ] **Backup săptămânal** al rezervărilor și meniului (export automat, de ex. GitHub Action).
+- [ ] **Oferta de preț** către client (document).
+- [ ] Poze proprii de la bar (fără poze de pe Google Maps).
+- [ ] Predarea conturilor (Gmail, Cloudflare, Supabase, GitHub) către administratorul pubului; după schimbarea parolei Gmail se regenerează parola de aplicație SMTP.
+
+---
+
+## 1. Comandă de la masă prin QR
+
+**Ce face:** clientul scanează QR-ul de pe masă → vede meniul cu buton „Comandă” → personalul primește push „Masa 7 a comandat: 2× Guinness, 1× Pub Burger” → confirmă cu timp estimat → clientul vede pe telefon „Comanda e confirmată, ~15 min”.
+
+**Ce trebuie:**
+- tabele noi: mese (cu cod), comenzi, produse din comandă;
+- pagina publică de comandă (pornind de la meniul existent) + ecran „comenzi” în admin;
+- push către personal (există deja) și starea comenzii live pentru client;
+- protecție anti-abuz: cod de masă care se schimbă, sau ospătarul „deschide” masa din admin înainte să se poată comanda.
+
+**Întrebări pentru bar:** vor să primească comenzi de la masă sau preferă ospătarul? Cine confirmă (bar, bucătărie)? Plata rămâne la ospătar? Câte mese sunt înăuntru și pe terasă?
+
+**Efort:** mediu–mare.
+
+---
+
+## 2. POS în admin (tabletă la bar)
+
+**Ce face:** harta meselor, comenzi pe masă, bonuri de bar/bucătărie, nota de plată (inclusiv împărțită), închiderea mesei, rapoarte de vânzări.
+
+**Ce trebuie:**
+- tot ce e la punctul 1, plus ecrane pentru ospătari și bucătărie;
+- **bonul fiscal** trebuie emis obligatoriu prin casa de marcat autorizată (AMEF) a barului: integrare cu protocolul imprimantei fiscale (de ex. Datecs), printr-un mic program-punte instalat local; testare obligatorie pe aparatul real;
+- plata cu cardul rămâne pe terminalul băncii.
+
+**Întrebări pentru bar:** ce casă de marcat / POS folosesc acum (marcă, model)? Au deja un program de gestiune? Vor să-l înlocuiască sau doar să completeze?
+
+**Efort:** mare. Prima discuție: ce sistem au deja.
+
+---
+
+## 3. Faza 2 (agreată inițial)
+
+- **Harta meselor pentru rezervări**: alegi masa la confirmare, vezi gradul de ocupare pe ore. Efort: mediu.
+- **Statistici**: rezervări pe zi/oră, rată de refuz, produse „indisponibile” des. Efort: mic–mediu.
+- **Newsletter**: clienții care acceptă primesc evenimente/oferte pe email (cu dezabonare, GDPR). Efort: mediu.
+
+---
+
+## Cum folosim lista
+
+Când pornim o sesiune nouă pe proiect, ne uităm aici. Ce se decide să se facă se mută într-o sarcină concretă și se bifează aici când e gata.
