@@ -435,6 +435,7 @@ async function editItem(i, catId) {
       <label class="f">Poză<input name="file" type="file" accept="image/*"></label>
       <div class="row">${imgSrc(i) ? `<img src="${esc(imgSrc(i))}" style="width:56px;height:56px;border-radius:9px;object-fit:cover" alt="">` : ''}<span class="small mut">${i.image ? 'Poză existentă' : 'Fără poză'}</span></div>
     </div>
+    <p class="small mut" style="margin:4px 0 0">Poza apare <b>pătrată</b> (decupată din centru), deci fă-o cu preparatul la mijloc. Ideal pătrată, minim 600×600 px. Merge orice poză de pe telefon (JPG, PNG, HEIC), oricât de mare: o micșorăm automat la 800 px înainte de încărcare.</p>
     <div class="grid2"><label class="f">Ordine în categorie<input name="sort" type="number" value="${i.sort}"></label>
       <label class="switch" style="margin-top:22px"><input type="checkbox" name="active"${i.active ? ' checked' : ''}> Apare în meniu</label></div>
     <div class="acts">${isNew ? '' : '<button class="btn bad" value="delete" formnovalidate style="margin-right:auto">Șterge</button>'}<button class="btn" value="cancel" formnovalidate>Înapoi</button><button class="btn p" value="save">Salvează</button></div>`,
@@ -465,7 +466,7 @@ async function editItem(i, catId) {
 }
 
 // micșorează poza în browser (max 1200 px, JPEG) ca să se încarce repede pe site
-async function shrinkImage(file, max = 1200) {
+async function shrinkImage(file, max = 800) {
   const bmp = await createImageBitmap(file)
   const k = Math.min(1, max / Math.max(bmp.width, bmp.height))
   const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k)
