@@ -118,5 +118,12 @@
       .filter((el) => el.getBoundingClientRect().top > innerHeight)
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' })
     els.forEach((el, k) => { el.classList.add('rv'); el.style.transitionDelay = (k % 3) * 60 + 'ms'; io.observe(el) })
+    // pub.js înlocuiește unele blocuri (ex. formularul de rezervare) cu clone: le urmărim și pe cele noi, altfel rămân invizibile.
+    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => {
+      if (n.nodeType !== 1) return
+      ;[n, ...n.querySelectorAll('.rv')].forEach((el) => { if (el.classList?.contains('rv') && !el.classList.contains('in')) io.observe(el) })
+    }))).observe(document.body, { childList: true, subtree: true })
+    // plasă de siguranță: nimic nu rămâne ascuns mai mult de 2,5 s după ce ajunge pe ecran
+    addEventListener('scroll', () => { document.querySelectorAll('.rv:not(.in)').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) setTimeout(() => el.classList.add('in'), 2500) }) }, { passive: true })
   }
 })()
