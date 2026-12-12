@@ -233,7 +233,7 @@ function resCard(r) {
     <div class="t">${hhmm(r.time)}${showDay ? `<small>${esc(relDay(r.day))}</small>` : ''}</div>
     <div>
       <div class="row"><span class="nm grow">${esc(r.name)}</span><span class="pill ${r.status}">${STATUS[r.status]}</span></div>
-      <div><b>${r.persons} pers.</b>${r.zone && r.zone !== 'Oriunde' ? ` · ${esc(r.zone)}` : ''} · <a href="tel:${esc(phoneIntl)}">${esc(r.phone)}</a>${r.email ? ` · <span class="small mut">${esc(r.email)}</span>` : ''}</div>
+      <div><b>${r.persons} pers.</b>${r.zone && r.zone !== 'Oriunde' ? ` · ${esc(r.zone)}` : ''} · <a href="tel:${esc(phoneIntl)}">${esc(r.phone)}</a>${r.email ? ` · <span class="small mut">${esc(r.email)}</span>` : ' · <span class="noemail">fără email</span>'}</div>
       ${r.note ? `<div class="small" style="margin-top:3px">📝 ${esc(r.note)}</div>` : ''}
       ${r.reply ? `<div class="small mut" style="margin-top:3px">↩ ${esc(r.reply)}</div>` : ''}
       <div class="small mut" style="margin-top:3px">${r.source === 'site' ? 'De pe site' : 'Adăugată manual'} · ${new Date(r.created_at).toLocaleString('ro-RO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}${r.status !== 'pending' && r.email ? (r.email_sent ? ' · email trimis ✓' : ' · email netrimis') : ''}</div>
@@ -243,6 +243,7 @@ function resCard(r) {
       ${r.status === 'confirmed' ? `<button class="btn bad sm" data-act="cancelled" data-id="${r.id}">Anulează</button>` : ''}
       ${r.status === 'refused' || r.status === 'cancelled' ? `<button class="btn sm" data-act="pending" data-id="${r.id}">Redeschide</button>` : ''}
       <a class="btn sm ghost" href="tel:${esc(phoneIntl)}">Sună</a>
+      ${r.status !== 'pending' ? `<button class="btn sm ghost" data-act="msg" data-id="${r.id}">WhatsApp / SMS</button>` : ''}
       <button class="btn sm ghost" data-act="edit" data-id="${r.id}">Modifică</button>
     </div></div>`
 }
@@ -257,6 +258,7 @@ function messageText(r, status, reply) {
 
 async function resAction(r, act) {
   if (act === 'edit') return editReservation(r)
+  if (act === 'msg') return offerMessage(r, r.status, r.reply)
   if (act === 'pending') {
     await api('/api/decide', { id: r.id, status: 'pending', notify: false }); toast('Rezervarea e din nou în așteptare.'); return renderRoute()
   }
@@ -268,7 +270,7 @@ async function resAction(r, act) {
     <div class="small"><b>${esc(r.name)}</b> · ${esc(relDay(r.day))} ${hhmm(r.time)} · ${r.persons} pers.</div>
     <label class="f">Mesaj pentru client (opțional)<textarea name="reply" placeholder="${act === 'confirmed' ? 'Ex: Masa vă așteaptă pe terasă.' : 'Ex: Suntem plini la 20:00, dar avem loc la 21:30.'}"></textarea></label>
     <div class="quick">${quick.map((q) => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-    <div class="small mut">${r.email ? `Clientul primește email la ${esc(r.email)}.` : 'Clientul nu a lăsat email: după salvare îi poți trimite mesaj pe WhatsApp sau SMS.'}</div>
+    <div class="small mut">${r.email ? `Clientul primește email la ${esc(r.email)}.` : '<b>Clientul nu a lăsat email.</b> După ce apeși butonul, se deschide mesajul gata scris pentru WhatsApp sau SMS — îl trimiți tu de pe telefon (sau îl suni).'}</div>
     <div class="acts"><button class="btn" value="cancel">Înapoi</button><button class="btn ${act === 'confirmed' ? 'ok' : 'bad'}" value="go">${act === 'confirmed' ? '✓ Confirmă' : act === 'refused' ? '✕ Refuză' : 'Anulează rezervarea'}</button></div>`,
   async (fd) => api('/api/decide', { id: r.id, status: act, reply: fd.get('reply') }))
   // (butoanele rapide sunt legate după deschidere)
@@ -287,7 +289,7 @@ document.addEventListener('click', (e) => {
 function offerMessage(r, status, reply) {
   const text = messageText(r, status, reply)
   const intl = r.phone.replace(/^0/, '40').replace(/^\+/, '').replace(/\D/g, '')
-  dialog(`<h3>Anunță clientul</h3><p class="small">${esc(text)}</p>
+  dialog(`<h3>Anunță clientul${r.email ? '' : ' (nu are email)'}</h3><p class="small mut">Mesajul de mai jos se deschide gata scris; tu doar apeși Trimite.</p><p class="small">${esc(text)}</p>
     <div class="acts" style="justify-content:stretch">
       <a class="btn ok grow" href="https://wa.me/${intl}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn p grow" href="sms:${esc(r.phone)}?&body=${encodeURIComponent(text)}">SMS</a>
