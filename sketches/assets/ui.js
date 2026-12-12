@@ -25,4 +25,14 @@
   top.addEventListener('click', () => window.scrollTo({ top: 0 }))
   const onScroll = () => top.classList.toggle('show', window.scrollY > 600)
   addEventListener('scroll', onScroll, { passive: true }); onScroll()
+  // Intrare ascunsă în admin: 4 atingeri rapide pe numele pubului (sus sau în subsol).
+  const names = [document.querySelector('nav .w > b'), ...[...document.querySelectorAll('footer div')].filter((d) => /PUBlic House/.test(d.textContent) && !d.querySelector('div'))]
+  let taps = 0, last = 0
+  names.filter(Boolean).forEach((el) => {
+    el.style.touchAction = 'manipulation'; el.style.userSelect = 'none'; el.style.webkitUserSelect = 'none'
+    el.addEventListener('click', () => {
+      const now = Date.now(); taps = now - last < 600 ? taps + 1 : 1; last = now
+      if (taps >= 4) { taps = 0; location.href = '/admin/' }
+    })
+  })
 })()
