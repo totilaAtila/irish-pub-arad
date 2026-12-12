@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Irish Pub Arad – schiță site</title>
+<meta name="claude:search" content="Schiță de site pentru un pub irlandez din Arad: prezentare cu poze, program, meniu cu prețuri, gramaje și alergeni, evenimente, formular de rezervare și buton de livrare. Design pe verde închis cu accente aurii, gândit întâi pentru telefon. Prototip de website de restaurant / bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#0e3b2c;--g2:#164d3a;--gold:#e0ad3a;--bg:light-dark(#f6f4ef,#0b1f18);--card:light-dark(#fff,#123228);--ink:light-dark(#14211c,#eef1ec);--mut:light-dark(#5a675f,#a9b8ae);--line:light-dark(#e2ded4,#1f4537)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,6vw,46px);margin-bottom:.4em}
+a{color:inherit}
+.w{max-width:1240px;margin:auto;padding:0 18px}
+section{padding:56px 0}
+.note{font-size:13px;color:var(--mut)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--g);color:#fff}
+nav .w{display:flex;align-items:center;gap:16px;height:56px}
+nav b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:19px;white-space:nowrap}
+nav b span{color:var(--gold)}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:500;font-size:15px}
+.links a:hover{background:var(--g2)}
+@media(max-width:760px){.links{display:none}}
+/* hero */
+.hero{background:var(--g);color:#fff;padding:0}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:40px 48px}
+.hero h1{font-size:clamp(40px,8vw,68px)}
+.hero h1 span{display:block;font-size:.42em;color:var(--gold);margin-top:10px;font-family:"Work Sans";font-weight:700}
+.hero p{font-size:18px;max-width:34em;color:#d6e3db}
+.pics{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:clamp(300px,48vw,480px)}
+.pics img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
+.pics img:first-child{grid-row:span 2}
+.open{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff30;padding:6px 12px;border-radius:99px;font-size:14px;margin-bottom:16px}
+.dot{width:9px;height:9px;border-radius:50%;background:#4cd17a}
+.dot.off{background:#e46a5a}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.gold{background:var(--gold);color:#1b1404}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #ffffff55}
+.btn.je{background:#ff8000;color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr;padding-top:20px}.pics{order:-1;height:62vw}}
+/* info strip */
+.strip{background:var(--gold);color:#1b1404;padding:22px 0}
+.strip .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.strip b{display:block;font-size:13px;opacity:.75;font-weight:500}
+.strip div{font-weight:700;font-size:18px}
+/* menu */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:8px 0 20px;scrollbar-width:none}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "Work Sans";cursor:pointer}
+.tab[aria-selected=true]{background:var(--g);border-color:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px}
+.item img{width:96px;height:96px;object-fit:cover;border-radius:10px}
+.item .ph{width:96px;height:96px;border-radius:10px;background:var(--line);display:grid;place-items:center;font-size:12px;color:var(--mut);text-align:center}
+.item h3{font:700 17px "Work Sans";display:flex;justify-content:space-between;gap:8px}
+.item h3 span{color:light-dark(#9a6b00,var(--gold));white-space:nowrap}
+.item p{margin:4px 0 6px;font-size:14px;color:var(--mut);line-height:1.4}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px}
+.meta i{font-style:normal;background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:99px}
+.meta i.al{border-color:#d58a1e66;color:light-dark(#8a5300,#f0c46a)}
+details{grid-column:1/-1;font-size:13.5px;border-top:1px dashed var(--line);padding-top:6px}
+summary{cursor:pointer;color:var(--mut);min-height:28px}
+.nut{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px;text-align:center}
+.nut div{background:var(--bg);border-radius:8px;padding:6px 2px}
+.nut b{display:block;font-size:15px}
+/* events */
+.ev{background:var(--g);color:#fff}
+.evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.evc{background:var(--g2);border-radius:14px;padding:20px;display:grid;gap:6px;align-content:start}
+.evc .d{font-family:"Alfa Slab One";font-size:34px;color:var(--gold);line-height:1}
+.evc .t{font-size:13px;color:#b9cfc2}
+.evc h3{font:700 19px "Work Sans"}
+.evc p{margin:0;color:#d6e3db;font-size:15px}
+.tag{justify-self:start;font-size:12.5px;background:#ffffff1a;padding:3px 10px;border-radius:99px}
+/* gallery */
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal img{flex:none;width:min(78vw,380px);aspect-ratio:4/3;object-fit:cover;border-radius:14px;scroll-snap-align:start}
+/* reservation */
+.res .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:5px;font-size:14px;font-weight:500}
+label.f{grid-column:1/-1}
+input,select,textarea{font:16px "Work Sans";min-height:48px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:80px;resize:vertical}
+form .btn{grid-column:1/-1}
+.ok{grid-column:1/-1;background:light-dark(#e6f4ea,#173f2c);border-radius:10px;padding:14px;display:none}
+.steps{display:grid;gap:12px;margin-top:20px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center}
+.steps li::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700}
+@media(max-width:760px){.res .w{grid-template-columns:1fr}form{grid-template-columns:1fr 1fr}}
+/* delivery */
+.del{background:#ff8000;color:#fff;padding:36px 0}
+.del .w{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.del h2{margin:0}
+.del .btn{background:#fff;color:#c25e00}
+/* contact */
+.ct .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px}
+.hours{width:100%;border-collapse:collapse;font-size:16px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours tr.today td{color:light-dark(#9a6b00,var(--gold))}
+.map{display:block;position:relative;border-radius:16px;overflow:hidden;min-height:300px;background:linear-gradient(135deg,#cfd8cf,#b7c6ba);text-decoration:none;color:#14211c}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .lbl{position:absolute;left:16px;bottom:16px;right:16px;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 6px 20px #0003}
+.map .lbl b{display:block}
+@media(max-width:760px){.ct .w{grid-template-columns:1fr}}
+footer{background:var(--g);color:#cfe0d6;padding:28px 0;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+/* mobile bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--g);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar .btn{min-height:48px;padding:0 8px;font-size:15px}
+@media(min-width:761px){.bar{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<nav><div class="w">
+  <b>The Irish <span>PUB</span>lic House</b>
+  <div class="links"><a href="#meniu">Meniu</a><a href="#evenimente">Evenimente</a><a href="#rezervari">Rezervări</a><a href="#livrare">Livrare</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="hero"><div class="w">
+  <div>
+    <div class="open"><span class="dot" id="dot"></span><span id="openTxt">Deschis azi 16:00 – 00:00</span></div>
+    <h1>Irish Pub Arad<span>Bere la halbă, burgeri și cartofi de casă</span></h1>
+    <p>Pubul din spatele bisericii, cu terasă liniștită pe Strada Blajului. Guinness la draft, cocktailuri la preț bun, meciuri pe ecran și seri cu muzică.</p>
+    <div class="btns">
+      <a class="btn gold" href="#rezervari">Rezervă o masă</a>
+      <a class="btn ghost" href="#meniu">Vezi meniul</a>
+    </div>
+  </div>
+  <div class="pics">
+    <img src="img/hero.jpg" alt="Burger cu inele de ceapă și cartofi wedges pe platou de lemn">
+    <img src="img/chips.jpg" alt="Turn de bere și nachos pe terasă">
+    <img src="img/shots.jpg" alt="Shot-uri colorate pe bar">
+  </div>
+</div></header>
+
+<div class="strip"><div class="w">
+  <div><b>Program</b>Zilnic 16:00 – 00:00</div>
+  <div><b>Adresă</b>Str. Blajului 2, Arad</div>
+  <div><b>Telefon</b><a href="tel:+40728247474">0728 247 474</a></div>
+  <div><b>Livrare</b>Prin Just Eat</div>
+</div></div>
+
+<section id="meniu"><div class="w">
+  <h2>Meniu</h2>
+  <p class="note">Prețuri și denumiri preluate parțial din meniul tipărit; gramajele, alergenii și valorile nutriționale sunt exemple până primim datele de la bar.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="ev" id="evenimente"><div class="w">
+  <h2>Evenimente</h2>
+  <div class="evs" id="evs"></div>
+  <p class="note" style="color:#b9cfc2;margin-top:14px">Evenimente exemplu, de înlocuit cu programul real.</p>
+</div></section>
+
+<section style="padding-bottom:20px"><div class="w">
+  <h2>Pe masă la noi</h2>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="res" id="rezervari"><div class="w">
+  <div>
+    <h2>Rezervă o masă</h2>
+    <p>Fără avans. Trimiți cererea, iar noi te confirmăm prin email sau SMS cât mai repede.</p>
+    <ol class="steps">
+      <li>Alegi data, ora și câte persoane sunteți</li>
+      <li>Primim cererea instant pe telefon</li>
+      <li>Îți confirmăm rezervarea</li>
+    </ol>
+    <p class="note" style="margin-top:18px">Pentru grupuri mari sau aceeași seară, sună la 0728 247 474.</p>
+  </div>
+  <form id="f" novalidate>
+    <label>Data<input type="date" id="fd" required></label>
+    <label>Ora<select id="ft"></select></label>
+    <label>Persoane<select id="fp"></select></label>
+    <label>Zona<select id="fz"><option>Oriunde</option><option>Înăuntru</option><option>Terasă</option></select></label>
+    <label class="f">Nume<input id="fn" autocomplete="name" required placeholder="Numele tău"></label>
+    <label>Telefon<input id="fph" type="tel" autocomplete="tel" required placeholder="07xx xxx xxx"></label>
+    <label>Email<input id="fe" type="email" autocomplete="email" placeholder="opțional"></label>
+    <label class="f">Mențiuni<textarea id="fm" placeholder="Ex: zi de naștere, scaun pentru copil"></textarea></label>
+    <button class="btn gold" type="submit">Trimite cererea</button>
+    <div class="ok" id="ok" role="status"></div>
+  </form>
+</div></section>
+
+<div class="del" id="livrare"><div class="w">
+  <div><h2>Comandă acasă</h2><div>Burgeri, cartofi de casă și platouri, livrați prin Just Eat.</div></div>
+  <a class="btn" href="https://www.justeat.ro/" target="_blank" rel="noopener">Comandă pe Just Eat</a>
+</div></div>
+
+<section class="ct" id="contact"><div class="w">
+  <div>
+    <h2>Program și contact</h2>
+    <table class="hours" id="hours"></table>
+    <p style="margin-top:18px">Strada Blajului 2, 310130 Arad<br>Telefon: <a href="tel:+40728247474">+40 728 247 474</a></p>
+  </div>
+  <a class="map" href="https://www.google.com/maps/search/?api=1&query=Irish+Pub+Strada+Blajului+2+Arad" target="_blank" rel="noopener" aria-label="Deschide locația în Google Maps">
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-20 90 L420 140"/><path d="M120 -20 L170 320"/><path d="M260 -20 L230 320"/></g>
+      <g stroke="#fff" stroke-width="6" fill="none" opacity=".8"><path d="M-20 220 L420 200"/><path d="M60 -20 L40 320"/><path d="M330 -20 L360 320"/></g>
+      <rect x="180" y="150" width="34" height="40" rx="4" fill="#a7b9ab"/><path d="M197 128 v22" stroke="#7f9584" stroke-width="4"/>
+      <path d="M232 98c-14 0-24 10-24 23 0 17 24 39 24 39s24-22 24-39c0-13-10-23-24-23z" fill="#0e3b2c"/><circle cx="232" cy="121" r="8" fill="#e0ad3a"/>
+    </svg>
+    <div class="lbl"><b>Irish Pub · Str. Blajului 2</b>În spatele bisericii · Deschide în Google Maps</div>
+  </a>
+</div></section>
+
+<footer><div class="w">
+  <div>© The Irish PUBlic House, Arad</div>
+  <div>Facebook · Instagram</div>
+  <div>Schiță de lucru, decembrie 2026</div>
+</div></footer>
+
+<div class="bar">
+  <a class="btn gold" href="#rezervari">Rezervă</a>
+  <a class="btn ghost" href="tel:+40728247474">Sună</a>
+  <a class="btn je" href="#livrare">Just Eat</a>
+</div>
+
+<script>
+{
+const AL={g:"Gluten",l:"Lactoză",o:"Ou",m:"Muștar",s:"Soia",t:"Țelină"};
+const M={
+ "Burgeri":[
+  ["Pub Burger",28,"Chiflă, carne de vită, sos burger, salată, ceapă roșie, cheddar, roșii, cartofi wedges, inele de ceapă, sosul casei","450 g","burger","glo m"],
+  ["BLT Burger",35,"Carne de vită, bacon, ou ochi, cheddar, castraveți murați, wedges, inele de ceapă","520 g","burger2","glo m"],
+  ["Juicy Burger",30,"Carne de vită, cașcaval afumat, sos alb, sos BBQ, wedges, inele de ceapă","470 g","hero","glm"],
+  ["Patrik Burger",34,"Carne de vită, cheddar, sos BBQ, ceapă caramelizată, wedges, inele de ceapă","480 g","burger","gl m"],
+  ["Fire Ball Burger",30,"Carne de vită, cheddar, sos chilly, jalapeños, salsa, wedges","470 g","burger2","gl"],
+  ["Jackass Burger",40,"2× cheddar, sos Jack Daniel's, bacon, jalapeños, wedges, inele de ceapă","540 g","hero","gl m"],
+  ["Sweet Baby Burger",44,"Carne de vită, camembert, dulceață de afine, roșii, wedges, inele de ceapă","500 g","burger","gl"],
+  ["Big Daddy Burger",66,"2× carne de vită, 2× cheddar, 2× bacon, 2 ouă ochi, castraveți, wedges","780 g","burger2","glo m"]],
+ "Gustări":[
+  ["Nachos cu sos de brânză",24,"Nachos crocanți cu sos cald de cheddar","250 g","nachos","l"],
+  ["Batonașe mozzarella",26,"Mozzarella pane, rucola, roșii","200 g","mozz","glo"],
+  ["Bulete de cartofi cu chiftele",29,"Bulete crocante de cartofi și chifteluțe de casă","350 g","bulete","go"],
+  ["Bruschetta",19,"Pâine prăjită cu roșii, usturoi și busuioc","220 g","bruschetta","g"],
+  ["Crostini cu roșii",18,"Triunghiuri de pâine prăjită cu roșii proaspete","200 g","crout","g"]],
+ "Salate & ciorbe":[
+  ["Salată cu piept de pui",32,"Piept de pui, roșii cherry, crutoane, sos de iaurt","400 g","salpui","glo"],
+  ["Salată Pub",30,"Paste, roșii, pui, afine, crutoane","420 g","salpui2","gl"],
+  ["Salată grecească",27,"Roșii, castraveți, ceapă, brânză","350 g","salata","l"],
+  ["Ciorbă bănățeană",18,"Ciorbă de casă, servită cu pâine","400 ml","ciorba","gt"]],
+ "Sandwich & platouri":[
+  ["Sandwich clasic",25,"Pâine toast, șuncă, cașcaval, wedges și sos de usturoi","350 g","sandwich","gl"],
+  ["Platou wedges & salată",45,"Cartofi wedges, carne crispy, salată, pâine (2 pers.)","900 g","platou","glo"],
+  ["Cartofi de casă",12,"Cartofii prăjiți lăudați de clienți, tăiați în casă","200 g",null,""]],
+ "Bere":[
+  ["Guinness draft 500 ml",30,"Stout irlandez la halbă · alc. 4,2%","500 ml","bere","g"],
+  ["Guinness draft 250 ml",16,"Stout irlandez la halbă · alc. 4,2%","250 ml","bere","g"],
+  ["Berea casei 400 ml",8,"Draught · alc. 5,0%","400 ml","chips","g"],
+  ["Berea casei 1 L",15,"Draught · alc. 5,0%","1000 ml","chips","g"],
+  ["Bucur 400 ml",13,"Draught · alc. 5,0%","400 ml","bere","g"],
+  ["Paulaner N.A.",15,"Fără alcool","500 ml",null,"g"]],
+ "Cocktailuri & cafea":[
+  ["Shot cozonac spirtos",12,"Shot cu cremă, lichior și sirop de fructe","40 ml","shots","l"],
+  ["Cocktail Mojito",25,"Rom, lime, mentă, sifon","300 ml",null,""],
+  ["Espresso italian",9,"Espresso cu biscuit","30 ml","cafea",""]]
+};
+const cats=Object.keys(M);let cur=cats[0];
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
+tabs.innerHTML=cats.map(c=>`<button class="tab" role="tab" aria-selected="${c==cur}" data-c="${c}">${c}</button>`).join('');
+const rnd=(n,a,b)=>a+((n*7919)%(b-a));
+function draw(){
+ grid.innerHTML=M[cur].map(([n,p,d,gr,img,al],i)=>{
+  const s=n.length*13+p;
+  const als=[...al.replace(/ /g,'')].map(k=>`<i class="al">${AL[k]}</i>`).join('');
+  return `<article class="item">
+   ${img?`<img src="img/${img}.jpg" alt="${n}" loading="lazy">`:`<div class="ph">foto în curând</div>`}
+   <div><h3>${n}<span>${p} lei</span></h3><p>${d}</p>
+   <div class="meta"><i>${gr}</i>${als}</div></div>
+   <details><summary>Valori nutriționale / 100 g</summary><div class="nut">
+    <div><b>${rnd(s,180,320)}</b>kcal</div><div><b>${rnd(s+1,6,22)} g</b>grăsimi</div><div><b>${rnd(s+2,10,35)} g</b>carbo</div><div><b>${rnd(s+3,1,9)} g</b>zahăr</div><div><b>${rnd(s+4,5,18)} g</b>proteine</div>
+   </div></details></article>`}).join('');
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.c;tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t==b));draw()});
+draw();
+
+const E=[["VIN","19 dec","20:00","Muzică live: seară irish folk","Trupă locală, intrare liberă, rezervare recomandată.","Muzică"],
+ ["SÂM","20 dec","22:00","Meci pe ecran mare","Premier League în direct. Halba de Guinness la preț de meci.","Sport"],
+ ["DUM","21 dec","17:00","Atelier creativ cu Lorena","Atelier pentru copii și părinți, în colaborare cu Cercul Magic.","Atelier"],
+ ["MIE","31 dec","21:00","Revelion la pub","Meniu special, muzică și artificii văzute de pe terasă.","Petrecere"]];
+document.getElementById('evs').innerHTML=E.map(([w,d,t,h,p,g])=>`<div class="evc"><span class="tag">${g}</span><div class="d">${d}</div><div class="t">${w} · ${t}</div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+document.getElementById('gal').innerHTML=['salata','burger2','chips','salpui2','sandwich','shots','crout'].map(i=>`<img src="img/${i}.jpg" alt="" loading="lazy">`).join('');
+
+const days=["Luni","Marți","Miercuri","Joi","Vineri","Sâmbătă","Duminică"];const now=new Date();const td=(now.getDay()+6)%7;
+document.getElementById('hours').innerHTML=days.map((d,i)=>`<tr class="${i==td?'today':''}"><td>${d}${i==td?' (azi)':''}</td><td>16:00 – 00:00</td></tr>`).join('');
+const h=now.getHours();const open=h>=16;
+document.getElementById('dot').classList.toggle('off',!open);
+document.getElementById('openTxt').textContent=open?'Deschis acum · până la 00:00':'Închis acum · deschidem la 16:00';
+
+const fd=document.getElementById('fd');const pad=n=>String(n).padStart(2,'0');
+fd.value=fd.min=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const ts=[];for(let x=16;x<24;x++){ts.push(pad(x)+':00');ts.push(pad(x)+':30')}
+document.getElementById('ft').innerHTML=ts.slice(0,-1).map(t=>`<option${t=='19:00'?' selected':''}>${t}</option>`).join('');
+document.getElementById('fp').innerHTML=Array.from({length:12},(_,i)=>`<option${i==1?' selected':''}>${i+1}${i==11?'+':''}</option>`).join('');
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+ const n=document.getElementById('fn').value.trim(),ph=document.getElementById('fph').value.trim(),ok=document.getElementById('ok');
+ ok.style.display='block';
+ if(!n||!ph){ok.textContent='Completează numele și telefonul.';return}
+ ok.textContent=`Mulțumim, ${n}! Cererea pentru ${document.getElementById('fp').value} persoane, ${fd.value} la ${document.getElementById('ft').value}, ar ajunge acum la bar. (Schiță: formularul nu trimite încă nimic.)`;
+});
+}
+</script>
+</body>
+</html>
