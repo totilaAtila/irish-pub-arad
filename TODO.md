@@ -14,7 +14,7 @@ Fiecare idee are: ce face, ce trebuie, întrebări pentru bar și un efort estim
 - [ ] **Domeniu .ro** pe numele clientului, legat la Cloudflare Pages.
 - [ ] **Google Business Profile**: linkul „Website” să ducă la site, nu la Just Eat.
 - [ ] **Redenumește organizația Supabase** (numele s-a stricat la creare).
-- [ ] **Backup săptămânal** al rezervărilor și meniului (export automat, de ex. GitHub Action).
+- [ ] **Backup săptămânal** al meniului și setărilor (export automat, de ex. GitHub Action). Rezervările doar cu păstrare limitată: copiile mai vechi de 3 luni se șterg, ca să respectăm termenul promis în `/termeni`.
 - [ ] **Oferta de preț** către client (document).
 - [ ] Poze proprii de la bar (fără poze de pe Google Maps).
 - [ ] Predarea conturilor (Gmail, Cloudflare, Supabase, GitHub) către administratorul pubului; după schimbarea parolei Gmail se regenerează parola de aplicație SMTP.
