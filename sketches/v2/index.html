@@ -49,8 +49,9 @@ nav b span{color:var(--acc)}
 .strip .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .strip .w>div{padding:20px 0;font-weight:700;font-size:18px}
 .strip b{display:block;font-size:13px;color:var(--mut);font-weight:500}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:8px 0 26px;scrollbar-width:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin:8px 0 26px;scrollbar-width:none}
 .tab{flex:none;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--sage);color:var(--ink);font:500 15px Archivo;cursor:pointer}
+@media (max-width:560px){.tabs{gap:6px}.tab{min-height:40px;padding:0 12px;font-size:14px}}
 .tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));column-gap:48px}
 .item{border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:16px;padding:18px 0}
