@@ -1,5 +1,5 @@
 // Service worker pentru Irish Pub Admin (scope /admin/): notificări push + pornire rapidă.
-const CACHE = 'pub-admin-v3'
+const CACHE = 'pub-admin-v4'
 const SHELL = ['/admin/', '/admin/app.js', '/admin/admin.css', '/admin/manifest.webmanifest', '/admin/icons/icon-192.png', '/assets/config.js']
 
 self.addEventListener('install', (e) => {

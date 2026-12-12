@@ -1,6 +1,6 @@
 // Irish Pub Arad — date live pentru site-ul public (orice design).
 // Încarcă meniul, programul și zilele închise din Supabase și trimite rezervările la /api/reserve.
-// Se bazează doar pe id-urile din pagină: #tabs, #grid, #hours, #dot, #openTxt, #f (fd, ft, fp, fz, fn, fph, fe, fm, ok).
+// Se bazează doar pe id-urile din pagină: #tabs, #evs, #grid, #hours, #dot, #openTxt, #f (fd, ft, fp, fz, fn, fph, fe, fm, ok).
 (() => {
   const C = window.PUB_CONFIG
   if (!C) return
@@ -69,6 +69,28 @@
     draw()
     const note = grid.parentElement.querySelector('.note')
     if (note && /exemple|preluate/i.test(note.textContent)) note.textContent = 'Alergenii sunt marcați la fiecare produs. Pentru alergii severe, întreabă ospătarul.'
+  }
+
+  // ── Evenimente ─────────────────────────────────────────────────────────
+  // Doar cele active care nu au trecut (filtrate deja în cerere), în ordinea datei.
+  function renderEvents(evs) {
+    const box = $('evs'); if (!box) return
+    const sec = box.closest('section')
+    const note = sec?.querySelector('.note')
+    if (note && /exemplu/i.test(note.textContent)) note.remove()
+    const dm = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('ro-RO', { timeZone: 'UTC', day: 'numeric', month: 'short' }).replace('.', '')
+    const wdName = (d) => DAYS[(wd(d) + 6) % 7]
+    if (!evs.length) {
+      box.innerHTML = '<p class="evnone" style="margin:0;grid-column:1/-1;opacity:.8">Momentan nu avem evenimente anunțate. Urmărește-ne pe Facebook și Instagram.</p>'
+      return
+    }
+    box.innerHTML = evs.map((e) => {
+      const multi = e.ends_on && e.ends_on !== e.starts_on
+      const sameMonth = multi && e.starts_on.slice(0, 7) === e.ends_on.slice(0, 7)
+      const big = multi ? `<span style="display:inline-block">${esc(sameMonth ? Number(e.starts_on.slice(8)) : dm(e.starts_on))} –</span> <span style="display:inline-block">${esc(dm(e.ends_on))}</span>` : esc(dm(e.starts_on))
+      const small = multi ? (e.time_text || 'în fiecare zi') : `${wdName(e.starts_on)}${e.time_text ? ' · ' + e.time_text : ''}`
+      return `<div class="evc${e.image ? ' hasimg' : ''}">${e.tag ? `<span class="tag">${esc(e.tag)}</span>` : ''}<div class="d${multi ? ' rng' : ''}">${big}</div><div class="t">${esc(small)}</div><h3>${esc(e.title)}</h3>${e.description ? `<p>${esc(e.description).replace(/\n/g, '<br>')}</p>` : ''}${e.image ? `<img class="evimg" src="${esc(e.image)}" alt="${esc(e.title)}" loading="lazy">` : ''}</div>`
+    }).join('')
   }
 
   // ── Program & stare ────────────────────────────────────────────────────
@@ -199,6 +221,9 @@
         get('menu_items?active=eq.true&select=id,category_id,name,description,price,grams,allergens,nutrition,image,unavailable_on,sort&order=sort,id'),
       ])
       S = settings[0]; CLOSED = closed
+      // evenimentele separat: dacă tabela lipsește încă, restul site-ului merge oricum
+      get(`events?active=eq.true&or=(ends_on.gte.${today},and(ends_on.is.null,starts_on.gte.${today}))&select=id,title,starts_on,ends_on,time_text,tag,description,image&order=starts_on,id`)
+        .then(renderEvents).catch((e) => { console.warn('Evenimente indisponibile.', e); renderEvents([]) })
       renderMenu(cats, items)
       renderHours()
       setupForm()

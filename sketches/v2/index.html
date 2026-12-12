@@ -79,8 +79,10 @@ summary{cursor:pointer;color:var(--mut);min-height:28px}
 .evc h3{grid-area:h;font-size:21px;font-weight:700}
 .evc p{grid-area:p;margin:4px 0 0;color:var(--mut);font-size:15px}
 .tag{grid-area:g;align-self:center;font-size:13px;font-weight:700;background:var(--bg);padding:6px 14px;border-radius:99px}
+.evc .evimg{grid-column:2/3;width:100%;max-width:520px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:14px}
+.evc .d.rng{font-size:20px;line-height:1.15}
 .ev .note{color:var(--mut)!important}
-@media(max-width:600px){.evc{grid-template-columns:80px minmax(0,1fr);grid-template-areas:"d h" "t p" ". g"}.evc .d{font-size:22px}.tag{justify-self:start;margin-top:10px}}
+@media(max-width:600px){.evc .evimg{grid-column:1/-1}.evc{grid-template-columns:80px minmax(0,1fr);grid-template-areas:"d h" "t p" ". g"}.evc .d{font-size:22px}.tag{justify-self:start;margin-top:10px}}
 .gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .gal img{flex:none;width:min(70vw,320px);aspect-ratio:3/4;object-fit:cover;border-radius:22px;scroll-snap-align:start}
 .res .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
@@ -315,11 +317,6 @@ function draw(){
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.c;tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t==b));draw()});
 draw();
 
-const E=[["VIN","19 dec","20:00","Muzică live: seară irish folk","Trupă locală, intrare liberă, rezervare recomandată.","Muzică"],
- ["SÂM","20 dec","22:00","Meci pe ecran mare","Premier League în direct. Halba de Guinness la preț de meci.","Sport"],
- ["DUM","21 dec","17:00","Atelier creativ cu Lorena","Atelier pentru copii și părinți, în colaborare cu Cercul Magic.","Atelier"],
- ["MIE","31 dec","21:00","Revelion la pub","Meniu special, muzică și artificii văzute de pe terasă.","Petrecere"]];
-document.getElementById('evs').innerHTML=E.map(([w,d,t,h,p,g])=>`<div class="evc"><span class="tag">${g}</span><div class="d">${d}</div><div class="t">${w} · ${t}</div><h3>${h}</h3><p>${p}</p></div>`).join('');
 
 document.getElementById('gal').innerHTML=['salata','burger2','chips','salpui2','sandwich','shots','crout'].map(i=>`<img src="img/${i}.jpg" alt="" loading="lazy">`).join('');
 
@@ -343,7 +340,7 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
 }
 </script>
 <script src="/assets/config.js"></script>
-<script src="/assets/pub.js?v=gdpr1" defer></script>
+<script src="/assets/pub.js?v=ev1" defer></script>
 <script src="/assets/ui.js" defer></script>
 </body>
 </html>

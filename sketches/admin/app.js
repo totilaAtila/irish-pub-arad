@@ -61,6 +61,7 @@ const ICON = {
   res: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  ev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
   team: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg>',
   me: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
 }
@@ -154,7 +155,7 @@ function shell() {
       <a href="#rezervari" data-r="rezervari">${ICON.res}Rezervări<span class="badge" id="pbadge" hidden></span></a>
       <a href="#meniu" data-r="meniu">${ICON.menu}Meniu</a>
       <a href="#program" data-r="program">${ICON.clock}Program</a>
-      ${isOwner() ? `<a href="#echipa" data-r="echipa">${ICON.team}Echipă</a>` : ''}
+      ${isOwner() ? `<a href="#evenimente" data-r="evenimente">${ICON.ev}Evenim.</a><a href="#echipa" data-r="echipa">${ICON.team}Echipă</a>` : ''}
       <a href="#cont" data-r="cont">${ICON.me}Cont</a>
     </nav>`
 }
@@ -172,6 +173,7 @@ async function renderRoute() {
     if (r.name === 'rezervari') { if (r.arg && /^\d{4}-\d{2}-\d{2}$/.test(r.arg)) { st.day = r.arg; st.resMode = 'day' } await viewReservations(v) }
     else if (r.name === 'meniu') await viewMenu(v)
     else if (r.name === 'program') await viewHours(v)
+    else if (r.name === 'evenimente' && isOwner()) await viewEvents(v)
     else if (r.name === 'echipa' && isOwner()) await viewTeam(v)
     else if (r.name === 'cont') await viewAccount(v)
     else { location.hash = '#rezervari' }
@@ -559,6 +561,93 @@ async function viewHours(v) {
       quick_confirmed: lines('quick_confirmed'), quick_refused: lines('quick_refused') }, 'Mesaje salvate.')
   }
   $('#tpl-reset', v).onclick = async () => { if (confirm('Revii la textele inițiale?')) await saveTpl({}, 'Am revenit la textele inițiale.') }
+}
+
+// ── EVENIMENTE ───────────────────────────────────────────────────────────
+// Pe site apar doar evenimentele active care nu au trecut (ziua de sfârșit, sau de început dacă e de o zi, ≥ azi).
+const evEnd = (e) => e.ends_on || e.starts_on
+function evWhen(e) {
+  const d = (x, o) => fmtDay(x, o)
+  const when = !e.ends_on || e.ends_on === e.starts_on ? d(e.starts_on) : `${d(e.starts_on, { day: 'numeric', month: 'short' })} – ${d(e.ends_on, { day: 'numeric', month: 'short' })}`
+  return when + (e.time_text ? ` · ${e.time_text}` : '')
+}
+async function viewEvents(v) {
+  const rows = must(await sb.from('events').select('*').order('starts_on').order('id'))
+  const today = todayLocal()
+  const up = rows.filter((e) => evEnd(e) >= today), past = rows.filter((e) => evEnd(e) < today).reverse()
+  const card = (e) => `<div class="item${e.active ? '' : ' hidden'}">
+      ${e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy">` : '<div class="ph"></div>'}
+      <div class="grow"><div class="nm">${esc(e.title)}</div><div class="small mut">${esc(evWhen(e))}${e.tag ? ' · ' + esc(e.tag) : ''}${e.active ? '' : ' · ascuns'}</div></div>
+      <button class="btn sm ghost" data-ev="${e.id}" aria-label="Editează ${esc(e.title)}">✎</button></div>`
+  v.innerHTML = `
+    <h2>Evenimente</h2>
+    <div class="card">${up.map(card).join('') || '<div class="small mut">Niciun eveniment anunțat. Pe site apare „Momentan nu avem evenimente anunțate”.</div>'}</div>
+    <button class="btn p" id="addev" style="width:100%">+ Eveniment nou</button>
+    <p class="small mut">Concerte, meciuri, sărbători, oferte de sezon. Apar pe site imediat, în ordinea datei, și dispar singure după ce trec.</p>
+    ${past.length ? `<details><summary class="small" style="font-weight:600;cursor:pointer">Trecute (${past.length}) — poți copia unul ca să-l refolosești</summary><div class="card" style="margin-top:8px">${past.map(card).join('')}</div></details>` : ''}`
+  $('#addev', v).onclick = () => editEvent(null)
+  $$('[data-ev]', v).forEach((b) => b.onclick = () => editEvent(rows.find((e) => e.id == b.dataset.ev)))
+}
+
+// arată „Până la” doar când evenimentul ține mai multe zile
+document.addEventListener('change', (ev) => {
+  if (!ev.target.matches('#dlg [name=multi]')) return
+  const w = $('#endwrap'), end = $('#dlg [name=ends_on]'), start = $('#dlg [name=starts_on]')
+  w.hidden = !ev.target.checked
+  if (ev.target.checked && !end.value) end.value = start.value
+})
+async function editEvent(e, copyFrom) {
+  const isNew = !e
+  e = e || copyFrom || { title: '', starts_on: todayLocal(), ends_on: null, time_text: '', tag: '', description: '', image: null, active: true }
+  const multi = !!(e.ends_on && e.ends_on !== e.starts_on)
+  const out = await dialog(`<h3>${isNew ? (copyFrom ? 'Eveniment nou (copie) — alege data' : 'Eveniment nou') : 'Editează evenimentul'}</h3>
+    <label class="f">Titlu<input name="title" value="${esc(e.title)}" required placeholder="Ex: Seară irish folk cu muzică live"></label>
+    <div class="grid2">
+      <label class="f">Data<input name="starts_on" type="date" value="${e.starts_on}" required></label>
+      <label class="f">Ora (opțional)<input name="time_text" value="${esc(e.time_text)}" placeholder="ex. 20:00"></label>
+    </div>
+    <label class="switch" style="font-size:14px;color:var(--ink);white-space:normal"><input type="checkbox" name="multi"${multi ? ' checked' : ''}> Ține mai multe zile (ofertă de sezon, festival…)</label>
+    <label class="f" id="endwrap"${multi ? '' : ' hidden'}>Până la (inclusiv)<input name="ends_on" type="date" value="${e.ends_on || ''}"></label>
+    <label class="f">Etichetă (opțional)<input name="tag" value="${esc(e.tag)}" list="evtags" placeholder="Muzică, Sport, Sărbători…">
+      <datalist id="evtags">${['Muzică', 'Sport', 'Petrecere', 'Sărbători', 'Ofertă', 'Atelier', 'Quiz'].map((t) => `<option value="${t}">`).join('')}</datalist></label>
+    <label class="f">Descriere<textarea name="description" placeholder="Ce se întâmplă, intrare liberă / bilet, rezervare recomandată…">${esc(e.description)}</textarea></label>
+    <div class="grid2" style="align-items:end">
+      <label class="f">Poză / afiș (opțional)<input name="file" type="file" accept="image/*"></label>
+      <div class="row">${e.image ? `<img src="${esc(e.image)}" style="width:56px;height:56px;border-radius:9px;object-fit:cover" alt=""><label class="switch"><input type="checkbox" name="noimg"> Scoate poza</label>` : '<span class="small mut">Fără poză</span>'}</div>
+    </div>
+    <p class="small mut" style="margin:4px 0 0">Poza apare <b>lată</b> (16:9) deasupra textului. JPG sau PNG, o micșorăm automat la 1200 px.</p>
+    <label class="switch" style="font-size:14px;color:var(--ink)"><input type="checkbox" name="active"${e.active ? ' checked' : ''}> Apare pe site</label>
+    <div class="acts">${isNew ? '' : '<button class="btn bad" value="delete" formnovalidate style="margin-right:auto">Șterge</button><button class="btn" value="copy" formnovalidate>Copiază</button>'}<button class="btn" value="cancel" formnovalidate>Înapoi</button><button class="btn p" value="save">Salvează</button></div>`,
+  async (fd, v, form) => {
+    if (v === 'delete') {
+      if (!confirm(`Ștergi „${e.title}”? (Poți și doar să-l ascunzi.)`)) return false
+      must(await sb.from('events').delete().eq('id', e.id)); return 'deleted'
+    }
+    if (v === 'copy') return { copy: { ...e, id: undefined, starts_on: todayLocal(), ends_on: null, active: true } }
+    const row = {
+      title: fd.get('title').trim(), starts_on: fd.get('starts_on'), time_text: fd.get('time_text').trim(), tag: fd.get('tag').trim(),
+      description: fd.get('description').trim(), active: !!fd.get('active'),
+      ends_on: fd.get('multi') && fd.get('ends_on') && fd.get('ends_on') !== fd.get('starts_on') ? fd.get('ends_on') : null,
+    }
+    if (row.ends_on && row.ends_on < row.starts_on) throw new Error('„Până la” trebuie să fie după data de început.')
+    row.image = fd.get('noimg') ? null : (e.image || null) // la „Copiază” păstrăm și poza
+    const file = fd.get('file')
+    if (file && file.size) {
+      $('button[value=save]', form).textContent = 'Se încarcă poza…'
+      const blob = await shrinkImage(file, 1200).catch(() => {
+        $('button[value=save]', form).textContent = 'Salvează'
+        throw new Error('Browserul nu poate citi poza (probabil HEIC). Alege o poză JPG sau PNG.')
+      })
+      const path = `events/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`
+      must(await sb.storage.from('menu').upload(path, blob, { contentType: 'image/jpeg', upsert: false }))
+      row.image = sb.storage.from('menu').getPublicUrl(path).data.publicUrl
+    }
+    must(isNew ? await sb.from('events').insert(row) : await sb.from('events').update(row).eq('id', e.id))
+    return 'saved'
+  })
+  // „Copiază”: deschide un eveniment nou cu aceleași texte și poză, doar data trebuie aleasă
+  if (out?.copy) return editEvent(null, out.copy)
+  if (out) { toast(out === 'deleted' ? 'Eveniment șters.' : 'Salvat. Apare pe site imediat.'); renderRoute() }
 }
 
 // ── ECHIPĂ ───────────────────────────────────────────────────────────────

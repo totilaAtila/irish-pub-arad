@@ -7,7 +7,7 @@ Site public + aplicația de administrare, pe Cloudflare Pages (irishpubarad.page
 ## Structură
 - `sketches/` – ce se publică (build output pe Cloudflare Pages)
   - `v1/`, `v2/` – cele două variante de design; ambele încarcă `assets/pub.js` (meniu, program, formular de rezervare live)
-  - `admin/` – PWA „Irish Pub Admin” (instalabilă, start_url `/admin/`): rezervări, meniu, program, echipă, notificări push
+  - `admin/` – PWA „Irish Pub Admin” (instalabilă, start_url `/admin/`): rezervări, meniu, program, evenimente, echipă, notificări push
   - `assets/config.js` – URL-ul Supabase + cheia publică (sigure în browser)
 - `functions/api/` – funcții Cloudflare Pages (server):
   - `reserve` – cerere de rezervare (validează programul, anti-spam, push către personal, email „am primit”)
@@ -29,7 +29,7 @@ Site public + aplicația de administrare, pe Cloudflare Pages (irishpubarad.page
 Cheile VAPID pentru push se generează singure la prima folosire și stau în tabela `app_secrets`.
 
 ## Roluri
-- **owner** (proprietar): tot (meniu, prețuri, program, zile închise, echipă)
+- **owner** (proprietar): tot (meniu, prețuri, program, zile închise, evenimente, echipă)
 - **staff** (personal): rezervări + „indisponibil azi” la produse
 
 Primul proprietar: Supabase → Authentication → Add user, apoi în SQL Editor:
