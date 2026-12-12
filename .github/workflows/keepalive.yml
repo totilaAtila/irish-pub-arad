@@ -1,0 +1,18 @@
+# Proiectele Supabase gratuite se opresc după ~7 zile fără activitate.
+# De 2 ori pe săptămână pingăm baza de date (direct și prin site), ca să rămână pornită și în perioadele liniștite.
+name: Supabase keep-alive
+on:
+  schedule:
+    - cron: '17 6 * * 1,4'   # luni și joi, ~08:17 ora României
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -fsS -X POST "https://wwrqeysvpmwkknqpycou.supabase.co/rest/v1/rpc/keepalive_ping" \
+            -H "apikey: sb_publishable_OR-6Z-HHr_gEzZJYnLUr_Q_4LEL4bMv" \
+            -H "Content-Type: application/json" -d '{"p_source":"github"}'
+      - name: Ping site (verifică și funcțiile)
+        run: curl -fsS https://irishpubarad.pages.dev/api/health || true
