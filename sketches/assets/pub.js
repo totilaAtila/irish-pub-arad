@@ -113,14 +113,15 @@
 
   // ── Formular rezervare ─────────────────────────────────────────────────
   function slotsFor(date) {
-    const s = sessionOf(date); if (!s) return []
     const now = nowLocal()
-    const step = S.slot_minutes || 30
+    const step = S.slot_minutes || 30, last = S.last_booking_minutes
     const out = []
-    for (let m = s.o; m <= s.c - S.last_booking_minutes && m < 1440; m += step) {
-      if (date === now.date && m < now.min + S.min_notice_minutes) continue
-      out.push(hhmm(m))
-    }
+    const ok = (m) => !(date === now.date && m < now.min + S.min_notice_minutes)
+    // întâi orele de după miezul nopții din programul zilei anterioare (ex. vineri până la 02:00 → sâmbătă 00:00–01:00)
+    const p = sessionOf(addDays(date, -1))
+    if (p && p.c > 1440) for (let m = p.o; m <= p.c - last; m += step) if (m >= 1440 && ok(m - 1440)) out.push(hhmm(m - 1440))
+    const s = sessionOf(date)
+    if (s) for (let m = s.o; m <= s.c - last && m < 1440; m += step) if (ok(m)) out.push(hhmm(m))
     return out
   }
   function setupForm() {
