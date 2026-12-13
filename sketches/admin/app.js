@@ -610,12 +610,13 @@ async function editEvent(e, copyFrom) {
     <label class="f" id="endwrap"${multi ? '' : ' hidden'}>Până la (inclusiv)<input name="ends_on" type="date" value="${e.ends_on || ''}"></label>
     <label class="f">Etichetă (opțional)<input name="tag" value="${esc(e.tag)}" list="evtags" placeholder="Muzică, Sport, Sărbători…">
       <datalist id="evtags">${['Muzică', 'Sport', 'Petrecere', 'Sărbători', 'Ofertă', 'Atelier', 'Quiz'].map((t) => `<option value="${t}">`).join('')}</datalist></label>
-    <label class="f">Descriere<textarea name="description" placeholder="Ce se întâmplă, intrare liberă / bilet, rezervare recomandată…">${esc(e.description)}</textarea></label>
+    <label class="f">Descriere<textarea name="description" rows="4" placeholder="Ce se întâmplă, intrare liberă / bilet, rezervare recomandată…">${esc(e.description)}</textarea></label>
+    <p class="small mut" style="margin:-4px 0 0">Poți pune <b>linkuri</b> în descriere (ex. pagina organizatorului): pe site apar cu previzualizare, ca în WhatsApp. Un link de <b>YouTube</b> devine video care se vede direct pe pagină. Pentru clipuri, urcă-le pe YouTube și pune linkul aici.</p>
     <div class="grid2" style="align-items:end">
       <label class="f">Poză / afiș (opțional)<input name="file" type="file" accept="image/*"></label>
       <div class="row">${e.image ? `<img src="${esc(e.image)}" style="width:56px;height:56px;border-radius:9px;object-fit:cover" alt=""><label class="switch"><input type="checkbox" name="noimg"> Scoate poza</label>` : '<span class="small mut">Fără poză</span>'}</div>
     </div>
-    <p class="small mut" style="margin:4px 0 0">Poza apare <b>lată</b> (16:9) deasupra textului. JPG sau PNG, o micșorăm automat la 1200 px.</p>
+    <p class="small mut" style="margin:4px 0 0">Poza (sau afișul) apare <b>întreagă</b>, într-un cadru de mărime fixă, fără să fie tăiată sau deformată; pe site, la apăsare, se mărește pe tot ecranul. JPG sau PNG de orice mărime: o micșorăm automat la 1600 px.</p>
     <label class="switch" style="font-size:14px;color:var(--ink)"><input type="checkbox" name="active"${e.active ? ' checked' : ''}> Apare pe site</label>
     <div class="acts">${isNew ? '' : '<button class="btn bad" value="delete" formnovalidate style="margin-right:auto">Șterge</button><button class="btn" value="copy" formnovalidate>Copiază</button>'}<button class="btn" value="cancel" formnovalidate>Înapoi</button><button class="btn p" value="save">Salvează</button></div>`,
   async (fd, v, form) => {
@@ -634,7 +635,7 @@ async function editEvent(e, copyFrom) {
     const file = fd.get('file')
     if (file && file.size) {
       $('button[value=save]', form).textContent = 'Se încarcă poza…'
-      const blob = await shrinkImage(file, 1200).catch(() => {
+      const blob = await shrinkImage(file, 1600).catch(() => {
         $('button[value=save]', form).textContent = 'Salvează'
         throw new Error('Browserul nu poate citi poza (probabil HEIC). Alege o poză JPG sau PNG.')
       })
