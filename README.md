@@ -6,7 +6,7 @@ Site public + aplicația de administrare, pe Cloudflare Pages (irishpubarad.page
 
 ## Structură
 - `sketches/` – ce se publică (build output pe Cloudflare Pages)
-  - `v1/`, `v2/` – cele două variante de design; ambele încarcă `assets/pub.js` (meniu, program, formular de rezervare live)
+  - `v1/` – site-ul public (designul ales: verde/auriu, urmează modul luminos/întunecat al telefonului); încarcă `assets/pub.js` (meniu, program, formular de rezervare live). Rădăcina `/` redirecționează aici, iar `/v2/` (variantă scoasă) duce tot aici prin `_redirects`.
   - `admin/` – PWA „Irish Pub Admin” (instalabilă, start_url `/admin/`): rezervări, meniu, program, evenimente, echipă, notificări push
   - `assets/config.js` – URL-ul Supabase + cheia publică (sigure în browser)
 - `functions/api/` – funcții Cloudflare Pages (server):
