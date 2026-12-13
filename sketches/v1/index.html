@@ -83,7 +83,7 @@ nav b span{color:var(--gold)}
 .item .mph{width:96px;--mph-h:128px;--mph-r:10px}
 .item .ph{width:96px;height:96px;border-radius:10px;background:var(--line);display:grid;place-items:center;font-size:12px;color:var(--mut);text-align:center}
 .item h3{font:700 17px "Work Sans";display:flex;justify-content:space-between;gap:8px}
-.item h3 span{color:light-dark(#9a6b00,var(--gold));white-space:nowrap}
+.item h3 span{color:light-dark(#835a00,var(--gold));white-space:nowrap}
 .item p{margin:4px 0 6px;font-size:14px;color:var(--mut);line-height:1.4}
 .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px}
 .meta i{font-style:normal;background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:99px}
@@ -132,12 +132,19 @@ label.chk input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;pad
 .hours{width:100%;border-collapse:collapse;font-size:16px}
 .hours td{padding:9px 0;border-bottom:1px solid var(--line)}
 .hours td:last-child{text-align:right;font-weight:700}
-.hours tr.today td{color:light-dark(#9a6b00,var(--gold))}
-.map{display:block;position:relative;border-radius:16px;overflow:hidden;min-height:300px;background:linear-gradient(135deg,#cfd8cf,#b7c6ba);text-decoration:none;color:#14211c}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
-.map .lbl{position:absolute;left:16px;bottom:16px;right:16px;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 6px 20px #0003}
+.hours tr.today td{color:light-dark(#835a00,var(--gold))}
+.map{display:flex;flex-direction:column;position:relative;border-radius:16px;overflow:hidden;min-height:300px;background:var(--mland);text-decoration:none;color:#14211c;--mland:light-dark(#ece6d6,#0f2a21);--mblk:light-dark(#ddd4bf,#173a2e);--mroad:light-dark(#fff,#26503f);--mwater:light-dark(#a8cad3,#133f4a);--mpark:light-dark(#c3d8b6,#164430);--mtree:light-dark(#9fbf90,#1f5a3c);--mlm:light-dark(#c9a96a,#b08a3e);--mch:light-dark(#a8473a,#a84a3c);--mwin:light-dark(#fff8e8,#0f2a21);--mtxt:light-dark(#2b3a33,#e6ece6);--mpin:#0e3b2c;--mharp:var(--gold);--mring:var(--gold)}
+.map svg{flex:1 1 0;width:100%;min-height:240px;overflow:visible;display:block}
+.m-land{fill:var(--mland)}.m-water{fill:var(--mwater)}.m-park{fill:var(--mpark)}.m-tree{fill:var(--mtree)}.m-blk{fill:var(--mblk)}
+.m-road{fill:none;stroke:var(--mroad);stroke-width:12;stroke-linecap:round}.m-blvd{fill:var(--mroad)}.m-tram{fill:none;stroke:var(--mblk);stroke-width:1.6;stroke-dasharray:3 2}
+.m-bridge{fill:none;stroke:var(--mtxt);stroke-width:1.4;opacity:.55}.m-bridge2{fill:none;stroke:var(--mroad);stroke-width:7}
+.m-lm{fill:var(--mlm)}.m-ln{stroke:var(--mlm);stroke-width:2}.m-ch{fill:var(--mch)}.m-win{fill:var(--mwin)}
+.m-pubb{fill:var(--mpin);stroke:var(--mring);stroke-width:2}.m-pinc{fill:var(--mpin);stroke:var(--mring);stroke-width:2.5}.m-harp{fill:var(--mharp);stroke:var(--mharp)}
+.m-txt text{font:600 12.5px "Work Sans",system-ui,sans-serif;fill:var(--mtxt);stroke:var(--mland);stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round}
+.m-txt .m-riv{font-style:italic;font-weight:500;font-size:13px;stroke:var(--mwater)}.m-txt .m-st{font-weight:500;font-size:10.5px;stroke:var(--mroad)}.m-txt .m-pub{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:16px}
+.map .lbl{position:relative;margin:0 12px 12px;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 6px 20px #0003}
 .map .lbl b{display:block}
-@media(max-width:760px){.ct .w{grid-template-columns:1fr}}
+@media(max-width:760px){.ct .w{grid-template-columns:1fr}.map svg{min-height:300px}}
 footer{background:var(--g);color:#cfe0d6;padding:28px 0;font-size:14px}
 footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer .legal-id{font-size:12px;opacity:.85}footer mark{background:#ffe9a8;color:#3d2c00;border-radius:3px;padding:0 3px}
@@ -262,12 +269,44 @@ footer .flogo{display:block;fill:currentColor;height:52px;width:auto;color:#fff;
     <table class="hours" id="hours"></table>
     <p style="margin-top:18px">Strada Blajului 2, 310130 Arad<br>Telefon: <a href="tel:+40728247474">+40 728 247 474</a><br>Urmărește-ne pe <a href="https://www.facebook.com/irishpubarad" target="_blank" rel="noopener">Facebook</a> și <a href="https://www.instagram.com/irish_pub_arad/" target="_blank" rel="noopener">Instagram</a></p>
   </div>
-  <a class="map" href="https://www.google.com/maps/search/?api=1&query=Irish+Pub+Strada+Blajului+2+Arad" target="_blank" rel="noopener" aria-label="Deschide locația în Google Maps">
-    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-20 90 L420 140"/><path d="M120 -20 L170 320"/><path d="M260 -20 L230 320"/></g>
-      <g stroke="#fff" stroke-width="6" fill="none" opacity=".8"><path d="M-20 220 L420 200"/><path d="M60 -20 L40 320"/><path d="M330 -20 L360 320"/></g>
-      <rect x="180" y="150" width="34" height="40" rx="4" fill="#a7b9ab"/><path d="M197 128 v22" stroke="#7f9584" stroke-width="4"/>
-      <path d="M232 98c-14 0-24 10-24 23 0 17 24 39 24 39s24-22 24-39c0-13-10-23-24-23z" fill="#0e3b2c"/><circle cx="232" cy="121" r="8" fill="#e0ad3a"/>
+  <a class="map" href="https://www.google.com/maps/search/?api=1&query=Irish+Pub+Strada+Blajului+2+Arad" target="_blank" rel="noopener">
+    <svg class="mapart" viewBox="0 -40 400 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <rect class="m-land" x="-500" y="-400" width="1400" height="1100"/>
+      <path class="m-water" d="M-500-400H900V30Q620 34 400 26T0 12T-500 14Z"/>
+      <path class="m-park" d="M-500 14Q-250 10 0 12T400 26Q620 34 900 30V52H-500Z"/>
+      <path class="m-bridge" d="M262-60L292 40M270-58L300 38"/>
+      <path class="m-bridge2" d="M266-59L296 39"/>
+      <g class="m-blk">
+        <rect x="-500" y="66" width="602" height="66" rx="6"/><rect x="-500" y="146" width="602" height="60" rx="6"/>
+        <rect x="120" y="66" width="104" height="140" rx="6"/>
+        <rect x="256" y="68" width="100" height="58" rx="6"/><rect x="372" y="70" width="528" height="56" rx="6"/>
+        <rect x="256" y="142" width="100" height="64" rx="6"/><rect x="372" y="142" width="528" height="64" rx="6"/>
+      </g>
+      <g class="m-road">
+        <path d="M-500 58Q0 54 900 62"/><path d="M111 52L111 214"/><path d="M240 214L238 56"/><path d="M364 214L364 58"/><path d="M240 134H900"/>
+      </g>
+      <rect class="m-blvd" x="-500" y="212" width="1400" height="34"/>
+      <path class="m-tram" d="M-500 236H900M-500 241H900"/>
+      <rect class="m-park" x="-500" y="250" width="1400" height="450"/>
+      <g class="m-tree"><circle cx="-60" cy="262" r="9"/><circle cx="-20" cy="266" r="8"/><circle cx="20" cy="261" r="9"/><circle cx="60" cy="265" r="8"/><circle cx="100" cy="262" r="9"/><circle cx="140" cy="266" r="8"/><circle cx="180" cy="261" r="9"/><circle cx="220" cy="265" r="8"/><circle cx="260" cy="262" r="9"/><circle cx="300" cy="266" r="8"/><circle cx="340" cy="261" r="9"/><circle cx="380" cy="265" r="8"/><circle cx="420" cy="262" r="9"/><circle cx="460" cy="266" r="8"/><circle cx="-30" cy="38" r="7"/><circle cx="40" cy="40" r="6"/><circle cx="150" cy="42" r="7"/><circle cx="330" cy="44" r="7"/><circle cx="440" cy="46" r="6"/></g>
+      <!-- Palatul Suciu -->
+      <g class="m-lm"><path d="M266 122V98h56v24z"/><path d="M322 122V86h16v36z"/><path d="M320 86q10-14 20 0z"/><path d="M330 70v4" class="m-ln"/></g>
+      <g class="m-win"><rect x="272" y="104" width="5" height="7"/><rect x="284" y="104" width="5" height="7"/><rect x="296" y="104" width="5" height="7"/><rect x="308" y="104" width="5" height="7"/><rect x="327" y="92" width="6" height="7"/><rect x="327" y="106" width="6" height="7"/></g>
+      <!-- Biserica Rosie -->
+      <g class="m-ch"><path d="M266 198v-26l20-14 20 14v26z"/><path d="M306 198v-42h18v42z"/><path d="M315 116l11 40h-22z"/></g>
+      <g class="m-win"><path d="M282 198v-12a4 4 0 0 1 8 0v12z"/><path d="M311 176v-10a4 4 0 0 1 8 0v10z"/><circle cx="315" cy="148" r="3"/></g>
+      <!-- pub -->
+      <rect class="m-pubb" x="192" y="160" width="32" height="40" rx="4"/>
+      <path class="m-pinc" d="M208 86c-17 0-29 12-29 28 0 21 29 46 29 46s29-25 29-46c0-16-12-28-29-28z"/>
+      <g class="m-harp" transform="translate(197 101) scale(.22)"><path d="M16.40,16.40 L25.04,10.64 L56.72,91.28 Q55.76,98.96 47.12,97.04 Z"/><path d="M20.24,14.48 C34.64,2.00 47.12,27.92 63.44,15.44 C70.16,9.68 74.00,3.92 80.72,4.88" fill="none" stroke-width="5.28" stroke-linecap="round"/><circle cx="80.72" cy="8.24" r="4.03"/><path d="M76.88,6.80 C88.40,38.48 78.80,71.12 50.96,94.16" fill="none" stroke-width="5.76" stroke-linecap="round"/><path d="M30.47,13.48 L31.23,23.95M35.55,14.84 L34.55,32.41M40.64,17.13 L37.88,40.88M45.82,19.50 L41.21,49.35M51.14,21.10 L44.53,57.81M56.66,21.06 L47.86,66.28M66.29,15.27 L51.19,74.75" stroke-width="2.4" stroke-linecap="round"/></g>
+      <g class="m-txt">
+        <text x="60" y="-4" class="m-riv">Mureș</text>
+        <text class="m-st" transform="translate(246 200) rotate(-90)">Str. Blajului</text>
+        <text x="298" y="62" class="m-lbl" text-anchor="middle">Palatul Suciu</text>
+        <text x="40" y="226" class="m-st">Bd. Revoluției</text>
+        <text x="306" y="224" class="m-lbl" text-anchor="middle">Biserica Roșie</text>
+        <text x="208" y="78" class="m-pub" text-anchor="middle">Irish Pub</text>
+      </g>
     </svg>
     <div class="lbl"><b>Irish Pub · Str. Blajului 2</b>În spatele bisericii · Deschide în Google Maps</div>
   </a>
