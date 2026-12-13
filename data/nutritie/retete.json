@@ -14,7 +14,7 @@
     { "id": 11, "nume": "Bulete de cartofi cu chiftele", "ingrediente": { "bulete_cartofi": 200, "chiftele": 150 } },
     { "id": 12, "nume": "Bruschetta", "ingrediente": { "paine_alba": 100, "rosii": 100, "ulei_masline": 8, "usturoi": 3 }, "nota": "„8 bucăți / 100 g” pâine în meniul tipărit + topping" },
     { "id": 13, "nume": "Crostini cu roșii", "ingrediente": { "paine_alba": 100, "rosii": 90, "ulei_masline": 8, "usturoi": 2 } },
-    { "id": 14, "nume": "Salată cu piept de pui", "ingrediente": { "salata_verde": 120, "pui_gratar": 130, "rosii": 80, "crutoane": 25, "sos_iaurt": 45 } },
+    { "id": 14, "nume": "Salată cu pui", "ingrediente": { "salata_verde": 100, "pui_gratar": 130, "rosii": 60, "ardei_gras": 40, "ceapa": 20, "castraveti": 40, "dressing": 20, "crutoane": 25 } },
     { "id": 15, "nume": "Salată Pub", "ingrediente": { "paste_fierte": 150, "rosii": 80, "pui_gratar": 100, "afine": 30, "crutoane": 25, "salata_verde": 35 } },
     { "id": 16, "nume": "Salată grecească", "ingrediente": { "rosii": 150, "castraveti": 100, "ceapa": 30, "feta": 60, "dressing": 10 } },
     { "id": 17, "nume": "Ciorbă bănățeană", "ingrediente": { "ciorba": 400 }, "ml": true, "nota": "fără pâinea servită alături" },

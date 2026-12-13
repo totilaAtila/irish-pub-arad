@@ -18,7 +18,7 @@ Valorile sunt **estimări** (rețete și gramaje presupuse), nu analize de labor
 | 11 | Bulete de cartofi cu chiftele | 350 g | 845 | 241 | 1008 | 14.4 | 3.4 | 18.9 | 1 | 9 | 1 |
 | 12 | Bruschetta | 211 g | 358 | 170 | 711 | 4.8 | 0.7 | 27 | 2.7 | 4.8 | 0.6 |
 | 13 | Crostini cu roșii | 200 g | 355 | 177 | 741 | 5.1 | 0.8 | 28.1 | 2.7 | 5 | 0.6 |
-| 14 | Salată cu piept de pui | 400 g | 417 | 104 | 435 | 3.6 | 0.7 | 6.1 | 1.5 | 11.6 | 0.4 |
+| 14 | Salată cu pui | 435 g | 457 | 105 | 439 | 4.3 | 0.7 | 6.1 | 1.6 | 10.5 | 0.4 |
 | 15 | Salată Pub | 420 g | 529 | 126 | 527 | 2.1 | 0.4 | 16.3 | 1.7 | 10.3 | 0.3 |
 | 16 | Salată grecească | 350 g | 257 | 74 | 310 | 5.1 | 2.8 | 4.3 | 2.7 | 3.1 | 0.5 |
 | 17 | Ciorbă bănățeană | 400 ml | 180 | 45 | 188 | 2 | 0.7 | 3.5 | 1 | 3.5 | 0.8 |
@@ -50,7 +50,7 @@ Valorile sunt **estimări** (rețete și gramaje presupuse), nu analize de labor
 - **Bulete de cartofi cu chiftele** (350 g): bulete / crochete de cartofi, prăjite 200, chifteluțe prăjite 150
 - **Bruschetta** (211 g): pâine albă / baghetă 100, roșii 100, ulei de măsline 8, usturoi 3. _„8 bucăți / 100 g” pâine în meniul tipărit + topping_
 - **Crostini cu roșii** (200 g): pâine albă / baghetă 100, roșii 90, ulei de măsline 8, usturoi 2
-- **Salată cu piept de pui** (400 g): salată verde 120, piept de pui la grătar 130, roșii 80, crutoane 25, sos de iaurt 45
+- **Salată cu pui** (435 g): salată verde 100, piept de pui la grătar 130, roșii 60, ardei gras 40, ceapă (roșie) 20, castraveți 40, dressing cu ulei (vinegretă) 20, crutoane 25
 - **Salată Pub** (420 g): paste fierte 150, roșii 80, piept de pui la grătar 100, afine 30, crutoane 25, salată verde 35
 - **Salată grecească** (350 g): roșii 150, castraveți 100, ceapă (roșie) 30, brânză feta / telemea 60, dressing cu ulei (vinegretă) 10
 - **Ciorbă bănățeană** (400 ml): ciorbă bănățeană (carne + legume, acrită) 400. _fără pâinea servită alături_

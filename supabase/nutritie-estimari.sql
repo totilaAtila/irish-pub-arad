@@ -14,7 +14,7 @@ with v(id, name, nutrition) as (values
   (11, 'Bulete de cartofi cu chiftele', '{"kcal":241,"fat":14.4,"sat_fat":3.4,"carbs":18.9,"sugar":1,"protein":9,"salt":1}'::jsonb),
   (12, 'Bruschetta', '{"kcal":170,"fat":4.8,"sat_fat":0.7,"carbs":27,"sugar":2.7,"protein":4.8,"salt":0.6}'::jsonb),
   (13, 'Crostini cu roșii', '{"kcal":177,"fat":5.1,"sat_fat":0.8,"carbs":28.1,"sugar":2.7,"protein":5,"salt":0.6}'::jsonb),
-  (14, 'Salată cu piept de pui', '{"kcal":104,"fat":3.6,"sat_fat":0.7,"carbs":6.1,"sugar":1.5,"protein":11.6,"salt":0.4}'::jsonb),
+  (14, 'Salată cu pui', '{"kcal":105,"fat":4.3,"sat_fat":0.7,"carbs":6.1,"sugar":1.6,"protein":10.5,"salt":0.4}'::jsonb),
   (15, 'Salată Pub', '{"kcal":126,"fat":2.1,"sat_fat":0.4,"carbs":16.3,"sugar":1.7,"protein":10.3,"salt":0.3}'::jsonb),
   (16, 'Salată grecească', '{"kcal":74,"fat":5.1,"sat_fat":2.8,"carbs":4.3,"sugar":2.7,"protein":3.1,"salt":0.5}'::jsonb),
   (17, 'Ciorbă bănățeană', '{"kcal":45,"fat":2,"sat_fat":0.7,"carbs":3.5,"sugar":1,"protein":3.5,"salt":0.8}'::jsonb),
