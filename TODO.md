@@ -58,6 +58,7 @@ Fiecare idee are: ce face, ce trebuie, întrebări pentru bar și un efort estim
 - **Harta meselor pentru rezervări**: alegi masa la confirmare, vezi gradul de ocupare pe ore. Efort: mediu.
 - **Statistici**: rezervări pe zi/oră, rată de refuz, produse „indisponibile” des. Efort: mic–mediu.
 - **Newsletter**: clienții care acceptă primesc evenimente/oferte pe email (cu dezabonare, GDPR). Efort: mediu.
+- **Aplicație instalabilă pentru clienți (PWA)**: acum doar /admin e instalabil; site-ul public rămâne un site rapid (SEO, rezervare din două atingeri, se poate pune pe ecranul principal din browser). Merită abia când are un motiv: notificări push pentru evenimente (cu acord) și/sau card de fidelitate. Se poate refolosi push-ul din admin. Efort: mediu.
 
 ---
 
