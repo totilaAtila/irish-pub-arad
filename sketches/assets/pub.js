@@ -154,6 +154,8 @@
 .evlp-d{font-size:13px;opacity:.8;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .evlp-d:empty{display:none}
 .evlp small{font-size:12px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evc{container-type:inline-size}
+@container (max-width:300px){.evlp{flex-direction:column}.evlp img{width:100%;min-height:0;aspect-ratio:1.91/1}}
 .evyt{grid-column:1/-1;margin-top:12px;max-width:520px;width:100%}
 .evyt button,.evyt iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:#000;cursor:pointer}
 .evyt button img{width:100%;height:100%;object-fit:cover;display:block}
