@@ -64,7 +64,8 @@ function parseMeta(html, base) {
 async function allowed(env, url) {
   const r = await fetch(`${env.SUPABASE_URL}/rest/v1/events?active=eq.true&select=description`, { headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY } })
   if (!r.ok) return false
-  return (await r.json()).some((e) => (e.description || '').includes(url))
+  // potrivire exactă cu linkurile extrase din descriere (aceeași regulă ca pe site), nu doar „conține textul”
+  return (await r.json()).some((e) => [...(e.description || '').matchAll(/https?:\/\/[^\s<>"']+/g)].some((m) => m[0].replace(/[.,;:!?)\]]+$/, '') === url))
 }
 
 async function meta(url) {
