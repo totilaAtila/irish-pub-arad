@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Irish Pub Arad – propuneri site</title><meta name="robots" content="noindex">
-<style>body{margin:0;font:17px/1.5 system-ui,sans-serif;background:#f5f4ef;color:#141414;display:grid;place-items:center;min-height:100vh;padding:20px}
-main{max-width:520px;width:100%}h1{font-size:30px;margin:0 0 6px}p{color:#666;margin:0 0 24px}
-a{display:block;padding:22px;border-radius:18px;text-decoration:none;margin-bottom:14px;font-weight:700;font-size:19px}
-a span{display:block;font-weight:400;font-size:15px;opacity:.8}.a{background:#0e3b2c;color:#fff}.b{background:#fff;color:#141414;border:1.5px solid #ddd}.b b{color:#ff5a1f}</style></head>
-<body><main><h1>Irish Pub Arad</h1><p>Două propuneri de design pentru site. Textele și pozele sunt provizorii.</p>
-<a class="a" href="v1/">Varianta 1 · Pub clasic<span>Verde închis cu auriu</span></a>
-<a class="b" href="v2/">Varianta 2 · <b>Modern</b><span>Alb, luminos, accent portocaliu</span></a>
-</main></body></html>
+<title>The Irish PUBlic House · Arad</title>
+<script>
+// Pagina principală deschide varianta închisă (v1); dacă vizitatorul a ales varianta deschisă (☀), deschide v2.
+var v = 'v1'; try { if (localStorage.getItem('pubVariant') === 'v2') v = 'v2' } catch (e) {}
+location.replace('/' + v + '/' + location.search + location.hash)
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/v1/"></noscript>
+<style>html{background:#0b1f18}</style>
+</head><body></body></html>

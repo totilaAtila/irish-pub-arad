@@ -18,6 +18,31 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus() } })
     matchMedia('(min-width:761px)').addEventListener('change', () => set(false))
   }
+  // Comutator variantă: v1 (închisă, verde/auriu) ↔ v2 (deschisă, portocaliu). Alegerea se ține minte în localStorage.
+  if (nav) {
+    const cur = location.pathname.startsWith('/v2') ? 'v2' : 'v1', other = cur === 'v1' ? 'v2' : 'v1'
+    const sun = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+    const moon = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
+    const vt = document.createElement('a')
+    vt.className = 'vt'; vt.href = '/' + other + '/'
+    const label = cur === 'v1' ? 'Varianta deschisă' : 'Varianta închisă'
+    vt.setAttribute('aria-label', label); vt.title = label
+    vt.innerHTML = cur === 'v1' ? sun : moon
+    const st = document.createElement('style')
+    st.textContent = '.vt{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:inherit;text-decoration:none;transition:background .2s}.vt:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.vt:focus-visible{outline:3px solid currentColor;outline-offset:2px}.vt+.burger{margin-left:0!important}@media(max-width:760px){.vt{margin-left:auto}}'
+    document.head.appendChild(st)
+    const w = nav.querySelector('.w'), burger = w.querySelector('.burger')
+    w.insertBefore(vt, burger || null)
+    try { localStorage.setItem('pubVariant', cur) } catch {}
+    vt.addEventListener('click', (e) => {
+      e.preventDefault()
+      try { localStorage.setItem('pubVariant', other) } catch {}
+      // rămâi la aceeași secțiune în varianta cealaltă
+      let id = ''
+      if (scrollY > 200) document.querySelectorAll('section[id]').forEach((s) => { if (s.getBoundingClientRect().top <= innerHeight * 0.35) id = s.id })
+      location.href = vt.href + (id ? '#' + id : '')
+    })
+  }
   const top = document.createElement('button')
   top.className = 'totop'; top.type = 'button'; top.setAttribute('aria-label', 'Înapoi sus')
   top.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
