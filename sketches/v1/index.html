@@ -113,15 +113,17 @@ summary{cursor:pointer;color:var(--mut);min-height:28px}
 .nut b{display:block;font-size:15px}
 /* events */
 .ev{background:var(--g);color:#fff}
-.evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.evc{background:var(--g2);border-radius:14px;padding:20px;display:grid;gap:6px;align-content:start}
-.evc .d{font-family:"Alfa Slab One";font-size:34px;color:var(--gold);line-height:1}
-.evc .t{font-size:13px;color:#b9cfc2}
-.evc h3{font:700 19px "Work Sans"}
-.evc p{margin:0;color:#d6e3db;font-size:15px}
-.tag{justify-self:start;font-size:12.5px;background:#ffffff1a;padding:3px 10px;border-radius:99px}
-.evc .evimg{order:-1;width:calc(100% + 40px);max-width:none;margin:-20px -20px 8px;aspect-ratio:16/9;object-fit:cover;border-radius:14px 14px 0 0}
-.evc .d.rng{font-size:26px}
+.evs{display:grid;gap:0;border-top:1px solid #ffffff2e}
+.evc{display:grid;grid-template-columns:120px minmax(0,1fr) auto;grid-template-areas:"d h g" "t p g";column-gap:22px;padding:22px 0;border-bottom:1px solid #ffffff2e}
+.evc .d{grid-area:d;font-family:"Alfa Slab One";font-size:32px;color:var(--gold);line-height:1}
+.evc .t{grid-area:t;font-size:13.5px;color:#b9cfc2;margin-top:6px}
+.evc h3{grid-area:h;font:700 21px "Work Sans"}
+.evc p{grid-area:p;margin:4px 0 0;color:#d6e3db;font-size:15px}
+.tag{grid-area:g;align-self:center;font-size:13px;font-weight:700;background:#ffffff1a;color:#fff;padding:6px 14px;border-radius:99px;white-space:nowrap}
+.evc .evlp,.evc .evyt,.evc .evig{grid-column:2/3!important}
+.evc .evimg{grid-column:2/3;width:100%;max-width:520px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:14px}
+.evc .d.rng{font-size:21px;line-height:1.15}
+@media(max-width:600px){.evc .evimg,.evc .evlp,.evc .evyt,.evc .evig{grid-column:1/-1!important}.evc{grid-template-columns:84px minmax(0,1fr);grid-template-areas:"d h" "t p" ". g"}.evc .d{font-size:23px}.evc .d.rng{font-size:17px}.tag{justify-self:start;margin-top:10px}}
 /* gallery */
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .gal img{flex:none;width:min(78vw,380px);aspect-ratio:4/3;object-fit:cover;border-radius:14px;scroll-snap-align:start}
