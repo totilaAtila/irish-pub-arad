@@ -50,7 +50,7 @@ nav b span{color:var(--gold)}
 @media(max-width:760px){.links{display:none}}
 /* hero */
 .hero{background:var(--g);color:#fff;padding:0;overflow-x:clip}
-.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:40px 48px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:40px 64px}
 .hero h1{font-size:clamp(40px,8vw,68px)}
 .hero h1 span{display:block;font-size:.42em;color:var(--gold);margin-top:10px;font-family:"Work Sans";font-weight:700}
 .hero p{font-size:18px;max-width:34em;color:#d6e3db}
@@ -67,11 +67,29 @@ nav b span{color:var(--gold)}
 .btn.je{background:#ff8000;color:#1a1a1a}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:760px){.hero .w{grid-template-columns:1fr;padding-top:20px}.pics{order:-1;height:62vw}}
-/* info strip */
-.strip{background:var(--gold);color:#1b1404;padding:22px 0}
-.strip .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.strip b{display:block;font-size:13px;opacity:.75;font-weight:500}
-.strip div{font-weight:700;font-size:18px}
+/* carduri info (preluate din v3) */
+.info{position:relative;z-index:2;margin-top:-26px;padding-bottom:8px}
+.info .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ic{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;text-decoration:none;color:var(--ink);box-shadow:0 8px 24px -14px #0e3b2c55;transition:transform .2s,border-color .2s}
+a.ic:hover{transform:translateY(-2px);border-color:var(--gold)}
+.ic svg{flex:none;width:42px;height:42px;padding:10px;border-radius:12px;background:light-dark(#0e3b2c,#e0ad3a);color:light-dark(#e0ad3a,#0e3b2c)}
+.ic b{display:block;font-size:13px;font-weight:500;color:var(--mut);margin-bottom:2px}
+.ic span{display:block;font-weight:700;font-size:17px;line-height:1.3}
+@media(max-width:960px){.info .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.info .w{grid-template-columns:1fr;gap:8px}.ic{padding:10px 14px;align-items:center;border-radius:14px}.ic svg{width:36px;height:36px;padding:8px;border-radius:10px}.ic div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex:1}.ic b{margin:0}.ic span{font-size:16px;text-align:right}}
+/* header: buton Rezervă pe desktop, program sub logo pe mobil (preluate din v3) */
+.navcta{min-height:40px;padding:0 16px;font-size:15px;border-radius:10px;flex:none}
+.navhours{display:none;align-items:center;gap:6px;font-size:12px;color:#d6e3db;white-space:nowrap}
+.navhours .dot{width:7px;height:7px}
+@media(max-width:999px){.navcta{display:none}}
+@media(max-width:760px){
+ nav .w{display:grid;grid-template-columns:1fr auto auto;column-gap:6px;row-gap:1px;align-content:center;height:60px}
+ nav .w>*{grid-row:1/3}
+ nav .w>b{grid-row:1;grid-column:1}
+ nav .w>.navhours{display:flex;grid-row:2;grid-column:1}
+ nav .logo{height:30px}
+ html{scroll-padding-top:68px}
+}
 /* menu */
 .tabs{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin:8px 0 20px;scrollbar-width:none}
 .tab{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "Work Sans";cursor:pointer}
@@ -184,7 +202,9 @@ footer .flogo{display:block;fill:currentColor;height:52px;width:auto;color:#fff;
 
 <nav><div class="w">
   <b><svg class="logo" width="144" height="34" aria-hidden="true"><use href="#logo"/></svg><span class="sr">The Irish PUBlic House</span></b>
+  <span class="navhours" aria-hidden="true"><span class="dot" id="navDot"></span><span id="navOpen">Deschis azi 16:00 – 00:00</span></span>
   <div class="links"><a href="#meniu">Meniu</a><a href="#evenimente">Evenimente</a><a href="#rezervari">Rezervări</a><a href="#livrare">Livrare</a><a href="#contact">Contact</a></div>
+  <a class="btn gold navcta" href="#rezervari">Rezervă o masă</a>
 </div></nav>
 <main>
 
@@ -205,11 +225,11 @@ footer .flogo{display:block;fill:currentColor;height:52px;width:auto;color:#fff;
   </div>
 </div></header>
 
-<div class="strip"><div class="w">
-  <div><b>Program</b>Zilnic 16:00 – 00:00</div>
-  <div><b>Adresă</b>Str. Blajului 2, Arad</div>
-  <div><b>Telefon</b><a href="tel:+40728247474">0728 247 474</a></div>
-  <div><b>Livrare</b>Prin Just Eat</div>
+<div class="info"><div class="w">
+  <a class="ic" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Program</b><span>Zilnic 16:00 – 00:00</span></div></a>
+  <a class="ic" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Adresă</b><span>Str. Blajului 2, Arad</span></div></a>
+  <a class="ic" href="tel:+40728247474"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><div><b>Telefon</b><span>0728 247 474</span></div></a>
+  <a class="ic" href="#livrare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-3-8H8M15 9h3l3 8M12 9l1-3h3"/></svg><div><b>Livrare</b><span>Prin Just Eat</span></div></a>
 </div></div>
 
 <section id="meniu"><div class="w">
@@ -372,6 +392,7 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
 });
 }
 </script>
+<script>addEventListener('DOMContentLoaded',()=>{const t=document.getElementById('openTxt'),d=document.getElementById('dot'),nt=document.getElementById('navOpen'),nd=document.getElementById('navDot');if(!t||!nt)return;const f=()=>{nt.textContent=t.textContent.replace('Deschis acum · ','Deschis · ');nd.className=d.className};f();new MutationObserver(f).observe(t,{childList:true,characterData:true,subtree:true});new MutationObserver(f).observe(d,{attributes:true})})</script>
 <script src="/assets/config.js"></script>
 <script src="/assets/pub.js?v=mph3" defer></script>
 <script src="/assets/ui.js?v=vt2" defer></script>
