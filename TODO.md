@@ -7,7 +7,7 @@ Fiecare idee are: ce face, ce trebuie, întrebări pentru bar și un efort estim
 
 ## 0. Înainte de lansare (obligatoriu)
 
-- [ ] **Clientul alege designul**: v1 (verde/auriu) sau v2 (deschis/portocaliu). Celălalt se șterge, iar cel ales devine pagina principală.
+- [ ] **Designul**: site-ul are ambele variante, v1 (închisă, verde/auriu) implicit și v2 (deschisă, portocaliu) din iconița ☀/☾. Clientul confirmă că păstrăm amândouă (sau alege una, iar cealaltă se șterge).
 - [ ] **Șterge valorile nutriționale demo** de la cele 6 produse completate ca exemplu (Pub Burger, Nachos & sos cașcaval, Salată cu pui, Ham & cheese „The Classic”, Guinness 500 ml, Shot cozonac). Sunt estimări, nu rețetele barului.
 - [ ] **Prețuri, gramaje și alergeni reali** pentru tot meniul. Multe prețuri din schiță sunt inventate; meniul tipărit le are pe cele reale.
 - [ ] **Câmpurile galbene** din `/termeni` (firmă, CUI, Reg. Com., sediu, email, cât se păstrează masa).
