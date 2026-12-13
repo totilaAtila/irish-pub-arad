@@ -124,6 +124,14 @@ summary{cursor:pointer;color:var(--mut);min-height:28px}
 .evc .evimg{grid-column:2/3;width:100%;max-width:520px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:14px}
 .evc .d.rng{font-size:21px;line-height:1.15}
 @media(max-width:600px){.evc .evimg,.evc .evlp,.evc .evyt,.evc .evig{grid-column:1/-1!important}.evc{grid-template-columns:84px minmax(0,1fr);grid-template-areas:"d h" "t p" ". g"}.evc .d{font-size:23px}.evc .d.rng{font-size:17px}.tag{justify-self:start;margin-top:10px}}
+/* cursoare: lupă pe pozele care se măresc, „play” pe clipuri */
+:root{--cur-zoom:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='13' cy='13' r='9' fill='%23e0ad3a' stroke='%230e3b2c' stroke-width='2.5'/%3E%3Cpath d='M20 20l8 8' stroke='%230e3b2c' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M20 20l8 8' stroke='%23e0ad3a' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M9 13h8M13 9v8' stroke='%230e3b2c' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") 13 13,zoom-in;--cur-play:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e0ad3a' stroke='%230e3b2c' stroke-width='2.5'/%3E%3Cpath d='M12.5 9.5v13l11-6.5z' fill='%230e3b2c'/%3E%3C/svg%3E") 16 16,pointer}
+@media(hover:hover){.gal img,.mph,.mph img,.evc .evimg{cursor:var(--cur-zoom)!important;transition:filter .2s,transform .2s}
+.gal img:hover,.mph:hover img,.evc .evimg:hover{filter:brightness(1.08)}
+.evyt button,.evig button{cursor:var(--cur-play)!important}
+.evyt button:hover .play{transform:scale(1.12)}.evyt .play{transition:transform .2s}
+.evig button:hover{filter:brightness(1.08)}
+.lb,.evzoom{cursor:zoom-out}.lb img{cursor:default}}
 /* gallery */
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .gal img{flex:none;width:min(78vw,380px);aspect-ratio:4/3;object-fit:cover;border-radius:14px;scroll-snap-align:start}
