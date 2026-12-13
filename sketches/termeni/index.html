@@ -107,7 +107,7 @@ footer{color:var(--mut);font-size:14px;padding:0 0 40px;display:flex;flex-wrap:w
 </main>
 <footer class="w"><a href="/" class="back2">← Înapoi la site</a><span>© The Irish PUBlic House, Arad</span></footer>
 <script>
-// Înapoi la varianta de site de unde ai venit (v1 / v2 / site-ul final).
+// Înapoi la varianta de site de unde ai venit (v1 / site-ul final).
 try { const r = new URL(document.referrer); if (r.origin === location.origin && r.pathname !== location.pathname) document.querySelectorAll('#back,.back2').forEach((a) => { a.href = r.pathname }) } catch {}
 </script>
 </body>

@@ -1,4 +1,4 @@
-// Meniu rapid (hamburger) în bara de sus pe telefon + buton „sus” — comun pentru ambele design-uri.
+// Meniu rapid (hamburger) în bara de sus pe telefon + buton „sus” — comun pentru site.
 (() => {
   const nav = document.querySelector('nav'), links = nav && nav.querySelector('.links')
   if (nav && links) {
@@ -17,41 +17,6 @@
     document.addEventListener('click', (e) => { if (!panel.hidden && !nav.contains(e.target)) set(false) })
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus() } })
     matchMedia('(min-width:761px)').addEventListener('change', () => set(false))
-  }
-  // Comutator variantă: v1 (închisă, verde/auriu) ↔ v2 (deschisă, portocaliu). Alegerea se ține minte în localStorage.
-  if (nav) {
-    const cur = location.pathname.startsWith('/v2') ? 'v2' : 'v1', other = cur === 'v1' ? 'v2' : 'v1'
-    const sun = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
-    const moon = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
-    const vt = document.createElement('a')
-    vt.className = 'vt'; vt.href = '/' + other + '/'
-    const label = cur === 'v1' ? 'Varianta deschisă' : 'Varianta închisă'
-    vt.setAttribute('aria-label', label); vt.title = label
-    vt.innerHTML = (cur === 'v1' ? sun : moon) + '<span class="vtl">' + label + '</span>'
-    const st = document.createElement('style')
-    st.textContent = '.vt{flex:none;min-width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;color:inherit;text-decoration:none;transition:background .2s}.vt:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.vt:focus-visible{outline:3px solid currentColor;outline-offset:2px}.vt+.burger{margin-left:0!important}.vtl{display:none}@media(min-width:1000px){.vt{padding:0 12px 0 10px}.vtl{display:inline}}@media(max-width:760px){.vt{margin-left:auto}}.quick .vtq{display:flex;align-items:center;gap:10px}'
-    document.head.appendChild(st)
-    const w = nav.querySelector('.w'), burger = w.querySelector('.burger')
-    w.insertBefore(vt, burger || null)
-    // și în meniul rapid de pe telefon, cu text
-    const panelQ = nav.querySelector('.quick')
-    let vtq = null
-    if (panelQ) {
-      vtq = document.createElement('a'); vtq.className = 'vtq'; vtq.href = vt.href
-      vtq.innerHTML = (cur === 'v1' ? sun : moon) + label
-      panelQ.insertBefore(vtq, panelQ.lastElementChild)
-    }
-    try { localStorage.setItem('pubVariant', cur) } catch {}
-    const go = (e) => {
-      e.preventDefault()
-      try { localStorage.setItem('pubVariant', other) } catch {}
-      // rămâi la aceeași secțiune în varianta cealaltă
-      let id = ''
-      if (scrollY > 200) document.querySelectorAll('section[id]').forEach((s) => { if (s.getBoundingClientRect().top <= innerHeight * 0.35) id = s.id })
-      location.href = vt.href + (id ? '#' + id : '')
-    }
-    vt.addEventListener('click', go)
-    if (vtq) vtq.addEventListener('click', go)
   }
   const top = document.createElement('button')
   top.className = 'totop'; top.type = 'button'; top.setAttribute('aria-label', 'Înapoi sus')

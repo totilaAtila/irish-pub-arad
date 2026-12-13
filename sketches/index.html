@@ -19,9 +19,9 @@
 <meta property="og:image:alt" content="Burger dublu cu cheddar, roșii și ceapă roșie la Irish Pub Arad">
 <meta name="twitter:card" content="summary_large_image">
 <script>
-// Pagina principală deschide varianta închisă (v1); dacă vizitatorul a ales varianta deschisă (☀), deschide v2.
-var v = 'v1'; try { if (localStorage.getItem('pubVariant') === 'v2') v = 'v2' } catch (e) {}
-location.replace('/' + v + '/' + location.search + location.hash)
+// Pagina principală deschide site-ul (v1). Varianta v2 a fost scoasă; /v2/ redirecționează spre /v1/ (vezi _redirects).
+try { localStorage.removeItem('pubVariant') } catch (e) {}
+location.replace('/v1/' + location.search + location.hash)
 </script>
 <noscript><meta http-equiv="refresh" content="0;url=/v1/"></noscript>
 <style>html{background:#0b1f18}</style>

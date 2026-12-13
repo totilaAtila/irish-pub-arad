@@ -7,17 +7,17 @@ Fiecare idee are: ce face, ce trebuie, întrebări pentru bar și un efort estim
 
 ## 0. Înainte de lansare (obligatoriu)
 
-- [ ] **Designul**: site-ul are ambele variante, v1 (închisă, verde/auriu) implicit și v2 (deschisă, portocaliu) din iconița ☀/☾. Clientul confirmă că păstrăm amândouă (sau alege una, iar cealaltă se șterge).
+- [x] **Designul**: ales v1 (verde/auriu) cu cardurile, butonul din antet și programul pe mobil preluate din v3. v2, v3 și comutatorul ☀/☾ au fost scoase (13 dec 2026).
 - [ ] **Șterge valorile nutriționale demo** de la cele 6 produse completate ca exemplu (Pub Burger, Nachos & sos cașcaval, Salată cu pui, Ham & cheese „The Classic”, Guinness 500 ml, Shot cozonac). Sunt estimări, nu rețetele barului.
 - [ ] **Prețuri, gramaje și alergeni reali** pentru tot meniul. Multe prețuri din schiță sunt inventate; meniul tipărit le are pe cele reale.
 - [ ] **Câmpurile galbene** din `/termeni` (firmă, CUI, Reg. Com., sediu, email, cât se păstrează masa).
-- [ ] **Domeniu .ro** pe numele clientului, legat la Cloudflare Pages. Apoi: înlocuiește `irishpubarad.pages.dev` cu domeniul nou în `sketches/index.html`, `v1/index.html`, `v2/index.html` (canonical, og:url, og:image, datele JSON-LD pentru Google) și scoate `<meta name="robots" content="noindex">` din v1/v2, ca site-ul să apară în Google. Verifică programul din JSON-LD (acum zilnic 16:00–00:00).
+- [ ] **Domeniu .ro** pe numele clientului, legat la Cloudflare Pages. Apoi: înlocuiește `irishpubarad.pages.dev` cu domeniul nou în `sketches/index.html`, `v1/index.html` (canonical, og:url, og:image, datele JSON-LD pentru Google) și scoate `<meta name="robots" content="noindex">` din v1, ca site-ul să apară în Google. Verifică programul din JSON-LD (acum zilnic 16:00–00:00).
 - [ ] **Google Business Profile**: linkul „Website” să ducă la site, nu la Just Eat.
 - [ ] **Redenumește organizația Supabase** (numele s-a stricat la creare).
 - [ ] **Backup săptămânal** al meniului și setărilor (export automat, de ex. GitHub Action). Rezervările doar cu păstrare limitată: copiile mai vechi de 3 luni se șterg, ca să respectăm termenul promis în `/termeni`.
 - [ ] **Oferta de preț** către client (document).
 - [ ] Poze proprii de la bar (fără poze de pe Google Maps).
-- [ ] **Logo original de la bar**: logo-ul de pe site (antet, subsol, favicon, iconițe admin, imaginea de share) e redesenat de noi după poza de profil de pe Instagram (harpă + „Irish Pub” + „food ☘ drink”). Cerem barului fișierul original (vectorial sau PNG mare), apoi înlocuim: simbolurile `#logo`/`#logo-f` din `v1`/`v2/index.html` și antetul din `termeni/index.html`, `assets/img/logo.svg`, `assets/img/harp-mark.svg`, `favicon.svg`/`.ico`, `apple-touch-icon.png`, `admin/icons/*`.
+- [ ] **Logo original de la bar**: logo-ul de pe site (antet, subsol, favicon, iconițe admin, imaginea de share) e redesenat de noi după poza de profil de pe Instagram (harpă + „Irish Pub” + „food ☘ drink”). Cerem barului fișierul original (vectorial sau PNG mare), apoi înlocuim: simbolurile `#logo`/`#logo-f` din `v1/index.html` și antetul din `termeni/index.html`, `assets/img/logo.svg`, `assets/img/harp-mark.svg`, `favicon.svg`/`.ico`, `apple-touch-icon.png`, `admin/icons/*`.
 - [ ] Predarea conturilor (Gmail, Cloudflare, Supabase, GitHub) către administratorul pubului; după schimbarea parolei Gmail se regenerează parola de aplicație SMTP.
 
 ---
