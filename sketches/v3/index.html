@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Irish Pub Arad · The Irish PUBlic House</title>
+<meta name="description" content="Pub irlandez pe Str. Blajului 2, în spatele bisericii din Arad: Guinness la draft, burgeri, cartofi de casă și terasă liniștită. Rezervări online, livrare prin Just Eat.">
+<link rel="canonical" href="https://irishpubarad.pages.dev/v1/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FDF9F2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Irish PUBlic House">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:title" content="Irish Pub Arad · The Irish PUBlic House">
+<meta property="og:description" content="Pub irlandez pe Str. Blajului 2, în spatele bisericii din Arad: Guinness la draft, burgeri, cartofi de casă și terasă liniștită. Rezervări online, livrare prin Just Eat.">
+<meta property="og:url" content="https://irishpubarad.pages.dev/">
+<meta property="og:image" content="https://irishpubarad.pages.dev/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(localStorage.getItem('pubV3Theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="/assets/fonts/v3.css">
+<style>
+/* v3 — după designul Google Stitch „The Irish PUBlic House — Design System”: crem de berărie, verde irlandez, cupru; Bitter + Poppins + Spline Sans Mono */
+:root{color-scheme:light;
+ --pri:light-dark(#003629,#9ED1BD);--on-pri:light-dark(#fff,#00382A);--pri-c:#1B4D3E;--on-pri-c:#8ABDA9;
+ --sec:light-dark(#954A00,#FFB785);--on-sec:light-dark(#fff,#502400);
+ --bg:light-dark(#FDF9F2,#141310);--ink:light-dark(#1C1C18,#E6E2DB);--mut:light-dark(#404945,#C0C9C3);
+ --lo:light-dark(#F7F3EC,#1C1C18);--c:light-dark(#F1EDE6,#20201C);--hi:light-dark(#EBE8E1,#2B2A26);--top:light-dark(#fff,#0F0E0B);
+ --line:light-dark(#C0C9C3,#404945);--ok:#1B6B46;
+ --sh:0 8px 24px light-dark(rgba(28,28,24,.06),rgba(0,0,0,.35));
+ --ease:cubic-bezier(.2,0,0,1)}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/26px Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+img{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Bitter,Georgia,serif;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{white-space:nowrap;font-family:"Spline Sans Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;font-weight:600}
+.lbl{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.2px;color:var(--mut)}
+.eyebrow{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.2px;color:var(--sec)}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+section{padding:64px 0}
+.alt{background:var(--lo);border-block:1px solid var(--line)}
+h2.big{font-size:36px;line-height:44px;font-weight:700;letter-spacing:-.4px}
+.sub{color:var(--mut);font-size:14px;line-height:22px;margin-top:8px;max-width:65ch}
+@media(max-width:760px){section{padding:48px 0}.w{padding:0 16px}h2.big{font-size:28px;line-height:34px;letter-spacing:-.25px}}
+
+/* butoane */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;border-radius:999px;font:600 14px/20px Poppins,sans-serif;letter-spacing:.1px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s ease-out,border-color .15s ease-out}
+.btn.p{background:var(--pri);color:var(--on-pri)}.btn.p:hover{background:light-dark(var(--pri-c),#b5e0cf)}
+.btn.s{background:var(--top);color:var(--pri);border-color:var(--line)}.btn.s:hover{background:var(--lo)}
+.btn.cu{background:var(--sec);color:var(--on-sec)}.btn.cu:hover{opacity:.95}
+.btn:focus-visible,.tab:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sec);outline-offset:2px}
+
+/* antet */
+nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{height:80px;display:flex;align-items:center;gap:24px}
+nav .w>b{display:flex;align-items:center;gap:10px;flex:none;font-weight:400;cursor:default}
+.mark{width:40px;height:40px;border-radius:50%;background:var(--pri);display:grid;place-items:center;flex:none}
+.mark svg{width:26px;height:26px;fill:var(--on-pri);stroke:var(--on-pri)}
+.bn{display:flex;flex-direction:column}
+.bn strong{font:600 16px/22px Bitter,serif}
+.bn small{font-size:12px;line-height:16px;color:var(--mut)}
+.bn .openm{display:none;font-family:"Spline Sans Mono",monospace;color:var(--pri)}
+@media(max-width:1080px){.bn .openm{display:block}.bn .addr{display:none}}
+.links{display:flex;gap:24px;margin:0 auto}
+.links a{text-decoration:none;font-weight:600;font-size:14px;transition:color .15s ease-out}.links a:hover{color:var(--pri)}
+.nr{display:flex;align-items:center;gap:16px;flex:none}
+.open{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--c);color:var(--pri);font:500 12px/16px "Spline Sans Mono",monospace}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}.dot.off{background:#BA1A1A}
+.nr .btn{padding:10px 24px}
+.thm{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--lo);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.thm svg{width:20px;height:20px}
+@media(max-width:1080px){.nr .open{display:none}}
+@media(max-width:900px){.nr .btn{display:none}}
+@media(max-width:760px){.links{display:none}nav .w{height:68px;gap:10px}.nr{margin-left:auto;gap:6px}.bn strong{font-size:15px}}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:var(--lo);color:var(--ink);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:none}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:.15s}
+.burger.on span:nth-child(1){transform:translateY(6px) rotate(45deg)}.burger.on span:nth-child(2){opacity:0}.burger.on span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:760px){.burger{display:flex}}
+.quick{display:flex;flex-direction:column;padding:8px 16px 14px;background:var(--lo);border-top:1px solid var(--line)}
+.quick[hidden]{display:none}
+.quick a{text-decoration:none;padding:12px 4px;font-weight:600;font-size:15px;border-bottom:1px solid var(--line)}.quick a:last-child{border:0;color:var(--pri)}
+
+/* hero */
+.hero .g{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.hero .tx{display:flex;flex-direction:column;gap:24px}
+.pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 14px;border-radius:999px;background:var(--lo);border:1px solid var(--line);font-size:12px;line-height:16px;font-weight:500}
+.pill .ic{width:18px;height:18px;color:var(--sec)}
+.hero h1{font-size:52px;line-height:58px;font-weight:700;letter-spacing:-.75px}
+.hero p{font-size:16px;line-height:26px;color:var(--mut);max-width:60ch}
+.hero .bt{display:flex;flex-wrap:wrap;gap:16px;padding-top:4px}
+.ph1{border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:var(--top);aspect-ratio:5/4}
+.ph1 img{display:block;width:100%;height:100%;object-fit:cover}
+.qi{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.qi>*{background:var(--lo);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;gap:16px;align-items:flex-start;text-decoration:none;transition:border-color .15s ease-out}
+.qi a:hover{border-color:var(--pri)}.qi a.cu:hover{border-color:var(--sec)}
+.qi .ic{color:var(--pri)}.qi .cu .ic{color:var(--sec)}
+.qi div{display:flex;flex-direction:column;gap:4px}
+.qi .v{font-weight:600;font-size:16px;line-height:24px}.qi .v.mono{font-size:14px;line-height:20px}
+@media(max-width:900px){.hero .g{grid-template-columns:1fr}.qi{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hero{padding-top:32px}.hero h1{font-size:32px;line-height:38px;letter-spacing:-.4px}.hero .bt{flex-direction:column}.hero .bt .btn{width:100%}.qi{gap:8px}.qi>*{padding:16px;gap:10px;flex-direction:column;border-radius:12px}.qi .v{font-size:14px;line-height:20px}.qi .v.mono{font-size:11.5px;letter-spacing:-.2px}.qi>*{padding:14px}}
+
+/* carduri prezentare */
+.fc{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.fc article{background:var(--top);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.fc img{display:block;width:100%;height:256px;object-fit:cover}
+.fc .b{padding:24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.fc h2{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.15px}
+.fc p{font-size:14px;line-height:22px;color:var(--mut)}
+.more{display:inline-flex;align-items:center;gap:4px;margin-top:auto;padding-top:8px;font-weight:600;font-size:14px;color:var(--pri);text-decoration:none}.more:hover{text-decoration:underline}
+.more .ic{width:18px;height:18px}
+@media(max-width:760px){.fc{grid-template-columns:1fr;gap:16px}.fc img{height:210px}}
+
+/* meniu (randat live din admin prin pub.js) */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 24px}
+.tab{padding:10px 24px;border-radius:999px;border:1px solid var(--line);background:var(--lo);color:var(--ink);font:600 14px/20px Poppins,sans-serif;cursor:pointer;transition:background .15s ease-out}
+.tab:hover{background:var(--c)}
+.tab[aria-selected=true]{background:var(--pri);color:var(--on-pri);border-color:var(--pri)}
+@media(max-width:760px){.tabs{gap:6px}.tab{padding:8px 16px}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:16px}}
+.item{background:var(--top);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-content:start;box-shadow:var(--sh)}
+.item>div{grid-column:1;grid-row:1;min-width:0}
+.item .mph{grid-column:2;grid-row:1;width:96px;--mph-h:120px;--mph-r:12px}
+.item .ph{grid-column:2;grid-row:1;width:96px;height:96px;border-radius:12px;background:var(--c);display:grid;place-items:center;text-align:center;font-size:11px;line-height:14px;color:var(--mut);padding:6px}
+.item h3{font:600 20px/26px Bitter,serif;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.item h3 span{font:600 14px/20px "Spline Sans Mono",monospace;color:var(--pri);white-space:nowrap}
+.item p{font-size:14px;line-height:22px;color:var(--mut);margin-top:8px}
+.meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.meta i{font-style:normal;padding:2px 10px;border-radius:999px;background:var(--c);color:var(--mut);font-size:12px;line-height:18px;font-weight:500}
+.meta i:first-child:not(.al){font-family:"Spline Sans Mono",monospace;background:none;border:1px solid var(--line);padding:1px 9px}
+.item details{grid-column:1/-1;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.item summary{cursor:pointer;color:var(--pri);font-size:12px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.item summary::-webkit-details-marker{display:none}
+.item summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .22s var(--ease)}
+.item details[open] summary::after{transform:rotate(-135deg)}
+.nut{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font:500 12px/16px "Spline Sans Mono",monospace;color:var(--mut)}
+.nut b{color:var(--ink);margin-right:4px}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+@media(max-width:760px){.item{padding:16px}.item .mph,.item .ph{width:80px}.item .ph{height:80px}.item h3{font-size:18px;line-height:24px}}
+
+/* evenimente (pub.js) */
+.evh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.evh a{font-weight:600;font-size:14px;color:var(--pri)}
+.evs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+@media(max-width:900px){.evs{grid-template-columns:1fr 1fr}}@media(max-width:600px){.evs{grid-template-columns:1fr;gap:16px}}
+.evc{background:var(--top);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.evc .d{order:-2;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--c);color:var(--pri);font:600 12px/16px "Spline Sans Mono",monospace}
+.evc .t{order:-1;font-size:12px;color:var(--sec);font-weight:500}
+.evc .tag{order:5;font-size:12px;color:var(--mut);font-weight:500;padding-top:8px;border-top:1px solid var(--line);margin-top:auto}
+.evc h3{font:600 20px/26px Bitter,serif}
+.evc p{font-size:14px;line-height:22px;color:var(--mut)}
+.evc .evimg{width:100%;border-radius:12px;margin-top:4px}
+
+/* galerie */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px}
+.gal img{flex:none;width:300px;height:300px;object-fit:cover;border-radius:16px;scroll-snap-align:start;border:1px solid var(--line)}
+@media(max-width:760px){.gal img{width:78vw;height:78vw}}
+
+/* rezervări */
+.res .g{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:start}
+.res .l{display:flex;flex-direction:column;gap:24px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;counter-reset:s}
+.steps li{display:flex;gap:16px;align-items:flex-start;counter-increment:s;font-size:14px;line-height:22px;padding-top:4px}
+.steps li::before{content:counter(s);width:32px;height:32px;margin-top:-4px;border-radius:50%;background:var(--pri);color:var(--on-pri);display:grid;place-items:center;flex:none;font:600 12px/1 "Spline Sans Mono",monospace}
+.call{background:var(--lo);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;gap:16px;align-items:center;font-size:14px;line-height:22px;color:var(--mut)}
+.call .ic{color:var(--pri)}.call a{color:var(--pri);text-decoration:none}.call a:hover{text-decoration:underline}
+#f{background:var(--top);border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:var(--sh);display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
+#f label{display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:16px;font-weight:500}
+#f .f{grid-column:1/-1}
+#f input:not([type=checkbox]),#f select,#f textarea{width:100%;border-radius:12px;background:var(--top);color:var(--ink);border:1px solid var(--line);padding:12px 16px;font:400 14px/22px Poppins,sans-serif;min-height:48px}
+#f select,#f input[type=date]{font-family:"Spline Sans Mono",monospace;font-weight:500}
+#f textarea{min-height:72px;resize:vertical}
+#f input:focus,#f select:focus,#f textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}
+#f .chk{flex-direction:row;align-items:flex-start;gap:8px;color:var(--mut)}
+#f .chk input{margin-top:2px;width:18px;height:18px;accent-color:var(--pri);flex:none}
+#f .chk a{color:var(--pri)}
+#f button{grid-column:1/-1;justify-self:start}
+.ok{grid-column:1/-1;display:none;background:var(--lo);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:22px;color:var(--pri);font-weight:500}
+form>*{min-width:0}input,select,textarea{min-width:0;max-width:100%}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block}input::-webkit-date-and-time-value{text-align:left}
+@media(max-width:900px){.res .g{grid-template-columns:1fr}}
+@media(max-width:760px){#f{padding:16px;gap:16px 8px}#f button{justify-self:stretch}}
+
+/* livrare */
+.del{padding:32px 0;background:var(--lo);border-top:1px solid var(--line)}
+.del article{background:var(--pri-c);color:#fff;border-radius:24px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.del h2{font-size:24px;line-height:30px;font-weight:600;color:#fff}
+.del p{color:var(--on-pri-c);font-size:16px;line-height:26px;margin-top:4px}
+.del .btn{background:#954A00;color:#fff;flex:none}
+@media(max-width:760px){.del article{flex-direction:column;align-items:stretch;padding:24px;gap:20px}}
+
+/* program + hartă */
+.ct{background:var(--c);border-top:1px solid var(--line)}
+.ct .g{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:start}
+.ct h2{font-size:24px;line-height:30px;font-weight:600}
+.hours{width:100%;border-collapse:separate;border-spacing:0;background:var(--top);border:1px solid var(--line);border-radius:16px;padding:12px 24px;margin:16px 0;font-size:14px;line-height:22px}
+.hours td{padding:5px 0;color:var(--mut)}
+.hours td:last-child{text-align:right;font:600 14px/20px "Spline Sans Mono",monospace;color:var(--ink)}
+.hours tr.today td{color:var(--pri);font-weight:600}
+.cinfo{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:22px;color:var(--mut)}
+.cinfo a{color:var(--pri)}
+.mapc{background:var(--top);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.mapc .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mapc h3{font:600 20px/26px Bitter,serif}.mapc .hd p{font-size:14px;color:var(--mut)}
+.gm{display:inline-flex;align-items:center;gap:4px;padding:8px 16px;border-radius:999px;background:var(--c);color:var(--pri);font-weight:600;font-size:14px;text-decoration:none;transition:background .15s ease-out}.gm:hover{background:var(--hi)}
+.gm .ic{width:18px;height:18px}
+.map{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:#14211c;--mpin:#003629;--mring:#fff}
+.mapimg{display:block;position:relative}.mapimg img{display:block;width:100%;height:auto}
+.mk{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.mk b{font:500 12px/1 Poppins,sans-serif;background:#fff;color:#14211c;padding:6px 10px;border-radius:99px;box-shadow:0 2px 8px #0005;white-space:nowrap;margin-bottom:3px}
+.mk svg{width:26px;height:34px;filter:drop-shadow(0 2px 3px #0006)}.mk .pn{fill:#954A00;stroke:#fff;stroke-width:3}.mk circle{fill:#fff}
+.mk.pub b{background:var(--mpin);color:#fff;font-size:14px;font-weight:600;padding:7px 12px}.mk.pub svg{width:40px;height:52px}.mk.pub .pn{fill:var(--mpin);stroke:var(--mring)}.mk .hp{fill:var(--mring);stroke:var(--mring)}
+@media(max-width:900px){.ct .g{grid-template-columns:1fr}}
+@media(max-width:760px){.mapc{padding:16px}.mk b{font-size:11px;padding:5px 8px}.mk svg{width:22px;height:29px}.mk.pub b{font-size:12px;padding:6px 10px}.mk.pub svg{width:32px;height:42px}}
+
+footer{background:var(--c);color:var(--mut);font-size:12px;line-height:18px;padding:0 0 32px}
+footer .w>div{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:flex-start}
+footer a{color:var(--pri)}
+footer .flogo{display:block;fill:currentColor;height:46px;width:auto;color:var(--ink);--harp:var(--sec);margin-bottom:8px}
+footer mark{background:#ffe9a8;color:#3d2c00;border-radius:3px;padding:0 3px}
+footer .anpc img{width:170px;height:auto;display:block;border-radius:8px;margin-top:8px}
+
+/* bara de jos pe telefon */
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--top);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.15);display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;padding:6px;margin-bottom:env(safe-area-inset-bottom)}
+.bar .btn{padding:0 8px;min-height:46px}
+@media(min-width:761px){.bar{display:none}body{padding-bottom:0}}
+.totop{position:fixed;right:16px;bottom:24px;z-index:25;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:.22s;background:var(--pri);color:var(--on-pri);box-shadow:var(--sh)}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:760px){.totop{bottom:calc(86px + env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="-2 -87 490 116"><path d="M37.8 -33.3Q38.3 -32.3 37.2 -31.7Q26.4 -26 16.5 -31.3Q6.6 -36.6 5.9 -46.9Q5.2 -57.1 11.8 -65.1Q18.5 -73.1 30.3 -73.4Q35 -73.5 39.7 -71.5Q44.3 -69.5 46.4 -67.8Q51.4 -63.3 54.9 -60.7Q58.4 -58.1 62.2 -60Q63.4 -60.6 64 -59.7Q64.6 -58.8 62.8 -57.7Q52.1 -50.8 51.4 -45.6Q50.6 -40.4 58.7 -28.2Q66.2 -16.8 64 -8.7Q61.8 -0.5 53.8 5.3Q46.1 10.8 37 11.7Q27.8 12.6 19.8 5.4Q15.9 1.9 12.5 -1Q9.2 -3.9 4.4 -0.8Q3.1 0.1 2.4 -0.6Q1.7 -1.4 2.5 -2.3Q17.2 -17.2 31.2 -1.8Q37.7 5.3 42.9 6.1Q48 6.9 51.9 3.5Q55.5 0 54.8 -5.1Q54.2 -10.3 48.4 -19.1Q40.4 -31.2 40.7 -37.5Q41 -43.9 50.2 -51.4Q50.8 -51.9 50.6 -52.3Q50.5 -52.8 49.7 -52.8Q43.7 -52.8 38.4 -58.1Q33 -63.3 25.2 -63.4Q18.1 -63 14.3 -58.5Q10.4 -54.1 11.2 -45.6Q12 -37.1 20 -33.5Q28 -30 36.2 -33.6Q37.4 -34.1 37.8 -33.3ZM87.6 -36.6 87.6 -12.9Q87.6 -11.4 88.4 -10.9L91.9 -8.9Q93 -8.2 95.3 -11.3Q95.8 -11.9 96.5 -11.5Q97.3 -11.2 96.5 -10.3Q91.4 -4.6 88.7 0.9Q87.8 2.1 86.9 0.9Q84.1 -2.2 81.8 -3.9Q79.4 -5.6 74.8 -6.6Q73.9 -6.9 73.9 -7.4Q73.9 -8 74.6 -8.2Q77.8 -8.7 77.8 -13.8V-34.5Q77.8 -39.5 75.9 -40.6Q73.8 -42 72.4 -39.6Q71.9 -38.5 71.2 -39.1Q70.5 -39.6 71.2 -40.8Q72.7 -43 74 -45.4Q75.2 -47.7 76.6 -50Q77.4 -51.5 78.8 -50.6Q86 -47.1 87.4 -41.8Q87.5 -41.3 88 -41.2Q88.4 -41.1 88.8 -41.5L96.3 -50.1Q96.6 -50.4 97 -50.4Q97.4 -50.4 97.6 -50L102.7 -40.2Q102.9 -39.7 102.6 -39.4L96.8 -32.3Q96.4 -32 96 -32Q95.6 -32.1 95.5 -32.5L91.5 -39.8Q91.3 -40.1 90.9 -40.2Q90.5 -40.2 90.1 -39.9L87.8 -37.1Q87.6 -36.9 87.6 -36.6ZM112.8 -11.5 112.5 -38.2Q112.5 -39.2 112.2 -39.7Q111 -41.7 110.2 -40.7L108.3 -38.7Q107.5 -37.8 106.8 -38.5Q106.1 -39.2 107 -40.4Q109.1 -43.1 110.8 -45.8Q112.5 -48.4 114.4 -51.1Q115.1 -52 116.2 -51Q118.2 -48.5 120.2 -46.7Q122.1 -44.8 125.7 -42.7Q126.8 -42.3 126.6 -41.7Q126.5 -41.2 126 -41.2Q124.7 -40.7 123.7 -39.5Q122.8 -38.3 122.8 -35.5V-14.8Q122.8 -9.9 124.6 -8.7Q126.8 -7.5 128.1 -9.8Q128.6 -10.7 129.3 -10.2Q130 -9.7 129.3 -8.5Q127.8 -6.2 126.6 -3.9Q125.3 -1.6 124 0.7Q123 2.1 121.7 1.3Q117.3 -0.8 115.1 -3.9Q112.8 -6.9 112.8 -11.5ZM119.9 -69.4Q125.3 -69.4 124.9 -64.2Q124.6 -61.6 121.6 -58.9Q118.6 -56.2 116.8 -56.3Q115 -56.3 114.1 -59.1Q113.2 -61.9 113.4 -64.2Q113.5 -66.5 115.6 -67.9Q117.6 -69.4 119.9 -69.4ZM151 -60.5Q157.9 -62.3 163.6 -59.7Q167.4 -57.8 169.6 -54.5Q171.7 -51.3 171.3 -47.2Q170.8 -43.2 168.6 -41.2Q166.4 -39.3 165 -38.2Q163.6 -37.1 162.3 -35.9Q159.8 -33.6 161.9 -31.7Q168.5 -26 169.5 -22.1Q170.5 -18.2 168.1 -15.2Q164.8 -11.1 161.1 -7.4Q157.3 -3.8 153.7 0Q151.9 1.8 151.5 -0.2Q150.8 -2.9 145.7 -4.9Q140.6 -6.9 135 -8.8Q133.9 -9.2 134.8 -10.3Q136.1 -11.6 137.5 -13Q139 -14.4 140.4 -15.7Q142.6 -17.7 141.9 -19.3Q141.2 -20.9 139.3 -22.9Q134.5 -27.9 134.6 -32.2Q134.8 -36.6 137.8 -39.9Q140.6 -43 144.1 -45.5Q147.6 -48.1 150.7 -51.3Q151.1 -51.6 151.7 -51Q158.3 -45.2 162.6 -45.2Q167 -45.1 168.3 -47.8Q169.6 -50.4 168.1 -53.3Q166.5 -56.2 163 -58.2Q157.7 -60.8 151.3 -58.6Q150 -58.2 149.8 -59.2Q149.6 -60.2 151 -60.5ZM143.2 -16.7Q142.7 -15.8 143.5 -15.4Q147 -13.8 150.4 -12.2Q153.9 -10.6 157.4 -9.2Q159.9 -8.1 162.3 -12Q165.3 -16.8 154.3 -24.7Q152.6 -25.7 150.1 -23.7ZM150 -26.8Q150.5 -26.4 151 -26.9L160.1 -35.7Q160.5 -36.2 160.4 -36.6Q160.2 -37.1 159.6 -37.1Q156.8 -37.4 153.5 -39.3Q148 -42.3 146.4 -43.4Q144.7 -44.5 142.1 -41.5Q138.9 -37.6 142.1 -34.1Q145.4 -30.6 150 -26.8ZM176.5 -64.2Q175.9 -65.1 176.6 -65.6Q177.3 -66.2 178.1 -65.3Q180.2 -62.6 181.5 -59.5Q181.7 -59 182.2 -59Q182.7 -58.9 183 -59.4Q185.8 -64.5 191.9 -67.3Q198 -70 204.2 -69.5Q205.5 -69.4 205.5 -68.5Q205.5 -67.5 204.3 -67.6Q199.2 -67.9 195.4 -65.2Q191.6 -62.5 191.6 -54.9L191.7 -43.9Q191.7 -43.5 192.1 -43.2Q192.5 -43 192.9 -43.3Q195.6 -44.7 198.3 -46.5Q201 -48.2 203.3 -50.4Q205.1 -52.2 205.3 -49.8Q205.5 -48 206.8 -46.6Q208.2 -45.2 209.3 -43.8Q215.9 -35.4 216.1 -25.6Q216.4 -11.3 206 -0.3Q195.5 10.7 187 16.6Q185.8 17.4 185.2 16.8Q184.7 16.3 185.5 15.5Q192.4 9.4 199.4 2.2Q206.4 -5 205.8 -20.7Q205.5 -26.9 203.9 -32.3Q202.3 -37.7 198.1 -41.4Q196 -43.2 192.2 -41.3Q191.7 -41.2 191.7 -40.6L191.9 -11.1Q191.9 -7.1 195.1 -7.8Q195.8 -8 196.3 -8.5Q196.9 -9.1 197.5 -9.5Q198.2 -9.9 198.7 -9.4Q199.3 -8.9 198.7 -8.4Q196.3 -5.8 193.9 -3.5Q191.5 -1.3 190.1 1.4Q189.6 2.6 188.4 1.4Q184 -3.3 178.9 -5.6Q177.2 -6.5 178.7 -7.2Q181.8 -8.3 181.7 -13.7L181.6 -46.3Q181.6 -52.9 180.2 -57.1Q178.7 -61.3 176.5 -64.2Z M328.3 -36.7Q329.4 -37.5 330.1 -36.8Q330.8 -36 329.5 -34.7Q327.6 -33 325.1 -32.4Q322.5 -31.8 319.9 -31.8Q312.1 -31.6 306.9 -36.5Q301.8 -41.3 301.8 -49.7Q301.8 -58.1 308.3 -64.1Q314.8 -70.1 325.9 -70.1Q332.6 -69.9 337.2 -66.7Q341.8 -63.5 344.4 -59.1Q344.7 -58.4 345.4 -58.8L366.6 -69.8Q368 -70.4 368.6 -69.6Q369.2 -68.8 368.3 -68Q364.8 -65.5 367.4 -61.1Q369.9 -56.7 375.7 -52Q387.3 -42.4 386.7 -32.5Q386.1 -22.6 379.5 -13.5Q372 -3.3 364.7 0Q357.3 3.4 347.2 -2.2Q346.8 -2.5 346.5 -2.3Q346.1 -2.1 346.1 -1.7Q345.3 4.4 343.5 8.6Q341.8 12.7 338.1 16.2Q337.4 16.8 336.8 16.4Q336.2 16 336.7 15.1Q340.5 7.3 339.2 -5.9Q339.2 -6.3 338.7 -6.5Q329 -10.4 324.1 -5.7Q323.3 -4.8 322.5 -5.4Q321.8 -6 322.5 -6.9Q330.1 -16.8 337.3 -17.4Q337.7 -17.4 337.9 -17.6Q338 -17.8 338 -18.3Q337.5 -24.6 336.8 -30.8Q336.2 -37.1 335.7 -43.4Q334.9 -50.5 330.8 -55.7Q326.7 -60.9 320.6 -61Q314.1 -61.4 309.6 -57.8Q305.1 -54.3 305.1 -47.9Q305.1 -41.5 309.2 -37.8Q313.3 -34.1 320.2 -34.1Q325.2 -34 328.3 -36.7ZM346.1 -55.5Q346.9 -53.3 347.2 -51Q347.5 -48.8 347.6 -46.8Q347.9 -36.4 347.5 -29.2Q347.1 -21.9 346.9 -15.9Q346.9 -15.3 347.4 -15.2Q349.8 -14.1 352.6 -12.5Q362.5 -6.7 368.3 -7.9Q374.2 -9.1 377.7 -14.6Q385.4 -26.9 368.1 -40.9Q362.2 -45.6 358.1 -49.9Q354.1 -54.2 353.8 -59Q353.8 -59.6 353.4 -59.8Q353 -59.9 352.6 -59.7L346.4 -56.5Q345.8 -56.2 346.1 -55.5ZM420.3 -12.1 420.3 -32.4Q420.3 -40.6 417.3 -41.5Q417 -41.7 417 -42.1Q417 -42.5 417.3 -42.8Q421.7 -45.9 424.5 -51.6Q424.7 -52 425.2 -52Q425.7 -52 425.9 -51.6Q428.5 -45.9 433.4 -42.8Q433.7 -42.5 433.7 -42.1Q433.7 -41.7 433.3 -41.5Q430.1 -40.6 430.2 -32.4V-15.2Q430.2 -10.2 432 -9.1Q434.1 -7.7 435.5 -10.2Q436 -11.1 436.8 -10.6Q437.5 -10.1 436.7 -8.9Q435.3 -6.6 434 -4.3Q432.7 -2 431.4 0.3Q430.5 1.7 429.1 0.8Q421.8 -2.6 420.5 -8Q420.4 -8.3 419.9 -8.5Q419.4 -8.6 419.2 -8.3Q416.5 -6.1 413.7 -3.6Q410.9 -1.2 409.9 0.9Q409 2.1 408.1 0.8Q405.4 -2.3 402.8 -4Q400.3 -5.6 396 -6.6Q395.1 -7 395.1 -7.5Q395.2 -8 395.8 -8.2Q397 -8.6 398 -9.8Q399 -11 399 -13.8V-34.5Q399 -39.5 397.1 -40.6Q394.9 -41.9 393.6 -39.5Q393.1 -38.6 392.4 -39.1Q391.7 -39.6 392.4 -40.8Q393.9 -43 395.1 -45.4Q396.4 -47.7 397.8 -50Q398.6 -51.5 400 -50.6H400.1Q408.9 -45.9 408.9 -37.9L408.8 -12.9Q408.8 -11.5 409.5 -11L413.7 -7.5Q414.2 -7.1 414.9 -7.4Q418.8 -10.5 420 -11.4Q420.3 -11.6 420.3 -12.1ZM442.5 -63.9Q442 -64.9 442.7 -65.4Q443.4 -65.9 444.1 -65Q446.4 -62.1 447.7 -59.1Q447.9 -58.5 448.3 -58.4Q448.7 -58.3 449.1 -58.9Q454.4 -67.6 466.6 -68.9Q467.7 -68.9 467.8 -68Q467.9 -67.1 466.7 -67Q461.7 -66.7 459.6 -64.3Q457.6 -61.9 457.6 -54.6L457.8 -42Q457.8 -41.4 458.1 -41.2Q458.5 -41.1 458.9 -41.3Q462 -42.9 465.1 -44.9Q468.2 -46.8 470.8 -49.3Q472.6 -51.2 472.9 -48.7Q473.1 -46.9 474.4 -45.5Q475.8 -44 476.9 -42.7Q482.5 -35.4 482.1 -27.1Q481.6 -18.7 476.5 -13.5Q474.4 -11.3 471.9 -9.3Q469.3 -7.2 467.5 -5L467.4 -5.1Q464.5 -1.3 463 1.7Q462.4 3.1 461.3 1.7Q455.9 -4.9 444.9 -8.3Q443.9 -8.7 443.9 -9.2Q444 -9.7 444.7 -9.9Q447.8 -11 447.8 -16.4L447.7 -46Q447.6 -52.6 446.2 -56.8Q444.7 -61 442.5 -63.9ZM457.8 -38.7 458 -13.8Q458 -13.1 458.5 -12.8L466 -8.3Q467.2 -7.7 468.1 -8.5L468.9 -9.4Q469 -9.4 469 -9.5Q473 -15.2 473 -23.8Q472.9 -28.6 470.9 -32.6Q469 -36.6 465.7 -40.2Q463.6 -42.5 458.2 -39.4Q457.8 -39.1 457.8 -38.7Z"/><g style="fill:var(--harp,currentColor);stroke:var(--harp,currentColor)"><path d="M228.03,-67.74 L235.82,-72.94 L264.40,-0.19 Q263.54,6.74 255.74,5.01 Z"/><path d="M231.49,-69.47 C244.48,-80.73 255.74,-57.35 270.47,-68.61 C276.53,-73.80 279.99,-79.00 286.05,-78.13" fill="none" stroke-width="4.76" stroke-linecap="round"/><circle cx="286.05" cy="-75.10" r="3.64"/><path d="M282.59,-76.40 C292.98,-47.82 284.32,-18.38 259.21,2.41" fill="none" stroke-width="5.20" stroke-linecap="round"/><path d="M236.11,-69.99 L238.41,-68.57" stroke-width="1.39" stroke-linecap="round"/><path d="M240.73,-70.37 L241.41,-60.93" stroke-width="1.39" stroke-linecap="round"/><path d="M245.31,-69.15 L244.41,-53.30" stroke-width="1.39" stroke-linecap="round"/><path d="M249.90,-67.08 L247.41,-45.66" stroke-width="1.39" stroke-linecap="round"/><path d="M254.57,-64.95 L250.41,-38.02" stroke-width="1.39" stroke-linecap="round"/><path d="M259.37,-63.51 L253.41,-30.38" stroke-width="1.39" stroke-linecap="round"/><path d="M264.35,-63.54 L256.41,-22.74" stroke-width="1.39" stroke-linecap="round"/><path d="M273.04,-68.76 L259.41,-15.10" stroke-width="1.39" stroke-linecap="round"/></g></symbol><symbol id="logo-f" viewBox="-2 -87 490 132"><path d="M37.8 -33.3Q38.3 -32.3 37.2 -31.7Q26.4 -26 16.5 -31.3Q6.6 -36.6 5.9 -46.9Q5.2 -57.1 11.8 -65.1Q18.5 -73.1 30.3 -73.4Q35 -73.5 39.7 -71.5Q44.3 -69.5 46.4 -67.8Q51.4 -63.3 54.9 -60.7Q58.4 -58.1 62.2 -60Q63.4 -60.6 64 -59.7Q64.6 -58.8 62.8 -57.7Q52.1 -50.8 51.4 -45.6Q50.6 -40.4 58.7 -28.2Q66.2 -16.8 64 -8.7Q61.8 -0.5 53.8 5.3Q46.1 10.8 37 11.7Q27.8 12.6 19.8 5.4Q15.9 1.9 12.5 -1Q9.2 -3.9 4.4 -0.8Q3.1 0.1 2.4 -0.6Q1.7 -1.4 2.5 -2.3Q17.2 -17.2 31.2 -1.8Q37.7 5.3 42.9 6.1Q48 6.9 51.9 3.5Q55.5 0 54.8 -5.1Q54.2 -10.3 48.4 -19.1Q40.4 -31.2 40.7 -37.5Q41 -43.9 50.2 -51.4Q50.8 -51.9 50.6 -52.3Q50.5 -52.8 49.7 -52.8Q43.7 -52.8 38.4 -58.1Q33 -63.3 25.2 -63.4Q18.1 -63 14.3 -58.5Q10.4 -54.1 11.2 -45.6Q12 -37.1 20 -33.5Q28 -30 36.2 -33.6Q37.4 -34.1 37.8 -33.3ZM87.6 -36.6 87.6 -12.9Q87.6 -11.4 88.4 -10.9L91.9 -8.9Q93 -8.2 95.3 -11.3Q95.8 -11.9 96.5 -11.5Q97.3 -11.2 96.5 -10.3Q91.4 -4.6 88.7 0.9Q87.8 2.1 86.9 0.9Q84.1 -2.2 81.8 -3.9Q79.4 -5.6 74.8 -6.6Q73.9 -6.9 73.9 -7.4Q73.9 -8 74.6 -8.2Q77.8 -8.7 77.8 -13.8V-34.5Q77.8 -39.5 75.9 -40.6Q73.8 -42 72.4 -39.6Q71.9 -38.5 71.2 -39.1Q70.5 -39.6 71.2 -40.8Q72.7 -43 74 -45.4Q75.2 -47.7 76.6 -50Q77.4 -51.5 78.8 -50.6Q86 -47.1 87.4 -41.8Q87.5 -41.3 88 -41.2Q88.4 -41.1 88.8 -41.5L96.3 -50.1Q96.6 -50.4 97 -50.4Q97.4 -50.4 97.6 -50L102.7 -40.2Q102.9 -39.7 102.6 -39.4L96.8 -32.3Q96.4 -32 96 -32Q95.6 -32.1 95.5 -32.5L91.5 -39.8Q91.3 -40.1 90.9 -40.2Q90.5 -40.2 90.1 -39.9L87.8 -37.1Q87.6 -36.9 87.6 -36.6ZM112.8 -11.5 112.5 -38.2Q112.5 -39.2 112.2 -39.7Q111 -41.7 110.2 -40.7L108.3 -38.7Q107.5 -37.8 106.8 -38.5Q106.1 -39.2 107 -40.4Q109.1 -43.1 110.8 -45.8Q112.5 -48.4 114.4 -51.1Q115.1 -52 116.2 -51Q118.2 -48.5 120.2 -46.7Q122.1 -44.8 125.7 -42.7Q126.8 -42.3 126.6 -41.7Q126.5 -41.2 126 -41.2Q124.7 -40.7 123.7 -39.5Q122.8 -38.3 122.8 -35.5V-14.8Q122.8 -9.9 124.6 -8.7Q126.8 -7.5 128.1 -9.8Q128.6 -10.7 129.3 -10.2Q130 -9.7 129.3 -8.5Q127.8 -6.2 126.6 -3.9Q125.3 -1.6 124 0.7Q123 2.1 121.7 1.3Q117.3 -0.8 115.1 -3.9Q112.8 -6.9 112.8 -11.5ZM119.9 -69.4Q125.3 -69.4 124.9 -64.2Q124.6 -61.6 121.6 -58.9Q118.6 -56.2 116.8 -56.3Q115 -56.3 114.1 -59.1Q113.2 -61.9 113.4 -64.2Q113.5 -66.5 115.6 -67.9Q117.6 -69.4 119.9 -69.4ZM151 -60.5Q157.9 -62.3 163.6 -59.7Q167.4 -57.8 169.6 -54.5Q171.7 -51.3 171.3 -47.2Q170.8 -43.2 168.6 -41.2Q166.4 -39.3 165 -38.2Q163.6 -37.1 162.3 -35.9Q159.8 -33.6 161.9 -31.7Q168.5 -26 169.5 -22.1Q170.5 -18.2 168.1 -15.2Q164.8 -11.1 161.1 -7.4Q157.3 -3.8 153.7 0Q151.9 1.8 151.5 -0.2Q150.8 -2.9 145.7 -4.9Q140.6 -6.9 135 -8.8Q133.9 -9.2 134.8 -10.3Q136.1 -11.6 137.5 -13Q139 -14.4 140.4 -15.7Q142.6 -17.7 141.9 -19.3Q141.2 -20.9 139.3 -22.9Q134.5 -27.9 134.6 -32.2Q134.8 -36.6 137.8 -39.9Q140.6 -43 144.1 -45.5Q147.6 -48.1 150.7 -51.3Q151.1 -51.6 151.7 -51Q158.3 -45.2 162.6 -45.2Q167 -45.1 168.3 -47.8Q169.6 -50.4 168.1 -53.3Q166.5 -56.2 163 -58.2Q157.7 -60.8 151.3 -58.6Q150 -58.2 149.8 -59.2Q149.6 -60.2 151 -60.5ZM143.2 -16.7Q142.7 -15.8 143.5 -15.4Q147 -13.8 150.4 -12.2Q153.9 -10.6 157.4 -9.2Q159.9 -8.1 162.3 -12Q165.3 -16.8 154.3 -24.7Q152.6 -25.7 150.1 -23.7ZM150 -26.8Q150.5 -26.4 151 -26.9L160.1 -35.7Q160.5 -36.2 160.4 -36.6Q160.2 -37.1 159.6 -37.1Q156.8 -37.4 153.5 -39.3Q148 -42.3 146.4 -43.4Q144.7 -44.5 142.1 -41.5Q138.9 -37.6 142.1 -34.1Q145.4 -30.6 150 -26.8ZM176.5 -64.2Q175.9 -65.1 176.6 -65.6Q177.3 -66.2 178.1 -65.3Q180.2 -62.6 181.5 -59.5Q181.7 -59 182.2 -59Q182.7 -58.9 183 -59.4Q185.8 -64.5 191.9 -67.3Q198 -70 204.2 -69.5Q205.5 -69.4 205.5 -68.5Q205.5 -67.5 204.3 -67.6Q199.2 -67.9 195.4 -65.2Q191.6 -62.5 191.6 -54.9L191.7 -43.9Q191.7 -43.5 192.1 -43.2Q192.5 -43 192.9 -43.3Q195.6 -44.7 198.3 -46.5Q201 -48.2 203.3 -50.4Q205.1 -52.2 205.3 -49.8Q205.5 -48 206.8 -46.6Q208.2 -45.2 209.3 -43.8Q215.9 -35.4 216.1 -25.6Q216.4 -11.3 206 -0.3Q195.5 10.7 187 16.6Q185.8 17.4 185.2 16.8Q184.7 16.3 185.5 15.5Q192.4 9.4 199.4 2.2Q206.4 -5 205.8 -20.7Q205.5 -26.9 203.9 -32.3Q202.3 -37.7 198.1 -41.4Q196 -43.2 192.2 -41.3Q191.7 -41.2 191.7 -40.6L191.9 -11.1Q191.9 -7.1 195.1 -7.8Q195.8 -8 196.3 -8.5Q196.9 -9.1 197.5 -9.5Q198.2 -9.9 198.7 -9.4Q199.3 -8.9 198.7 -8.4Q196.3 -5.8 193.9 -3.5Q191.5 -1.3 190.1 1.4Q189.6 2.6 188.4 1.4Q184 -3.3 178.9 -5.6Q177.2 -6.5 178.7 -7.2Q181.8 -8.3 181.7 -13.7L181.6 -46.3Q181.6 -52.9 180.2 -57.1Q178.7 -61.3 176.5 -64.2Z M328.3 -36.7Q329.4 -37.5 330.1 -36.8Q330.8 -36 329.5 -34.7Q327.6 -33 325.1 -32.4Q322.5 -31.8 319.9 -31.8Q312.1 -31.6 306.9 -36.5Q301.8 -41.3 301.8 -49.7Q301.8 -58.1 308.3 -64.1Q314.8 -70.1 325.9 -70.1Q332.6 -69.9 337.2 -66.7Q341.8 -63.5 344.4 -59.1Q344.7 -58.4 345.4 -58.8L366.6 -69.8Q368 -70.4 368.6 -69.6Q369.2 -68.8 368.3 -68Q364.8 -65.5 367.4 -61.1Q369.9 -56.7 375.7 -52Q387.3 -42.4 386.7 -32.5Q386.1 -22.6 379.5 -13.5Q372 -3.3 364.7 0Q357.3 3.4 347.2 -2.2Q346.8 -2.5 346.5 -2.3Q346.1 -2.1 346.1 -1.7Q345.3 4.4 343.5 8.6Q341.8 12.7 338.1 16.2Q337.4 16.8 336.8 16.4Q336.2 16 336.7 15.1Q340.5 7.3 339.2 -5.9Q339.2 -6.3 338.7 -6.5Q329 -10.4 324.1 -5.7Q323.3 -4.8 322.5 -5.4Q321.8 -6 322.5 -6.9Q330.1 -16.8 337.3 -17.4Q337.7 -17.4 337.9 -17.6Q338 -17.8 338 -18.3Q337.5 -24.6 336.8 -30.8Q336.2 -37.1 335.7 -43.4Q334.9 -50.5 330.8 -55.7Q326.7 -60.9 320.6 -61Q314.1 -61.4 309.6 -57.8Q305.1 -54.3 305.1 -47.9Q305.1 -41.5 309.2 -37.8Q313.3 -34.1 320.2 -34.1Q325.2 -34 328.3 -36.7ZM346.1 -55.5Q346.9 -53.3 347.2 -51Q347.5 -48.8 347.6 -46.8Q347.9 -36.4 347.5 -29.2Q347.1 -21.9 346.9 -15.9Q346.9 -15.3 347.4 -15.2Q349.8 -14.1 352.6 -12.5Q362.5 -6.7 368.3 -7.9Q374.2 -9.1 377.7 -14.6Q385.4 -26.9 368.1 -40.9Q362.2 -45.6 358.1 -49.9Q354.1 -54.2 353.8 -59Q353.8 -59.6 353.4 -59.8Q353 -59.9 352.6 -59.7L346.4 -56.5Q345.8 -56.2 346.1 -55.5ZM420.3 -12.1 420.3 -32.4Q420.3 -40.6 417.3 -41.5Q417 -41.7 417 -42.1Q417 -42.5 417.3 -42.8Q421.7 -45.9 424.5 -51.6Q424.7 -52 425.2 -52Q425.7 -52 425.9 -51.6Q428.5 -45.9 433.4 -42.8Q433.7 -42.5 433.7 -42.1Q433.7 -41.7 433.3 -41.5Q430.1 -40.6 430.2 -32.4V-15.2Q430.2 -10.2 432 -9.1Q434.1 -7.7 435.5 -10.2Q436 -11.1 436.8 -10.6Q437.5 -10.1 436.7 -8.9Q435.3 -6.6 434 -4.3Q432.7 -2 431.4 0.3Q430.5 1.7 429.1 0.8Q421.8 -2.6 420.5 -8Q420.4 -8.3 419.9 -8.5Q419.4 -8.6 419.2 -8.3Q416.5 -6.1 413.7 -3.6Q410.9 -1.2 409.9 0.9Q409 2.1 408.1 0.8Q405.4 -2.3 402.8 -4Q400.3 -5.6 396 -6.6Q395.1 -7 395.1 -7.5Q395.2 -8 395.8 -8.2Q397 -8.6 398 -9.8Q399 -11 399 -13.8V-34.5Q399 -39.5 397.1 -40.6Q394.9 -41.9 393.6 -39.5Q393.1 -38.6 392.4 -39.1Q391.7 -39.6 392.4 -40.8Q393.9 -43 395.1 -45.4Q396.4 -47.7 397.8 -50Q398.6 -51.5 400 -50.6H400.1Q408.9 -45.9 408.9 -37.9L408.8 -12.9Q408.8 -11.5 409.5 -11L413.7 -7.5Q414.2 -7.1 414.9 -7.4Q418.8 -10.5 420 -11.4Q420.3 -11.6 420.3 -12.1ZM442.5 -63.9Q442 -64.9 442.7 -65.4Q443.4 -65.9 444.1 -65Q446.4 -62.1 447.7 -59.1Q447.9 -58.5 448.3 -58.4Q448.7 -58.3 449.1 -58.9Q454.4 -67.6 466.6 -68.9Q467.7 -68.9 467.8 -68Q467.9 -67.1 466.7 -67Q461.7 -66.7 459.6 -64.3Q457.6 -61.9 457.6 -54.6L457.8 -42Q457.8 -41.4 458.1 -41.2Q458.5 -41.1 458.9 -41.3Q462 -42.9 465.1 -44.9Q468.2 -46.8 470.8 -49.3Q472.6 -51.2 472.9 -48.7Q473.1 -46.9 474.4 -45.5Q475.8 -44 476.9 -42.7Q482.5 -35.4 482.1 -27.1Q481.6 -18.7 476.5 -13.5Q474.4 -11.3 471.9 -9.3Q469.3 -7.2 467.5 -5L467.4 -5.1Q464.5 -1.3 463 1.7Q462.4 3.1 461.3 1.7Q455.9 -4.9 444.9 -8.3Q443.9 -8.7 443.9 -9.2Q444 -9.7 444.7 -9.9Q447.8 -11 447.8 -16.4L447.7 -46Q447.6 -52.6 446.2 -56.8Q444.7 -61 442.5 -63.9ZM457.8 -38.7 458 -13.8Q458 -13.1 458.5 -12.8L466 -8.3Q467.2 -7.7 468.1 -8.5L468.9 -9.4Q469 -9.4 469 -9.5Q473 -15.2 473 -23.8Q472.9 -28.6 470.9 -32.6Q469 -36.6 465.7 -40.2Q463.6 -42.5 458.2 -39.4Q457.8 -39.1 457.8 -38.7Z"/><g style="fill:var(--harp,currentColor);stroke:var(--harp,currentColor)"><path d="M228.03,-67.74 L235.82,-72.94 L264.40,-0.19 Q263.54,6.74 255.74,5.01 Z"/><path d="M231.49,-69.47 C244.48,-80.73 255.74,-57.35 270.47,-68.61 C276.53,-73.80 279.99,-79.00 286.05,-78.13" fill="none" stroke-width="4.76" stroke-linecap="round"/><circle cx="286.05" cy="-75.10" r="3.64"/><path d="M282.59,-76.40 C292.98,-47.82 284.32,-18.38 259.21,2.41" fill="none" stroke-width="5.20" stroke-linecap="round"/><path d="M236.11,-69.99 L238.41,-68.57" stroke-width="1.39" stroke-linecap="round"/><path d="M240.73,-70.37 L241.41,-60.93" stroke-width="1.39" stroke-linecap="round"/><path d="M245.31,-69.15 L244.41,-53.30" stroke-width="1.39" stroke-linecap="round"/><path d="M249.90,-67.08 L247.41,-45.66" stroke-width="1.39" stroke-linecap="round"/><path d="M254.57,-64.95 L250.41,-38.02" stroke-width="1.39" stroke-linecap="round"/><path d="M259.37,-63.51 L253.41,-30.38" stroke-width="1.39" stroke-linecap="round"/><path d="M264.35,-63.54 L256.41,-22.74" stroke-width="1.39" stroke-linecap="round"/><path d="M273.04,-68.76 L259.41,-15.10" stroke-width="1.39" stroke-linecap="round"/></g><path d="M197.6 21.3Q198.1 21.3 198.5 21.4Q199 21.5 199.3 21.8L198.8 23.1Q198.6 22.9 198.3 22.8Q198 22.8 197.7 22.8Q196.8 22.8 196.4 23.2Q195.9 23.6 195.9 24.5V26V26.5V36H194.3V24.3Q194.3 23.7 194.5 23.1Q194.7 22.5 195.1 22.1Q195.5 21.7 196.1 21.5Q196.7 21.3 197.6 21.3ZM199.2 26V27.4H192.3V26ZM207.9 25.8Q209.3 25.8 210.4 26.4Q211.5 27 212.1 28.2Q212.7 29.4 212.7 31Q212.7 32.6 212.1 33.8Q211.5 35 210.4 35.6Q209.3 36.2 207.9 36.2Q206.5 36.2 205.4 35.6Q204.3 35 203.7 33.8Q203.1 32.6 203.1 31Q203.1 29.4 203.7 28.2Q204.3 27 205.4 26.4Q206.5 25.8 207.9 25.8ZM207.9 27.2Q206.9 27.2 206.2 27.6Q205.4 28.1 205.1 29Q204.7 29.8 204.7 31Q204.7 32.2 205.1 33Q205.4 33.9 206.2 34.4Q206.9 34.8 207.9 34.8Q208.9 34.8 209.6 34.4Q210.4 33.9 210.8 33Q211.1 32.2 211.1 31Q211.1 29.8 210.8 29Q210.4 28.1 209.6 27.6Q208.9 27.2 207.9 27.2ZM222.3 25.8Q223.7 25.8 224.8 26.4Q225.9 27 226.5 28.2Q227.1 29.4 227.1 31Q227.1 32.6 226.5 33.8Q225.9 35 224.8 35.6Q223.7 36.2 222.3 36.2Q220.9 36.2 219.8 35.6Q218.7 35 218.1 33.8Q217.5 32.6 217.5 31Q217.5 29.4 218.1 28.2Q218.7 27 219.8 26.4Q220.9 25.8 222.3 25.8ZM222.3 27.2Q221.3 27.2 220.6 27.6Q219.8 28.1 219.5 29Q219.1 29.8 219.1 31Q219.1 32.2 219.5 33Q219.8 33.9 220.6 34.4Q221.3 34.8 222.3 34.8Q223.3 34.8 224 34.4Q224.8 33.9 225.2 33Q225.5 32.2 225.5 31Q225.5 29.8 225.2 29Q224.8 28.1 224 27.6Q223.3 27.2 222.3 27.2ZM236.5 36.2Q235.2 36.2 234.2 35.6Q233.1 35 232.5 33.8Q231.9 32.6 231.9 31Q231.9 29.3 232.6 28.2Q233.2 27 234.3 26.4Q235.4 25.8 236.6 25.8Q237.9 25.8 238.8 26.4Q239.7 27.1 240 28.1L239.8 28.3V21.4H241.4V36H240L239.8 33.6L240.1 33.5Q239.9 34.3 239.4 35Q238.9 35.6 238.1 35.9Q237.3 36.2 236.5 36.2ZM236.6 34.8Q237.6 34.8 238.3 34.3Q239 33.8 239.4 33Q239.8 32.1 239.8 30.9Q239.8 29.7 239.4 28.9Q239 28.1 238.3 27.6Q237.6 27.2 236.7 27.2Q235.2 27.2 234.3 28.2Q233.5 29.3 233.5 31Q233.5 32.7 234.3 33.8Q235.1 34.8 236.6 34.8Z M280.9 36.2Q279.7 36.2 278.6 35.6Q277.6 35 277 33.8Q276.4 32.6 276.4 31Q276.4 29.3 277 28.2Q277.7 27 278.8 26.4Q279.8 25.8 281.1 25.8Q282.3 25.8 283.2 26.4Q284.1 27.1 284.4 28.1L284.2 28.3V21.4H285.8V36H284.4L284.3 33.6L284.5 33.5Q284.4 34.3 283.9 35Q283.3 35.6 282.6 35.9Q281.8 36.2 280.9 36.2ZM281.1 34.8Q282 34.8 282.8 34.3Q283.5 33.8 283.9 33Q284.2 32.1 284.2 30.9Q284.2 29.7 283.9 28.9Q283.5 28.1 282.8 27.6Q282.1 27.2 281.2 27.2Q279.6 27.2 278.8 28.2Q278 29.3 278 31Q278 32.7 278.8 33.8Q279.6 34.8 281.1 34.8ZM292 36V26H293.3L293.5 27.6Q293.9 26.7 294.7 26.3Q295.5 25.8 296.7 25.8Q296.9 25.8 297.3 25.8Q297.6 25.9 297.8 26L297.5 27.5Q297.3 27.4 297 27.3Q296.8 27.3 296.3 27.3Q295.7 27.3 295 27.7Q294.4 28 294 28.8Q293.6 29.5 293.6 30.6V36ZM303.3 24.1Q302.8 24.1 302.5 23.8Q302.1 23.4 302.1 22.9Q302.1 22.3 302.5 22Q302.8 21.7 303.3 21.7Q303.9 21.7 304.2 22Q304.5 22.3 304.5 22.9Q304.5 23.4 304.2 23.8Q303.9 24.1 303.3 24.1ZM304.1 26V36H302.5V26ZM310.2 36V26H311.6L311.8 28.2L311.5 28Q311.8 27.2 312.4 26.7Q312.9 26.2 313.6 26Q314.3 25.8 315.1 25.8Q316.2 25.8 317.1 26.2Q317.9 26.6 318.5 27.5Q319 28.3 319 29.6V36H317.4V30.2Q317.4 28.5 316.7 27.9Q316 27.2 314.9 27.2Q314.2 27.2 313.5 27.5Q312.8 27.9 312.3 28.6Q311.8 29.4 311.8 30.7V36ZM333.8 26 329.5 30.3 329.1 30.7 325.8 34V32L331.8 26ZM326.6 21.4V36H325V21.4ZM329.6 29.5 334 36H332.1L328.3 30.4Z"/><g style="fill:var(--harp,currentColor);stroke:var(--harp,currentColor)"><g transform="translate(259.21 23.23) rotate(0)"><circle cx="-2.10" cy="-0.63" r="2.31"/><circle cx="2.10" cy="-0.63" r="2.31"/><path d="M-4.33,0.00 L4.33,0.00 L0,4.41 Z"/></g><g transform="translate(262.99 29.78) rotate(120)"><circle cx="-2.10" cy="-0.63" r="2.31"/><circle cx="2.10" cy="-0.63" r="2.31"/><path d="M-4.33,0.00 L4.33,0.00 L0,4.41 Z"/></g><g transform="translate(255.42 29.78) rotate(240)"><circle cx="-2.10" cy="-0.63" r="2.31"/><circle cx="2.10" cy="-0.63" r="2.31"/><path d="M-4.33,0.00 L4.33,0.00 L0,4.41 Z"/></g><path d="M259.21,27.60 Q260.47,35.16 263.83,38.10" fill="none" stroke-width="1.34" stroke-linecap="round"/></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+ <symbol id="i-moto" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-2-7h3l2 7M13 10h-3M4 11h5"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+</svg>
+
+<nav aria-label="Navigație principală"><div class="w">
+  <b><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M16.40,16.40 L25.04,10.64 L56.72,91.28 Q55.76,98.96 47.12,97.04 Z"/><path d="M20.24,14.48 C34.64,2.00 47.12,27.92 63.44,15.44 C70.16,9.68 74.00,3.92 80.72,4.88" fill="none" stroke-width="5.28" stroke-linecap="round"/><circle cx="80.72" cy="8.24" r="4.03"/><path d="M76.88,6.80 C88.40,38.48 78.80,71.12 50.96,94.16" fill="none" stroke-width="5.76" stroke-linecap="round"/><path d="M30.47,13.48 L31.23,23.95M35.55,14.84 L34.55,32.41M40.64,17.13 L37.88,40.88M45.82,19.50 L41.21,49.35M51.14,21.10 L44.53,57.81M56.66,21.06 L47.86,66.28M66.29,15.27 L51.19,74.75" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="bn"><strong>The Irish PUBlic House</strong><small class="addr">Str. Blajului 2 · Arad</small><small class="openm" id="openM" aria-hidden="true"></small></span></b>
+  <div class="links"><a href="#meniu">Meniu</a><a href="#evenimente">Evenimente</a><a href="#rezervari">Rezervări</a><a href="#livrare">Livrare</a><a href="#contact">Contact</a></div>
+  <div class="nr">
+    <span class="open"><span class="dot" id="dot"></span><span id="openTxt">Deschis azi 16:00 – 00:00</span></span>
+    <a class="btn p" href="#rezervari">Rezervă o masă</a>
+    <button class="thm" id="thm" type="button" aria-label="Temă închisă" title="Temă închisă"><svg class="ic"><use href="#i-moon"/></svg></button>
+  </div>
+</div></nav>
+<main>
+
+<section class="hero"><div class="w">
+  <div class="g">
+    <div class="tx">
+      <span class="pill"><svg class="ic"><use href="#i-pin"/></svg>Irish Pub Arad · În spatele Bisericii Roșii</span>
+      <h1>Bere la halbă, burgeri și cartofi de casă</h1>
+      <p>Pubul din spatele bisericii, cu terasă liniștită pe Strada Blajului. Guinness la draft, cocktailuri la preț bun, meciuri pe ecran și seri cu muzică.</p>
+      <div class="bt"><a class="btn p" href="#rezervari">Rezervă o masă</a><a class="btn s" href="#meniu">Vezi meniul</a></div>
+    </div>
+    <div class="ph1"><img src="img/burger-pub.webp" width="860" height="860" fetchpriority="high" alt="Burger cu rucola și inele de ceapă pe platou de lemn, pe suportul de masă al pubului"></div>
+  </div>
+  <div class="qi">
+    <div><svg class="ic"><use href="#i-clock"/></svg><div><span class="lbl">Program</span><span class="v mono">Zilnic 16:00 – 00:00</span></div></div>
+    <a href="#contact"><svg class="ic"><use href="#i-pin"/></svg><div><span class="lbl">Adresă</span><span class="v">Str. Blajului 2, Arad</span></div></a>
+    <a href="tel:+40728247474"><svg class="ic"><use href="#i-call"/></svg><div><span class="lbl">Telefon</span><span class="v mono">0728 247 474</span></div></a>
+    <a class="cu" href="#livrare"><svg class="ic"><use href="#i-moto"/></svg><div><span class="lbl">Livrare</span><span class="v">Prin Just Eat</span></div></a>
+  </div>
+</div></section>
+
+<section class="alt"><div class="w fc">
+  <article>
+    <img src="img/burger2.jpg" width="640" height="448" loading="lazy" alt="Burger dublu cu cheddar, roșii și ceapă roșie">
+    <div class="b"><span class="eyebrow">Din bucătărie</span><h2>Burgeri de casă și wedges crocanți</h2><p>Fiecare burger vine cu cartofi wedges, inele de ceapă și sosul casei, pregătit pe loc.</p>
+    <a class="more" href="#meniu">Explorează burgerii<svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  </article>
+  <article>
+    <img src="img/guinness.webp" width="600" height="800" loading="lazy" style="object-position:50% 35%" alt="Două halbe de Guinness pe barul pubului, lângă robinetul cu harpă">
+    <div class="b"><span class="eyebrow" style="color:var(--pri)">Atmosferă</span><h2>Guinness la draft și terasă liniștită</h2><p>Locul ideal pentru o halbă de Guinness, seri de meci și povești cu prietenii, departe de agitație, pe Strada Blajului.</p>
+    <a class="more" href="#rezervari">Rezervă pe terasă<svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  </article>
+</div></section>
+
+<section id="meniu"><div class="w">
+  <h2 class="big">Meniu</h2>
+  <p class="sub note" style="margin-top:8px">Prețuri și denumiri preluate parțial din meniul tipărit; gramajele, alergenii și valorile nutriționale sunt exemple până primim datele de la bar.</p>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Categorii meniu"></div>
+  <div class="grid" id="grid"><p class="note">Se încarcă meniul…</p></div>
+</div></section>
+
+<section class="alt" id="evenimente"><div class="w">
+  <div class="evh"><div><h2 class="big">Evenimente</h2><p class="sub">Meciuri pe ecran mare, seri cu muzică și atmosferă de pub.</p></div><a href="#rezervari">Rezervă loc pentru eveniment</a></div>
+  <div class="evs" id="evs"></div>
+</div></section>
+
+<section><div class="w">
+  <h2 class="big">Pe masă la noi</h2>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="res alt" id="rezervari"><div class="w g">
+  <div class="l">
+    <div><span class="eyebrow">Pe masă la noi</span><h2 class="big" style="margin-top:4px">Rezervă o masă</h2><p class="sub">Fără avans. Trimiți cererea, iar noi vom confirma prin email sau SMS cât mai repede.</p></div>
+    <ol class="steps"><li>Alegi data, ora și câte persoane sunteți</li><li>Primim cererea instant pe telefon</li><li>Îți confirmăm rezervarea</li></ol>
+    <div class="call"><svg class="ic"><use href="#i-call"/></svg><p>Pentru grupuri mari sau aceeași seară, sună la <a class="mono" href="tel:+40728247474">0728 247 474</a>.</p></div>
+  </div>
+  <form id="f" novalidate>
+    <label>Data<input type="date" id="fd" required></label>
+    <label>Ora<select id="ft"></select></label>
+    <label>Persoane<select id="fp"></select></label>
+    <label>Zona<select id="fz"><option>Oriunde</option><option>Înăuntru</option><option>Terasă</option></select></label>
+    <label>Nume<input id="fn" autocomplete="name" required placeholder="Numele tău"></label>
+    <label>Telefon<input id="fph" type="tel" autocomplete="tel" required placeholder="07xx xxx xxx"></label>
+    <label class="f">Email<input id="fe" type="email" autocomplete="email" placeholder="opțional, pentru confirmare"></label>
+    <label class="f">Mențiuni<textarea id="fm" rows="2" placeholder="Masă lângă ecran, scaun pentru copil, zi de naștere…"></textarea></label>
+    <label class="f chk"><input type="checkbox" id="fa" required> <span>Am citit <a href="/termeni/" target="_blank">termenii și politica de confidențialitate</a> și sunt de acord ca datele mele să fie folosite pentru rezervare.</span></label>
+    <button class="btn p" type="submit">Trimite cererea</button>
+    <div class="ok" id="ok" role="status"></div>
+  </form>
+</div></section>
+
+<div class="del" id="livrare"><div class="w"><article>
+  <div><h2>Comandă acasă</h2><p>Burgeri, cartofi de casă și platouri, livrați prin Just Eat.</p></div>
+  <a class="btn" href="https://www.justeat.ro/" target="_blank" rel="noopener"><svg class="ic" style="width:20px;height:20px"><use href="#i-moto"/></svg>Comandă pe Just Eat</a>
+</article></div></div>
+
+<section class="ct" id="contact"><div class="w g">
+  <div>
+    <h2>Program și contact</h2>
+    <table class="hours" id="hours"></table>
+    <div class="cinfo">
+      <span>Strada Blajului 2, 310130 Arad</span>
+      <span>Telefon: <a class="mono" href="tel:+40728247474">+40 728 247 474</a></span>
+      <span>Urmărește-ne pe <a href="https://www.facebook.com/irishpubarad" target="_blank" rel="noopener">Facebook</a> și <a href="https://www.instagram.com/irish_pub_arad/" target="_blank" rel="noopener">Instagram</a></span>
+    </div>
+  </div>
+  <div class="mapc">
+    <div class="hd"><div><h3>Irish Pub · Str. Blajului 2</h3><p>Repere: Biserica Roșie · Palatul Suciu</p></div>
+      <a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query=Irish+Pub+Strada+Blajului+2+Arad" target="_blank" rel="noopener">Deschide în Google Maps<svg class="ic"><use href="#i-out"/></svg></a></div>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Irish+Pub+Strada+Blajului+2+Arad" target="_blank" rel="noopener" aria-label="Harta zonei: Irish Pub lângă Biserica Roșie și Palatul Suciu. Deschide în Google Maps">
+    <span class="mapimg"><img src="/assets/img/harta.webp" srcset="/assets/img/harta-480.webp 480w, /assets/img/harta.webp 844w" sizes="(max-width:760px) 100vw, 660px" width="844" height="710" alt="" loading="lazy" decoding="async">
+      <span class="mk pub" style="left:42.1%;top:50.7%"><b>Irish Pub</b><svg viewBox="0 0 40 52" aria-hidden="true"><path class="pn" d="M20 2C10 2 2 10 2 20c0 13 18 30 18 30s18-17 18-30C38 10 30 2 20 2z"/><g transform="translate(9 7) scale(.22)" class="hp"><path d="M16.40,16.40 L25.04,10.64 L56.72,91.28 Q55.76,98.96 47.12,97.04 Z"/><path d="M20.24,14.48 C34.64,2.00 47.12,27.92 63.44,15.44 C70.16,9.68 74.00,3.92 80.72,4.88" fill="none" stroke-width="5.28" stroke-linecap="round"/><circle cx="80.72" cy="8.24" r="4.03"/><path d="M76.88,6.80 C88.40,38.48 78.80,71.12 50.96,94.16" fill="none" stroke-width="5.76" stroke-linecap="round"/><path d="M30.47,13.48 L31.23,23.95M35.55,14.84 L34.55,32.41M40.64,17.13 L37.88,40.88M45.82,19.50 L41.21,49.35M51.14,21.10 L44.53,57.81M56.66,21.06 L47.86,66.28M66.29,15.27 L51.19,74.75" stroke-width="2.4" stroke-linecap="round"/></g></svg></span>
+      <span class="mk" style="left:80%;top:60.6%"><b>Biserica Roșie</b><svg viewBox="0 0 40 52" aria-hidden="true"><path class="pn" d="M20 2C10 2 2 10 2 20c0 13 18 30 18 30s18-17 18-30C38 10 30 2 20 2z"/><circle cx="20" cy="20" r="6"/></svg></span>
+      <span class="mk" style="left:54.5%;top:22.5%"><b>Palatul Suciu</b><svg viewBox="0 0 40 52" aria-hidden="true"><path class="pn" d="M20 2C10 2 2 10 2 20c0 13 18 30 18 30s18-17 18-30C38 10 30 2 20 2z"/><circle cx="20" cy="20" r="6"/></svg></span>
+    </span></a>
+  </div>
+</div></section>
+
+</main>
+<footer><div class="w"><div>
+  <div><svg class="flogo" width="172" height="46" aria-hidden="true"><use href="#logo-f"/></svg>© The Irish PUBlic House, Arad<br><small><mark>DE COMPLETAT: firma</mark> · CUI <mark>…</mark> · <mark>J02/…</mark></small></div>
+  <div><a href="https://www.facebook.com/irishpubarad" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/irish_pub_arad/" target="_blank" rel="noopener">Instagram</a> · <a href="/termeni/">Termeni și confidențialitate</a></div>
+  <div class="anpc"><a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a> · Telefonul Consumatorilor 021 9551<a href="https://reclamatiisal.anpc.ro" target="_blank" rel="noopener"><img src="/assets/img/anpc-sal.webp" alt="ANPC — Soluționarea alternativă a litigiilor" width="250" height="63" loading="lazy"></a></div>
+  <div>Schiță de lucru v3 (design Stitch), decembrie 2026</div>
+</div></div></footer>
+
+<div class="bar">
+  <a class="btn p" href="#rezervari">Rezervă</a>
+  <a class="btn s" href="tel:+40728247474">Sună</a>
+  <a class="btn cu" href="#livrare">Just Eat</a>
+</div>
+
+<script>
+{
+// temă deschisă/închisă (paleta din designul Stitch are ambele variante)
+const r=document.documentElement,b=document.getElementById('thm'),mc=document.querySelector('meta[name=theme-color]');
+const paint=()=>{const d=r.dataset.theme==='dark';b.innerHTML=`<svg class="ic"><use href="#i-${d?'sun':'moon'}"/></svg>`;const l=d?'Temă deschisă':'Temă închisă';b.setAttribute('aria-label',l);b.title=l;mc.content=d?'#141310':'#FDF9F2'};
+b.addEventListener('click',()=>{r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('pubV3Theme',r.dataset.theme)}catch(e){}paint()});paint();
+const ot=document.getElementById('openTxt'),om=document.getElementById('openM'),sy=()=>{om.textContent=ot.textContent};sy();new MutationObserver(sy).observe(ot,{childList:true,characterData:true,subtree:true});
+setTimeout(()=>{const g=document.getElementById('grid');if(g.querySelector('.note'))g.innerHTML='<p class="note">Meniul nu s-a putut încărca acum. Reîncarcă pagina sau sună-ne la 0728 247 474.</p>'},12000);
+document.getElementById('gal').innerHTML=['platou-branzeturi.webp','salata.jpg','chips.jpg','salpui2.jpg','sandwich.jpg','shots.jpg','crout.jpg'].map(i=>`<img src="img/${i}" alt="" loading="lazy">`).join('');
+}
+</script>
+<script src="/assets/config.js"></script>
+<script src="/assets/pub.js?v=mph3" defer></script>
+<script src="/assets/ui.js?v=vt3" defer></script>
+</body>
+</html>
