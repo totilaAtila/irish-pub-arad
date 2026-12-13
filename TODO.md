@@ -8,7 +8,7 @@ Fiecare idee are: ce face, ce trebuie, întrebări pentru bar și un efort estim
 ## 0. Înainte de lansare (obligatoriu)
 
 - [x] **Designul**: ales v1 (verde/auriu) cu cardurile, butonul din antet și programul pe mobil preluate din v3. v2, v3 și comutatorul ☀/☾ au fost scoase (13 dec 2026).
-- [ ] **Șterge valorile nutriționale demo** de la cele 6 produse completate ca exemplu (Pub Burger, Nachos & sos cașcaval, Salată cu pui, Ham & cheese „The Classic”, Guinness 500 ml, Shot cozonac). Sunt estimări, nu rețetele barului.
+- [ ] **Valori nutriționale**: toate produsele au acum valori **estimative** (rețete și gramaje presupuse, vezi `data/nutritie/`), afișate pe site ca „estimative”. Când barul trimite rețetele/gramajele reale: actualizează `data/nutritie/retete.json`, rulează `node tools/nutritie/calc.mjs` și apoi `supabase/nutritie-estimari.sql` în SQL Editor.
 - [ ] **Prețuri, gramaje și alergeni reali** pentru tot meniul. Multe prețuri din schiță sunt inventate; meniul tipărit le are pe cele reale.
 - [ ] **Câmpurile galbene** din `/termeni` (firmă, CUI, Reg. Com., sediu, email, cât se păstrează masa).
 - [ ] **Domeniu .ro** pe numele clientului, legat la Cloudflare Pages. Apoi: înlocuiește `irishpubarad.pages.dev` cu domeniul nou în `sketches/index.html`, `v1/index.html` (canonical, og:url, og:image, datele JSON-LD pentru Google) și scoate `<meta name="robots" content="noindex">` din v1, ca site-ul să apară în Google. Verifică programul din JSON-LD (acum zilnic 16:00–00:00).
