@@ -374,7 +374,7 @@ async function viewMenu(v) {
         ${its.map((i) => {
           const off = i.unavailable_on === today
           return `<div class="item${off ? ' off' : ''}${i.active ? '' : ' hidden'}">
-            ${imgSrc(i) ? `<span class="mph"><img src="${esc(imgSrc(i))}" alt="" loading="lazy" onload="this.parentNode.style.setProperty('--mbg','url(&quot;'+this.currentSrc+'&quot;)')"></span>` : '<div class="ph"></div>'}
+            ${imgSrc(i) ? `<span class="mph"><img src="${esc(imgSrc(i))}" alt="" loading="lazy"></span>` : '<div class="ph"></div>'}
             <div class="grow"><div class="nm">${esc(i.name)}</div><div class="small mut">${Number(i.price)} lei${i.grams ? ' · ' + esc(i.grams) : ''}${i.active ? '' : ' · scos din meniu'}${i.nutrition ? ' · valori nutr. ✓' : ''}</div></div>
             <label class="switch"><input type="checkbox" data-off="${i.id}"${off ? ' checked' : ''}>Indisponibil azi</label>
             ${isOwner() ? `<button class="btn sm ghost" data-edit="${i.id}" aria-label="Editează ${esc(i.name)}">✎</button>` : ''}
@@ -435,9 +435,9 @@ async function editItem(i, catId) {
       <div class="grid3" style="margin-top:8px">${NUT.map(([k, l]) => `<label class="f">${l}<input name="n_${k}" type="number" step="0.1" min="0" value="${n[k] ?? ''}"></label>`).join('')}</div></details>
     <div class="grid2" style="align-items:end">
       <label class="f">Poză<input name="file" type="file" accept="image/*"></label>
-      <div class="row">${imgSrc(i) ? `<span class="mph" style="width:56px;height:56px"><img src="${esc(imgSrc(i))}" alt="" onload="this.parentNode.style.setProperty('--mbg','url(&quot;'+this.currentSrc+'&quot;)')"></span>` : ''}<span class="small mut">${i.image ? 'Poză existentă' : 'Fără poză'}</span></div>
+      <div class="row">${imgSrc(i) ? `<span class="mph" style="width:56px;--mph-h:72px"><img src="${esc(imgSrc(i))}" alt=""></span>` : ''}<span class="small mut">${i.image ? 'Poză existentă' : 'Fără poză'}</span></div>
     </div>
-    <p class="small mut" style="margin:4px 0 0">Poza apare <b>întreagă</b> (nu se taie): ce nu umple chenarul pătrat se completează cu aceeași poză, estompată. Pe site se mărește la apăsare. Ideal minim 800 px. JPG sau PNG, oricât de mare (de pe iPhone, din Safari, pozele se convertesc automat): o micșorăm la 800 px înainte de încărcare.</p>
+    <p class="small mut" style="margin:4px 0 0">Poza apare <b>întreagă</b>, fără să fie tăiată, la mărime mică lângă produs; pe site se mărește la apăsare. Orice format (lată, înaltă, pătrată), ideal minim 800 px. JPG sau PNG, oricât de mare (de pe iPhone, din Safari, pozele se convertesc automat): o micșorăm la 800 px înainte de încărcare.</p>
     <div class="grid2"><label class="f">Ordine în categorie<input name="sort" type="number" value="${i.sort}"></label>
       <label class="switch" style="margin-top:22px"><input type="checkbox" name="active"${i.active ? ' checked' : ''}> Apare în meniu</label></div>
     <div class="acts">${isNew ? '' : '<button class="btn bad" value="delete" formnovalidate style="margin-right:auto">Șterge</button>'}<button class="btn" value="cancel" formnovalidate>Înapoi</button><button class="btn p" value="save">Salvează</button></div>`,
@@ -611,7 +611,7 @@ async function editEvent(e, copyFrom) {
     <label class="f">Etichetă (opțional)<input name="tag" value="${esc(e.tag)}" list="evtags" placeholder="Muzică, Sport, Sărbători…">
       <datalist id="evtags">${['Muzică', 'Sport', 'Petrecere', 'Sărbători', 'Ofertă', 'Atelier', 'Quiz'].map((t) => `<option value="${t}">`).join('')}</datalist></label>
     <label class="f">Descriere<textarea name="description" rows="4" placeholder="Ce se întâmplă, intrare liberă / bilet, rezervare recomandată…">${esc(e.description)}</textarea></label>
-    <p class="small mut" style="margin:-4px 0 0">Poți pune <b>linkuri</b> în descriere (ex. pagina organizatorului): pe site apar cu previzualizare, ca în WhatsApp. Un link de <b>YouTube</b> devine video care se vede direct pe pagină. Pentru clipuri, urcă-le pe YouTube și pune linkul aici.</p>
+    <p class="small mut" style="margin:-4px 0 0">Poți pune <b>linkuri</b> în descriere (ex. pagina organizatorului): pe site apar cu previzualizare, ca în WhatsApp. Un link de <b>YouTube</b> sau de <b>Instagram</b> (postare / reel) se vede direct pe pagină. Pentru clipuri, urcă-le pe YouTube și pune linkul aici.</p>
     <div class="grid2" style="align-items:end">
       <label class="f">Poză / afiș (opțional)<input name="file" type="file" accept="image/*"></label>
       <div class="row">${e.image ? `<img src="${esc(e.image)}" style="width:56px;height:56px;border-radius:9px;object-fit:cover" alt=""><label class="switch"><input type="checkbox" name="noimg"> Scoate poza</label>` : '<span class="small mut">Fără poză</span>'}</div>

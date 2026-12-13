@@ -54,7 +54,7 @@
         const off = i.unavailable_on === today
         const price = Number(i.price).toLocaleString('ro-RO', { maximumFractionDigits: 2 })
         return `<article class="item${off ? ' off' : ''}"${off ? ' style="opacity:.55"' : ''}>
-   ${img(i) ? `<span class="mph" role="button" tabindex="0" title="Apasă ca să mărești"><img src="${esc(img(i))}" alt="${esc(i.name)}" loading="lazy" onload="this.parentNode.style.setProperty('--mbg','url(&quot;'+this.currentSrc+'&quot;)')"></span>` : '<div class="ph">foto în curând</div>'}
+   ${img(i) ? `<span class="mph" role="button" tabindex="0" title="Apasă ca să mărești"><img src="${esc(img(i))}" alt="${esc(i.name)}" loading="lazy"></span>` : '<div class="ph">foto în curând</div>'}
    <div><h3>${esc(i.name)}<span>${price} lei</span></h3><p>${esc(i.description)}</p>
    <div class="meta">${i.grams ? `<i>${esc(i.grams)}</i>` : ''}${off ? '<i class="al" style="font-weight:700">Indisponibil azi</i>' : ''}${(i.allergens || []).map((a) => `<i class="al">${esc(AL[a] || a)}</i>`).join('')}</div></div>
    ${nut(i.nutrition)}</article>`
@@ -90,6 +90,9 @@
       return id && /^[\w-]{11}$/.test(id) ? id : null
     } catch { return null }
   }
+  function igPost(u) {
+    try { const x = new URL(u); if (!/(^|\.)instagram\.com$/.test(x.hostname)) return null; const m = x.pathname.match(/^\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)/); return m ? { k: m[1], id: m[2] } : null } catch { return null }
+  }
   const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u } }
   const shortUrl = (u) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, '') + (x.pathname.length > 1 || x.search ? '/…' : '') } catch { return u } }
   const pv = (u, img) => `/api/preview?url=${encodeURIComponent(u)}${img ? '&img=1' : ''}`
@@ -106,6 +109,8 @@
     const urls = [...new Set([...(d || '').matchAll(URL_RE)].map((m) => cleanUrl(m[0])))].slice(0, 2)
     return urls.map((u) => {
       const id = ytId(u)
+      const ig = igPost(u)
+      if (ig) return `<div class="evig" data-u="${esc(u)}" data-k="${ig.k}" data-id="${esc(ig.id)}"><button type="button" aria-label="Arată postarea de pe Instagram"><span class="evig-ph"></span><span class="evig-l"><b>Instagram</b>${ig.k === 'p' ? 'Postare' : 'Clip'} · apasă ca să vezi aici</span></button></div>`
       if (id) return `<div class="evyt" data-u="${esc(u)}" data-id="${id}"><button type="button" aria-label="Pornește videoclipul"><img src="${esc(pv(u, 1))}" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button><div class="evyt-t"></div></div>`
       return `<a class="evlp" href="${esc(u)}" target="_blank" rel="noopener" data-u="${esc(u)}"><div class="evlp-b"><b class="evlp-t">${esc(hostOf(u))}</b><span class="evlp-d"></span><small>${esc(hostOf(u))}</small></div></a>`
     }).join('')
@@ -125,6 +130,16 @@
         v.querySelector('button').outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0&playsinline=1" title="Video YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
       }
       try { const j = await (await fetch(pv(v.dataset.u))).json(); if (j.title) v.querySelector('.evyt-t').textContent = '▶ ' + j.title } catch {}
+    })
+    box.querySelectorAll('.evig[data-u]').forEach(async (v) => {
+      v.querySelector('button').onclick = () => {
+        v.classList.add('on')
+        v.querySelector('button').outerHTML = `<iframe src="https://www.instagram.com/${v.dataset.k}/${encodeURIComponent(v.dataset.id)}/embed/captioned/" title="Postare Instagram" loading="lazy" allowtransparency="true" allow="encrypted-media; fullscreen"></iframe><a class="evig-open" href="${esc(v.dataset.u)}" target="_blank" rel="noopener">Deschide în Instagram ↗</a>`
+      }
+      try {
+        const j = await (await fetch(pv(v.dataset.u))).json()
+        if (j.image && v.querySelector('.evig-ph')) v.querySelector('button').classList.add('big'), v.querySelector('.evig-ph').outerHTML = `<img src="${esc(pv(v.dataset.u, 1))}" alt="" loading="lazy" onerror="this.remove()">`
+      } catch {}
     })
     box.querySelectorAll('.evimg').forEach((im) => {
       im.tabIndex = 0; im.setAttribute('role', 'button'); im.title = 'Apasă ca să mărești'
@@ -159,15 +174,22 @@
 .evlp-d:empty{display:none}
 .evlp small{font-size:12px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .evc{container-type:inline-size}
-.mph{position:relative;overflow:hidden;display:block;cursor:zoom-in;flex:none;isolation:isolate}
-.mph::before{content:"";position:absolute;inset:-14px;background:var(--mbg) center/cover no-repeat;filter:blur(9px) brightness(.8) saturate(1.1);z-index:-1}
-.mph img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;border-radius:0!important;margin:0!important}
+.mph{display:flex;align-items:flex-start;justify-content:center;cursor:zoom-in;flex:none;height:auto!important;background:none!important;border-radius:0!important}
+.mph img{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:var(--mph-h,130px)!important;object-fit:contain!important;border-radius:var(--mph-r,10px)!important;margin:0!important}
 @container (max-width:300px){.evlp{flex-direction:column}.evlp img{width:100%;min-height:0;aspect-ratio:1.91/1}}
 .evyt{grid-column:1/-1;margin-top:12px;max-width:520px;width:100%}
 .evyt button,.evyt iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:#000;cursor:pointer}
 .evyt button img{width:100%;height:100%;object-fit:cover;display:block}
 .evyt .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:#e00}
 .evyt .play::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff}
+.evig{grid-column:1/-1;margin-top:12px;max-width:400px;width:100%}
+.evig button{position:relative;display:block;width:100%;min-height:110px;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 80%,#4f5bd5)}
+.evig button.big{aspect-ratio:4/5;max-height:420px}
+.evig button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.evig-l{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:14px;text-align:left;display:grid;gap:2px}
+.evig-l b{font-size:16px}
+.evig iframe{display:block;width:100%;height:640px;border:0;border-radius:12px;background:#fff}
+.evig-open{display:inline-block;margin-top:6px;font-size:13px;color:inherit}
 .evyt-t{font-size:13px;opacity:.8;margin-top:6px}
 .evyt-t:empty{display:none}
 .evzoom{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:16px;cursor:zoom-out}

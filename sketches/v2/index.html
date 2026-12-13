@@ -56,7 +56,8 @@ nav b span{color:var(--acc)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));column-gap:48px}
 .item{border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:16px;padding:18px 0}
 .item img,.item .ph{grid-column:2;grid-row:1;width:72px;height:72px;object-fit:cover;border-radius:50%}
-.item .mph{grid-column:2;grid-row:1;width:72px;height:72px;border-radius:14px}
+.item .mph{grid-column:2;grid-row:1;width:80px;--mph-h:110px;--mph-r:12px}
+.evc .evig{grid-column:2/3!important}
 .item .ph{background:var(--sage);display:grid;place-items:center;font-size:11px;color:var(--mut);text-align:center;line-height:1.2}
 .item>div{grid-column:1;grid-row:1}
 .item h3{font-size:18px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
@@ -84,7 +85,7 @@ summary{cursor:pointer;color:var(--mut);min-height:28px}
 .evc .evimg{grid-column:2/3;width:100%;max-width:520px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:14px}
 .evc .d.rng{font-size:20px;line-height:1.15}
 .ev .note{color:var(--mut)!important}
-@media(max-width:600px){.evc .evimg,.evc .evlp,.evc .evyt{grid-column:1/-1!important}.evc{grid-template-columns:80px minmax(0,1fr);grid-template-areas:"d h" "t p" ". g"}.evc .d{font-size:22px}.tag{justify-self:start;margin-top:10px}}
+@media(max-width:600px){.evc .evimg,.evc .evlp,.evc .evyt,.evc .evig{grid-column:1/-1!important}.evc{grid-template-columns:80px minmax(0,1fr);grid-template-areas:"d h" "t p" ". g"}.evc .d{font-size:22px}.tag{justify-self:start;margin-top:10px}}
 .gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .gal img{flex:none;width:min(70vw,320px);aspect-ratio:3/4;object-fit:cover;border-radius:22px;scroll-snap-align:start}
 .res .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
@@ -342,7 +343,7 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
 }
 </script>
 <script src="/assets/config.js"></script>
-<script src="/assets/pub.js?v=mph2" defer></script>
+<script src="/assets/pub.js?v=mph3" defer></script>
 <script src="/assets/ui.js" defer></script>
 </body>
 </html>
