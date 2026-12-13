@@ -17,6 +17,7 @@ Fiecare idee are: ce face, ce trebuie, întrebări pentru bar și un efort estim
 - [ ] **Backup săptămânal** al meniului și setărilor (export automat, de ex. GitHub Action). Rezervările doar cu păstrare limitată: copiile mai vechi de 3 luni se șterg, ca să respectăm termenul promis în `/termeni`.
 - [ ] **Oferta de preț** către client (document).
 - [ ] Poze proprii de la bar (fără poze de pe Google Maps).
+- [ ] **Logo original de la bar**: logo-ul de pe site (antet, subsol, favicon, iconițe admin, imaginea de share) e redesenat de noi după poza de profil de pe Instagram (harpă + „Irish Pub” + „food ☘ drink”). Cerem barului fișierul original (vectorial sau PNG mare), apoi înlocuim: simbolurile `#logo`/`#logo-f` din `v1`/`v2/index.html` și antetul din `termeni/index.html`, `assets/img/logo.svg`, `assets/img/harp-mark.svg`, `favicon.svg`/`.ico`, `apple-touch-icon.png`, `admin/icons/*`, `assets/img/og.jpg`.
 - [ ] Predarea conturilor (Gmail, Cloudflare, Supabase, GitHub) către administratorul pubului; după schimbarea parolei Gmail se regenerează parola de aplicație SMTP.
 
 ---
