@@ -54,7 +54,7 @@
         const off = i.unavailable_on === today
         const price = Number(i.price).toLocaleString('ro-RO', { maximumFractionDigits: 2 })
         return `<article class="item${off ? ' off' : ''}"${off ? ' style="opacity:.55"' : ''}>
-   ${img(i) ? `<span class="mph" role="button" tabindex="0" title="Apasă ca să mărești" style="--mbg:url('${esc(img(i))}')"><img src="${esc(img(i))}" alt="${esc(i.name)}" loading="lazy"></span>` : '<div class="ph">foto în curând</div>'}
+   ${img(i) ? `<span class="mph" role="button" tabindex="0" title="Apasă ca să mărești"><img src="${esc(img(i))}" alt="${esc(i.name)}" loading="lazy" onload="this.parentNode.style.setProperty('--mbg','url(&quot;'+this.currentSrc+'&quot;)')"></span>` : '<div class="ph">foto în curând</div>'}
    <div><h3>${esc(i.name)}<span>${price} lei</span></h3><p>${esc(i.description)}</p>
    <div class="meta">${i.grams ? `<i>${esc(i.grams)}</i>` : ''}${off ? '<i class="al" style="font-weight:700">Indisponibil azi</i>' : ''}${(i.allergens || []).map((a) => `<i class="al">${esc(AL[a] || a)}</i>`).join('')}</div></div>
    ${nut(i.nutrition)}</article>`

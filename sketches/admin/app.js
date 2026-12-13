@@ -374,7 +374,7 @@ async function viewMenu(v) {
         ${its.map((i) => {
           const off = i.unavailable_on === today
           return `<div class="item${off ? ' off' : ''}${i.active ? '' : ' hidden'}">
-            ${imgSrc(i) ? `<span class="mph" style="--mbg:url('${esc(imgSrc(i))}')"><img src="${esc(imgSrc(i))}" alt="" loading="lazy"></span>` : '<div class="ph"></div>'}
+            ${imgSrc(i) ? `<span class="mph"><img src="${esc(imgSrc(i))}" alt="" loading="lazy" onload="this.parentNode.style.setProperty('--mbg','url(&quot;'+this.currentSrc+'&quot;)')"></span>` : '<div class="ph"></div>'}
             <div class="grow"><div class="nm">${esc(i.name)}</div><div class="small mut">${Number(i.price)} lei${i.grams ? ' · ' + esc(i.grams) : ''}${i.active ? '' : ' · scos din meniu'}${i.nutrition ? ' · valori nutr. ✓' : ''}</div></div>
             <label class="switch"><input type="checkbox" data-off="${i.id}"${off ? ' checked' : ''}>Indisponibil azi</label>
             ${isOwner() ? `<button class="btn sm ghost" data-edit="${i.id}" aria-label="Editează ${esc(i.name)}">✎</button>` : ''}
@@ -435,7 +435,7 @@ async function editItem(i, catId) {
       <div class="grid3" style="margin-top:8px">${NUT.map(([k, l]) => `<label class="f">${l}<input name="n_${k}" type="number" step="0.1" min="0" value="${n[k] ?? ''}"></label>`).join('')}</div></details>
     <div class="grid2" style="align-items:end">
       <label class="f">Poză<input name="file" type="file" accept="image/*"></label>
-      <div class="row">${imgSrc(i) ? `<span class="mph" style="--mbg:url('${esc(imgSrc(i))}');width:56px;height:56px"><img src="${esc(imgSrc(i))}" alt=""></span>` : ''}<span class="small mut">${i.image ? 'Poză existentă' : 'Fără poză'}</span></div>
+      <div class="row">${imgSrc(i) ? `<span class="mph" style="width:56px;height:56px"><img src="${esc(imgSrc(i))}" alt="" onload="this.parentNode.style.setProperty('--mbg','url(&quot;'+this.currentSrc+'&quot;)')"></span>` : ''}<span class="small mut">${i.image ? 'Poză existentă' : 'Fără poză'}</span></div>
     </div>
     <p class="small mut" style="margin:4px 0 0">Poza apare <b>întreagă</b> (nu se taie): ce nu umple chenarul pătrat se completează cu aceeași poză, estompată. Pe site se mărește la apăsare. Ideal minim 800 px. JPG sau PNG, oricât de mare (de pe iPhone, din Safari, pozele se convertesc automat): o micșorăm la 800 px înainte de încărcare.</p>
     <div class="grid2"><label class="f">Ordine în categorie<input name="sort" type="number" value="${i.sort}"></label>
