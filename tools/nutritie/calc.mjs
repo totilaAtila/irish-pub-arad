@@ -1,6 +1,6 @@
 // Calculează valorile nutriționale estimative din data/nutritie/{ingrediente,retete}.json.
 // Rulare: node tools/nutritie/calc.mjs
-// Scrie: data/nutritie/rezultate.md (tabel de verificat) și supabase/nutritie-estimari.sql (de rulat în SQL Editor).
+// Scrie (și setează gramajul afișat = suma ingredientelor): data/nutritie/rezultate.md (tabel de verificat) și supabase/nutritie-estimari.sql (de rulat în SQL Editor).
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const root = new URL('../../', import.meta.url)
@@ -52,12 +52,12 @@ const q = (s) => `'${String(s).replace(/'/g, "''")}'`
 const sql = [
   '-- Valori nutriționale ESTIMATIVE (generat de tools/nutritie/calc.mjs; nu edita de mână).',
   '-- Actualizează doar rândurile unde id-ul ȘI numele se potrivesc; rezultatul arată ce s-a schimbat.',
-  'with v(id, name, nutrition) as (values',
-  rows.map((p) => `  (${p.id}, ${q(p.nume)}, ${q(JSON.stringify(p.nutrition))}::jsonb)`).join(',\n'),
+  'with v(id, name, nutrition, grams) as (values',
+  rows.map((p) => `  (${p.id}, ${q(p.nume)}, ${q(JSON.stringify(p.nutrition))}::jsonb, ${q(p.gramaj_afisat || `${p.g} ${u(p)}`)})`).join(',\n'),
   ')',
-  'update public.menu_items m set nutrition = v.nutrition',
+  'update public.menu_items m set nutrition = v.nutrition, grams = v.grams',
   'from v where m.id = v.id and m.name = v.name',
-  'returning m.id, m.name;',
+  'returning m.id, m.name, m.grams;',
   '',
 ].join('\n')
 writeFileSync(new URL('supabase/nutritie-estimari.sql', root), sql)

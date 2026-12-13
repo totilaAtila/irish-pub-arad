@@ -14,9 +14,9 @@ Valorile sunt **estimări** (rețete și gramaje presupuse), nu analize de labor
 | 7 | Sweet Baby Burger | 565 g | 1445 | 256 | 1071 | 14.4 | 3.6 | 21.6 | 4.7 | 9.6 | 0.8 |
 | 8 | Big Daddy Burger | 855 g | 2206 | 258 | 1079 | 16.7 | 5 | 12.9 | 1.6 | 13.8 | 1 |
 | 9 | Nachos & sos cașcaval | 170 g | 690 | 406 | 1699 | 21.5 | 4.2 | 46.1 | 1.3 | 7 | 1.2 |
-| 10 | Batonașe mozzarella | 210 g | 506 | 241 | 1008 | 13.8 | 5.3 | 19.2 | 2.1 | 10.3 | 1.2 |
+| 10 | Batonașe mozzarella | 200 g | 475 | 238 | 996 | 13.6 | 5.3 | 19 | 2.1 | 10.1 | 1.2 |
 | 11 | Bulete de cartofi cu chiftele | 350 g | 845 | 241 | 1008 | 14.4 | 3.4 | 18.9 | 1 | 9 | 1 |
-| 12 | Bruschetta | 211 g | 358 | 170 | 711 | 4.8 | 0.7 | 27 | 2.7 | 4.8 | 0.6 |
+| 12 | Bruschetta | 220 g | 368 | 167 | 699 | 5.1 | 0.8 | 26 | 2.7 | 4.6 | 0.6 |
 | 13 | Crostini cu roșii | 200 g | 355 | 177 | 741 | 5.1 | 0.8 | 28.1 | 2.7 | 5 | 0.6 |
 | 14 | Salată cu pui | 435 g | 457 | 105 | 439 | 4.3 | 0.7 | 6.1 | 1.6 | 10.5 | 0.4 |
 | 15 | Salată Pub | 420 g | 529 | 126 | 527 | 2.1 | 0.4 | 16.3 | 1.7 | 10.3 | 0.3 |
@@ -46,9 +46,9 @@ Valorile sunt **estimări** (rețete și gramaje presupuse), nu analize de labor
 - **Sweet Baby Burger** (565 g): chiflă de burger 80, chiftea de vită gătită (carne 80/20, condimentată) 130, sos burger (pe bază de maioneză) 20, salată verde 15, camembert 40, dulceață de afine 25, roșii 25, cartofi wedges în coajă, prăjiți 150, rondele de ceapă crocante (pane, prăjite) 50, sosul casei / sos alb cu usturoi (pe bază de maioneză) 30
 - **Big Daddy Burger** (855 g): chiflă de burger 80, chiftea de vită gătită (carne 80/20, condimentată) 260, sos burger (pe bază de maioneză) 25, salată verde 15, ceapă (roșie) 10, brânză cheddar (felie) 40, roșii 25, ou ochi 100, bacon prăjit 50, castraveți murați 20, cartofi wedges în coajă, prăjiți 150, rondele de ceapă crocante (pane, prăjite) 50, sosul casei / sos alb cu usturoi (pe bază de maioneză) 30
 - **Nachos & sos cașcaval** (170 g): chips de porumb (nachos) 120, sos de cașcaval 50. _170 g din meniul tipărit_
-- **Batonașe mozzarella** (210 g): batonașe mozzarella pane, prăjite 160, rucola 20, roșii 30
+- **Batonașe mozzarella** (200 g): batonașe mozzarella pane, prăjite 150, rucola 20, roșii 30
 - **Bulete de cartofi cu chiftele** (350 g): bulete / crochete de cartofi, prăjite 200, chifteluțe prăjite 150
-- **Bruschetta** (211 g): pâine albă / baghetă 100, roșii 100, ulei de măsline 8, usturoi 3. _„8 bucăți / 100 g” pâine în meniul tipărit + topping_
+- **Bruschetta** (220 g): pâine albă / baghetă 100, roșii 108, ulei de măsline 9, usturoi 3. _„8 bucăți / 100 g” pâine în meniul tipărit + topping_
 - **Crostini cu roșii** (200 g): pâine albă / baghetă 100, roșii 90, ulei de măsline 8, usturoi 2
 - **Salată cu pui** (435 g): salată verde 100, piept de pui la grătar 130, roșii 60, ardei gras 40, ceapă (roșie) 20, castraveți 40, dressing cu ulei (vinegretă) 20, crutoane 25
 - **Salată Pub** (420 g): paste fierte 150, roșii 80, piept de pui la grătar 100, afine 30, crutoane 25, salată verde 35
@@ -65,4 +65,4 @@ Valorile sunt **estimări** (rețete și gramaje presupuse), nu analize de labor
 - **Paulaner N.A.** (500 ml): bere de grâu fără alcool (la 100 ml) 500
 - **Shot cozonac spirtos** (40 ml): lichior cremos (tip Baileys, 17%) 30, sirop de fructe 10. _rețetă ghicită, nu e în meniul tipărit_
 - **Cocktail Mojito** (300 ml): rom 40% (energia vine din alcool) 50, suc de lime 25, sirop de zahăr 20, mentă 5, sifon / apă minerală 200
-- **Espresso italian** (36 g): espresso 30, biscuit (tip speculoos) 6. _valorile includ biscuitul_
+- **Espresso italian** (36 g): espresso 30, biscuit (tip speculoos) 6. _valorile includ biscuitul; pe site rămâne gramajul cafelei_

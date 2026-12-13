@@ -1,5 +1,5 @@
 {
-  "_despre": "Rețete ESTIMATE pentru fiecare produs din meniul site-ului (tabela menu_items). Gramajele sunt presupuneri pentru porții tipice de pub, gătite, așa cum ajung în farfurie; meniul tipărit nu are gramaje la burgeri, salate și sandviciuri. Când barul trimite rețetele reale, se schimbă doar `ingrediente` (cheie din ingrediente.json : grame) și se rulează `node tools/nutritie/calc.mjs`. `id` și `nume` trebuie să fie exact ca în baza de date (scriptul SQL actualizează doar rândul cu acel id ȘI acel nume). `ml: true` = băutură, valorile sunt la 100 ml.",
+  "_despre": "Rețete ESTIMATE pentru fiecare produs din meniul site-ului (tabela menu_items). Gramajele sunt presupuneri pentru porții tipice de pub, gătite, așa cum ajung în farfurie; meniul tipărit nu are gramaje la burgeri, salate și sandviciuri. Când barul trimite rețetele reale, se schimbă doar `ingrediente` (cheie din ingrediente.json : grame) și se rulează `node tools/nutritie/calc.mjs`. `id` și `nume` trebuie să fie exact ca în baza de date (scriptul SQL actualizează doar rândul cu acel id ȘI acel nume). `ml: true` = băutură, valorile sunt la 100 ml. Gramajul afișat pe site = suma ingredientelor (sau `gramaj_afisat`, dacă e dat), ca valorile pe porție să fie corecte.",
   "produse": [
     { "id": 1, "nume": "Pub Burger", "ingrediente": { "chifla": 80, "vita_carne": 130, "sos_burger": 20, "salata_verde": 15, "ceapa": 10, "cheddar": 20, "rosii": 25, "wedges": 150, "inele_ceapa": 50, "sosul_casei": 30 } },
     { "id": 2, "nume": "BLT Burger", "ingrediente": { "chifla": 80, "vita_carne": 130, "sos_burger": 20, "salata_verde": 15, "ceapa": 10, "cheddar": 20, "rosii": 25, "ou_ochi": 50, "bacon": 25, "castraveti_murati": 20, "wedges": 150, "inele_ceapa": 50, "sosul_casei": 30 } },
@@ -10,9 +10,9 @@
     { "id": 7, "nume": "Sweet Baby Burger", "ingrediente": { "chifla": 80, "vita_carne": 130, "sos_burger": 20, "salata_verde": 15, "camembert": 40, "dulceata_afine": 25, "rosii": 25, "wedges": 150, "inele_ceapa": 50, "sosul_casei": 30 } },
     { "id": 8, "nume": "Big Daddy Burger", "ingrediente": { "chifla": 80, "vita_carne": 260, "sos_burger": 25, "salata_verde": 15, "ceapa": 10, "cheddar": 40, "rosii": 25, "ou_ochi": 100, "bacon": 50, "castraveti_murati": 20, "wedges": 150, "inele_ceapa": 50, "sosul_casei": 30 } },
     { "id": 9, "nume": "Nachos & sos cașcaval", "ingrediente": { "nachos": 120, "sos_cascaval": 50 }, "nota": "170 g din meniul tipărit" },
-    { "id": 10, "nume": "Batonașe mozzarella", "ingrediente": { "mozzarella_pane": 160, "rucola": 20, "rosii": 30 } },
+    { "id": 10, "nume": "Batonașe mozzarella", "ingrediente": { "mozzarella_pane": 150, "rucola": 20, "rosii": 30 } },
     { "id": 11, "nume": "Bulete de cartofi cu chiftele", "ingrediente": { "bulete_cartofi": 200, "chiftele": 150 } },
-    { "id": 12, "nume": "Bruschetta", "ingrediente": { "paine_alba": 100, "rosii": 100, "ulei_masline": 8, "usturoi": 3 }, "nota": "„8 bucăți / 100 g” pâine în meniul tipărit + topping" },
+    { "id": 12, "nume": "Bruschetta", "ingrediente": { "paine_alba": 100, "rosii": 108, "ulei_masline": 9, "usturoi": 3 }, "nota": "„8 bucăți / 100 g” pâine în meniul tipărit + topping" },
     { "id": 13, "nume": "Crostini cu roșii", "ingrediente": { "paine_alba": 100, "rosii": 90, "ulei_masline": 8, "usturoi": 2 } },
     { "id": 14, "nume": "Salată cu pui", "ingrediente": { "salata_verde": 100, "pui_gratar": 130, "rosii": 60, "ardei_gras": 40, "ceapa": 20, "castraveti": 40, "dressing": 20, "crutoane": 25 } },
     { "id": 15, "nume": "Salată Pub", "ingrediente": { "paste_fierte": 150, "rosii": 80, "pui_gratar": 100, "afine": 30, "crutoane": 25, "salata_verde": 35 } },
@@ -29,6 +29,6 @@
     { "id": 26, "nume": "Paulaner N.A.", "ingrediente": { "bere_fara_alcool": 500 }, "ml": true },
     { "id": 27, "nume": "Shot cozonac spirtos", "ingrediente": { "lichior_crema": 30, "sirop_fructe": 10 }, "ml": true, "nota": "rețetă ghicită, nu e în meniul tipărit" },
     { "id": 28, "nume": "Cocktail Mojito", "ingrediente": { "rom": 50, "suc_lime": 25, "sirop_zahar": 20, "menta": 5, "apa_minerala": 200 }, "ml": true },
-    { "id": 29, "nume": "Espresso italian", "ingrediente": { "espresso": 30, "biscuit": 6 }, "nota": "valorile includ biscuitul" }
+    { "id": 29, "nume": "Espresso italian", "ingrediente": { "espresso": 30, "biscuit": 6 }, "gramaj_afisat": "30 ml", "nota": "valorile includ biscuitul; pe site rămâne gramajul cafelei" }
   ]
 }
