@@ -73,6 +73,100 @@
 
   // ── Evenimente ─────────────────────────────────────────────────────────
   // Doar cele active care nu au trecut (filtrate deja în cerere), în ordinea datei.
+  // Linkuri din descriere: devin clicabile; primul (max. 2) primește previzualizare ca în WhatsApp,
+  // iar linkurile YouTube devin video pe pagină (playerul se încarcă doar după ce apeși ▶).
+  const URL_RE = /https?:\/\/[^\s<>"']+/g
+  const cleanUrl = (u) => u.replace(/[.,;:!?)\]]+$/, '')
+  function ytId(u) {
+    try {
+      const x = new URL(u), h = x.hostname.replace(/^(www\.|m\.|music\.)/, '')
+      let id = null
+      if (h === 'youtu.be') id = x.pathname.slice(1).split('/')[0]
+      else if (h === 'youtube.com' || h === 'youtube-nocookie.com') id = x.pathname === '/watch' ? x.searchParams.get('v') : (x.pathname.match(/^\/(?:embed|shorts|live|v)\/([^/?#]+)/) || [])[1]
+      return id && /^[\w-]{11}$/.test(id) ? id : null
+    } catch { return null }
+  }
+  const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u } }
+  const shortUrl = (u) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, '') + (x.pathname.length > 1 || x.search ? '/…' : '') } catch { return u } }
+  const pv = (u, img) => `/api/preview?url=${encodeURIComponent(u)}${img ? '&img=1' : ''}`
+  function descHtml(d) {
+    let out = '', last = 0
+    for (const m of d.matchAll(URL_RE)) {
+      const u = cleanUrl(m[0])
+      out += esc(d.slice(last, m.index)) + `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(shortUrl(u))}</a>`
+      last = m.index + u.length
+    }
+    return (out + esc(d.slice(last))).replace(/\n/g, '<br>')
+  }
+  function mediaHtml(d) {
+    const urls = [...new Set([...(d || '').matchAll(URL_RE)].map((m) => cleanUrl(m[0])))].slice(0, 2)
+    return urls.map((u) => {
+      const id = ytId(u)
+      if (id) return `<div class="evyt" data-u="${esc(u)}" data-id="${id}"><button type="button" aria-label="Pornește videoclipul"><img src="${esc(pv(u, 1))}" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button><div class="evyt-t"></div></div>`
+      return `<a class="evlp" href="${esc(u)}" target="_blank" rel="noopener" data-u="${esc(u)}"><div class="evlp-b"><b class="evlp-t">${esc(hostOf(u))}</b><span class="evlp-d"></span><small>${esc(hostOf(u))}</small></div></a>`
+    }).join('')
+  }
+  function hydrateMedia(box) {
+    box.querySelectorAll('.evlp[data-u]').forEach(async (a) => {
+      try {
+        const j = await (await fetch(pv(a.dataset.u))).json()
+        if (j.title) a.querySelector('.evlp-t').textContent = j.title
+        if (j.description) a.querySelector('.evlp-d').textContent = j.description
+        if (j.site) a.querySelector('small').textContent = `${j.site} · ${j.host}`
+        if (j.image) a.insertAdjacentHTML('afterbegin', `<img src="${esc(pv(a.dataset.u, 1))}" alt="" loading="lazy" onerror="this.remove()">`)
+      } catch {}
+    })
+    box.querySelectorAll('.evyt[data-u]').forEach(async (v) => {
+      v.querySelector('button').onclick = () => {
+        v.querySelector('button').outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0&playsinline=1" title="Video YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+      }
+      try { const j = await (await fetch(pv(v.dataset.u))).json(); if (j.title) v.querySelector('.evyt-t').textContent = '▶ ' + j.title } catch {}
+    })
+    box.querySelectorAll('.evimg').forEach((im) => {
+      im.tabIndex = 0; im.setAttribute('role', 'button'); im.title = 'Apasă ca să mărești'
+      const go = () => zoom(im.src, im.alt)
+      im.onclick = go; im.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } }
+    })
+  }
+  // poza mărită: pe tot ecranul, întreagă (object-fit: contain), fără deformare
+  function zoom(src, alt) {
+    const lb = document.createElement('div'); lb.className = 'evzoom'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', alt || 'Poză mărită')
+    lb.innerHTML = `<img src="${esc(src)}" alt="${esc(alt || '')}"><button type="button" aria-label="Închide">✕</button>`
+    const prev = document.activeElement
+    const close = () => { lb.remove(); document.documentElement.style.overflow = ''; removeEventListener('keydown', key); prev?.focus?.() }
+    const key = (e) => { if (e.key === 'Escape') close() }
+    lb.addEventListener('click', (e) => { if (e.target !== lb.querySelector('img')) close() })
+    addEventListener('keydown', key)
+    document.body.appendChild(lb); document.documentElement.style.overflow = 'hidden'
+    lb.querySelector('button').focus()
+  }
+  let evCss = false
+  function eventCss() {
+    if (evCss) return; evCss = true
+    const st = document.createElement('style')
+    st.textContent = `
+.evc .evimg{cursor:zoom-in;object-fit:contain!important;max-height:340px;background:rgba(0,0,0,.18)}
+.evc p a{color:inherit;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.evlp{grid-column:1/-1;display:flex;gap:0;margin-top:12px;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;background:rgba(127,127,127,.14);border:1px solid rgba(127,127,127,.25);max-width:520px}
+.evlp img{width:110px;flex:none;object-fit:cover;align-self:stretch;min-height:96px}
+.evlp-b{display:grid;gap:3px;padding:10px 12px;min-width:0;align-content:center}
+.evlp-t{font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.evlp-d{font-size:13px;opacity:.8;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.evlp-d:empty{display:none}
+.evlp small{font-size:12px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evyt{grid-column:1/-1;margin-top:12px;max-width:520px;width:100%}
+.evyt button,.evyt iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:#000;cursor:pointer}
+.evyt button img{width:100%;height:100%;object-fit:cover;display:block}
+.evyt .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:#e00}
+.evyt .play::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff}
+.evyt-t{font-size:13px;opacity:.8;margin-top:6px}
+.evyt-t:empty{display:none}
+.evzoom{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:16px;cursor:zoom-out}
+.evzoom img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;cursor:default}
+.evzoom button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;cursor:pointer}`
+    document.head.appendChild(st)
+  }
+
   function renderEvents(evs) {
     const box = $('evs'); if (!box) return
     const sec = box.closest('section')
@@ -84,13 +178,15 @@
       box.innerHTML = '<p class="evnone" style="margin:0;grid-column:1/-1;opacity:.8">Momentan nu avem evenimente anunțate. Urmărește-ne pe Facebook și Instagram.</p>'
       return
     }
+    eventCss()
     box.innerHTML = evs.map((e) => {
       const multi = e.ends_on && e.ends_on !== e.starts_on
       const sameMonth = multi && e.starts_on.slice(0, 7) === e.ends_on.slice(0, 7)
       const big = multi ? `<span style="display:inline-block">${esc(sameMonth ? Number(e.starts_on.slice(8)) : dm(e.starts_on))} –</span> <span style="display:inline-block">${esc(dm(e.ends_on))}</span>` : esc(dm(e.starts_on))
       const small = multi ? (e.time_text || 'în fiecare zi') : `${wdName(e.starts_on)}${e.time_text ? ' · ' + e.time_text : ''}`
-      return `<div class="evc${e.image ? ' hasimg' : ''}">${e.tag ? `<span class="tag">${esc(e.tag)}</span>` : ''}<div class="d${multi ? ' rng' : ''}">${big}</div><div class="t">${esc(small)}</div><h3>${esc(e.title)}</h3>${e.description ? `<p>${esc(e.description).replace(/\n/g, '<br>')}</p>` : ''}${e.image ? `<img class="evimg" src="${esc(e.image)}" alt="${esc(e.title)}" loading="lazy">` : ''}</div>`
+      return `<div class="evc${e.image ? ' hasimg' : ''}">${e.tag ? `<span class="tag">${esc(e.tag)}</span>` : ''}<div class="d${multi ? ' rng' : ''}">${big}</div><div class="t">${esc(small)}</div><h3>${esc(e.title)}</h3>${e.description ? `<p>${descHtml(e.description)}</p>` : ''}${mediaHtml(e.description)}${e.image ? `<img class="evimg" src="${esc(e.image)}" alt="${esc(e.title)}" loading="lazy">` : ''}</div>`
     }).join('')
+    hydrateMedia(box)
   }
 
   // ── Program & stare ────────────────────────────────────────────────────

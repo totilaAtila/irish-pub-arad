@@ -79,10 +79,11 @@ summary{cursor:pointer;color:var(--mut);min-height:28px}
 .evc h3{grid-area:h;font-size:21px;font-weight:700}
 .evc p{grid-area:p;margin:4px 0 0;color:var(--mut);font-size:15px}
 .tag{grid-area:g;align-self:center;font-size:13px;font-weight:700;background:var(--bg);padding:6px 14px;border-radius:99px}
+.evc .evlp,.evc .evyt{grid-column:2/3!important}
 .evc .evimg{grid-column:2/3;width:100%;max-width:520px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:14px}
 .evc .d.rng{font-size:20px;line-height:1.15}
 .ev .note{color:var(--mut)!important}
-@media(max-width:600px){.evc .evimg{grid-column:1/-1}.evc{grid-template-columns:80px minmax(0,1fr);grid-template-areas:"d h" "t p" ". g"}.evc .d{font-size:22px}.tag{justify-self:start;margin-top:10px}}
+@media(max-width:600px){.evc .evimg,.evc .evlp,.evc .evyt{grid-column:1/-1!important}.evc{grid-template-columns:80px minmax(0,1fr);grid-template-areas:"d h" "t p" ". g"}.evc .d{font-size:22px}.tag{justify-self:start;margin-top:10px}}
 .gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .gal img{flex:none;width:min(70vw,320px);aspect-ratio:3/4;object-fit:cover;border-radius:22px;scroll-snap-align:start}
 .res .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
@@ -340,7 +341,7 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
 }
 </script>
 <script src="/assets/config.js"></script>
-<script src="/assets/pub.js?v=ev1" defer></script>
+<script src="/assets/pub.js?v=ev2" defer></script>
 <script src="/assets/ui.js" defer></script>
 </body>
 </html>
