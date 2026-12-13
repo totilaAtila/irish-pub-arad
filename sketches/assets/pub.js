@@ -54,12 +54,16 @@
         const off = i.unavailable_on === today
         const price = Number(i.price).toLocaleString('ro-RO', { maximumFractionDigits: 2 })
         return `<article class="item${off ? ' off' : ''}"${off ? ' style="opacity:.55"' : ''}>
-   ${img(i) ? `<img src="${esc(img(i))}" alt="${esc(i.name)}" loading="lazy">` : '<div class="ph">foto în curând</div>'}
+   ${img(i) ? `<span class="mph" role="button" tabindex="0" title="Apasă ca să mărești" style="--mbg:url('${esc(img(i))}')"><img src="${esc(img(i))}" alt="${esc(i.name)}" loading="lazy"></span>` : '<div class="ph">foto în curând</div>'}
    <div><h3>${esc(i.name)}<span>${price} lei</span></h3><p>${esc(i.description)}</p>
    <div class="meta">${i.grams ? `<i>${esc(i.grams)}</i>` : ''}${off ? '<i class="al" style="font-weight:700">Indisponibil azi</i>' : ''}${(i.allergens || []).map((a) => `<i class="al">${esc(AL[a] || a)}</i>`).join('')}</div></div>
    ${nut(i.nutrition)}</article>`
       }).join('')
     }
+    // poza produsului: întreagă în chenar (fundal estompat din aceeași poză); la apăsare se mărește
+    eventCss()
+    const zoomItem = (e) => { const m = e.target.closest('.mph'); if (!m) return; if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); const im = m.querySelector('img'); zoom(im.src, im.alt) }
+    grid.addEventListener('click', zoomItem); grid.addEventListener('keydown', zoomItem)
     tabs.addEventListener('click', (e) => {
       const b = e.target.closest('.tab'); if (!b) return
       cur = Number(b.dataset.c)
@@ -155,6 +159,9 @@
 .evlp-d:empty{display:none}
 .evlp small{font-size:12px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .evc{container-type:inline-size}
+.mph{position:relative;overflow:hidden;display:block;cursor:zoom-in;flex:none;isolation:isolate}
+.mph::before{content:"";position:absolute;inset:-14px;background:var(--mbg) center/cover no-repeat;filter:blur(9px) brightness(.8) saturate(1.1);z-index:-1}
+.mph img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;border-radius:0!important;margin:0!important}
 @container (max-width:300px){.evlp{flex-direction:column}.evlp img{width:100%;min-height:0;aspect-ratio:1.91/1}}
 .evyt{grid-column:1/-1;margin-top:12px;max-width:520px;width:100%}
 .evyt button,.evyt iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:#000;cursor:pointer}
