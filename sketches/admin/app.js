@@ -431,7 +431,7 @@ async function editItem(i, catId) {
     </div>
     <div><div class="small mut" style="font-weight:600;margin-bottom:6px">Alergeni</div>
       <div class="chips">${Object.entries(AL).map(([k, l]) => `<label><input type="checkbox" name="al" value="${k}"${i.allergens?.includes(k) ? ' checked' : ''}>${l}</label>`).join('')}</div></div>
-    <details${i.nutrition ? ' open' : ''}><summary class="small" style="font-weight:600;cursor:pointer">Valori nutriționale / 100 g (opțional)</summary>
+    <details${i.nutrition ? ' open' : ''}><summary class="small" style="font-weight:600;cursor:pointer">Valori nutriționale / 100 g (opțional, apar pe site ca „estimative”; la băuturi = la 100 ml)</summary>
       <div class="grid3" style="margin-top:8px">${NUT.map(([k, l]) => `<label class="f">${l}<input name="n_${k}" type="number" step="0.1" min="0" value="${n[k] ?? ''}"></label>`).join('')}</div></details>
     <div class="grid2" style="align-items:end">
       <label class="f">Poză<input name="file" type="file" accept="image/*"></label>

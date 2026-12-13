@@ -40,12 +40,22 @@
     const byCat = cats.map((c) => ({ ...c, items: items.filter((i) => i.category_id === c.id) })).filter((c) => c.items.length)
     let cur = byCat[0]?.id
     tabs.innerHTML = byCat.map((c) => `<button class="tab" role="tab" aria-selected="${c.id === cur}" data-c="${c.id}">${esc(c.name)}</button>`).join('')
+    // Format UE (Reg. 1169/2011): energie kJ/kcal, grăsimi (saturate), glucide (zaharuri), proteine, sare.
     const nut = (n) => {
       if (!n) return ''
-      const f = [['kcal', 'kcal', ''], ['fat', 'grăsimi', ' g'], ['carbs', 'carbo', ' g'], ['sugar', 'zahăr', ' g'], ['protein', 'proteine', ' g'], ['salt', 'sare', ' g']]
-        .filter(([k]) => n[k] !== undefined && n[k] !== null && n[k] !== '')
-      if (!f.length) return ''
-      return `<details><summary>Valori nutriționale / 100 g</summary><div class="nut">${f.map(([k, l, u]) => `<div><b>${esc(n[k])}${u}</b>${l}</div>`).join('')}</div></details>`
+      const num = (x, d = 1) => Number(x).toLocaleString('ro-RO', { maximumFractionDigits: d })
+      const has = (k) => n[k] !== undefined && n[k] !== null && n[k] !== ''
+      const rows = [
+        has('kcal') && ['Energie', `${num(n.kcal * 4.184, 0)} kJ / ${num(n.kcal, 0)} kcal`],
+        has('fat') && ['Grăsimi', `${num(n.fat)} g`], has('sat_fat') && ['din care acizi grași saturați', `${num(n.sat_fat)} g`, 1],
+        has('carbs') && ['Glucide', `${num(n.carbs)} g`], has('sugar') && ['din care zaharuri', `${num(n.sugar)} g`, 1],
+        has('protein') && ['Proteine', `${num(n.protein)} g`], has('salt') && ['Sare', `${num(n.salt)} g`],
+      ].filter(Boolean)
+      if (!rows.length) return ''
+      const ml = /ml|\bl\b/i.test(n.unit || '') ? 'ml' : 'g'
+      return `<details><summary>Valori nutriționale estimative / 100 ${ml}</summary>
+   <table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:14px">${rows.map(([l, v, sub]) => `<tr style="border-top:1px solid rgba(127,127,127,.25)"><td style="padding:4px 0${sub ? ';padding-left:14px;opacity:.8' : ''}">${l}</td><td style="padding:4px 0;text-align:right;white-space:nowrap"><b>${v}</b></td></tr>`).join('')}</table>
+   <p style="margin:6px 0 0;font-size:12px;opacity:.75">Valori estimative, calculate din rețeta și gramajele obișnuite ale preparatului. Pot varia de la o porție la alta.</p></details>`
     }
     const img = (i) => !i.image ? '' : (i.image.includes('/') ? i.image : `img/${i.image}.jpg`)
     function draw() {
@@ -57,7 +67,7 @@
    ${img(i) ? `<span class="mph" role="button" tabindex="0" title="Apasă ca să mărești"><img src="${esc(img(i))}" alt="${esc(i.name)}" loading="lazy"></span>` : '<div class="ph">foto în curând</div>'}
    <div><h3>${esc(i.name)}<span>${price} lei</span></h3><p>${esc(i.description)}</p>
    <div class="meta">${i.grams ? `<i>${esc(i.grams)}</i>` : ''}${off ? '<i class="al" style="font-weight:700">Indisponibil azi</i>' : ''}${(i.allergens || []).map((a) => `<i class="al">${esc(AL[a] || a)}</i>`).join('')}</div></div>
-   ${nut(i.nutrition)}</article>`
+   ${nut(i.nutrition && { ...i.nutrition, unit: i.grams })}</article>`
       }).join('')
     }
     // poza produsului: întreagă în chenar (fundal estompat din aceeași poză); la apăsare se mărește
