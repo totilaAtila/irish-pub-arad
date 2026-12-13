@@ -49,7 +49,7 @@ nav b span{color:var(--gold)}
 .links a:hover{background:var(--g2)}
 @media(max-width:760px){.links{display:none}}
 /* hero */
-.hero{background:var(--g);color:#fff;padding:0}
+.hero{background:var(--g);color:#fff;padding:0;overflow-x:clip}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:40px 48px}
 .hero h1{font-size:clamp(40px,8vw,68px)}
 .hero h1 span{display:block;font-size:.42em;color:var(--gold);margin-top:10px;font-family:"Work Sans";font-weight:700}
@@ -147,8 +147,9 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwee
 footer .legal-id{font-size:12px;opacity:.85}footer mark{background:#ffe9a8;color:#3d2c00;border-radius:3px;padding:0 3px}
 footer .anpc a.sal{display:block;margin-top:8px}footer .anpc img{width:180px;height:auto;display:block;border-radius:8px}
 /* mobile bar */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--g);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
-.bar .btn{min-height:48px;padding:0 8px;font-size:15px}
+/* bara plutește deasupra marginii de jos (ca la v2): Safari pe iPhone acoperă elementele lipite de bottom:0 când reapare bara browserului */
+.bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:30;background:var(--g);border:1px solid #e0ad3a55;border-radius:16px;box-shadow:0 10px 30px #0006;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;margin-bottom:env(safe-area-inset-bottom)}
+.bar .btn{min-height:46px;padding:0 8px;font-size:15px}
 @media(min-width:761px){.bar{display:none}body{padding-bottom:0}}
 
 /* meniu rapid + buton sus */
