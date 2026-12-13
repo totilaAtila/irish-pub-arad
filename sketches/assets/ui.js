@@ -27,21 +27,31 @@
     vt.className = 'vt'; vt.href = '/' + other + '/'
     const label = cur === 'v1' ? 'Varianta deschisă' : 'Varianta închisă'
     vt.setAttribute('aria-label', label); vt.title = label
-    vt.innerHTML = cur === 'v1' ? sun : moon
+    vt.innerHTML = (cur === 'v1' ? sun : moon) + '<span class="vtl">' + label + '</span>'
     const st = document.createElement('style')
-    st.textContent = '.vt{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:inherit;text-decoration:none;transition:background .2s}.vt:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.vt:focus-visible{outline:3px solid currentColor;outline-offset:2px}.vt+.burger{margin-left:0!important}@media(max-width:760px){.vt{margin-left:auto}}'
+    st.textContent = '.vt{flex:none;min-width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;color:inherit;text-decoration:none;transition:background .2s}.vt:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.vt:focus-visible{outline:3px solid currentColor;outline-offset:2px}.vt+.burger{margin-left:0!important}.vtl{display:none}@media(min-width:1000px){.vt{padding:0 12px 0 10px}.vtl{display:inline}}@media(max-width:760px){.vt{margin-left:auto}}.quick .vtq{display:flex;align-items:center;gap:10px}'
     document.head.appendChild(st)
     const w = nav.querySelector('.w'), burger = w.querySelector('.burger')
     w.insertBefore(vt, burger || null)
+    // și în meniul rapid de pe telefon, cu text
+    const panelQ = nav.querySelector('.quick')
+    let vtq = null
+    if (panelQ) {
+      vtq = document.createElement('a'); vtq.className = 'vtq'; vtq.href = vt.href
+      vtq.innerHTML = (cur === 'v1' ? sun : moon) + label
+      panelQ.insertBefore(vtq, panelQ.lastElementChild)
+    }
     try { localStorage.setItem('pubVariant', cur) } catch {}
-    vt.addEventListener('click', (e) => {
+    const go = (e) => {
       e.preventDefault()
       try { localStorage.setItem('pubVariant', other) } catch {}
       // rămâi la aceeași secțiune în varianta cealaltă
       let id = ''
       if (scrollY > 200) document.querySelectorAll('section[id]').forEach((s) => { if (s.getBoundingClientRect().top <= innerHeight * 0.35) id = s.id })
       location.href = vt.href + (id ? '#' + id : '')
-    })
+    }
+    vt.addEventListener('click', go)
+    if (vtq) vtq.addEventListener('click', go)
   }
   const top = document.createElement('button')
   top.className = 'totop'; top.type = 'button'; top.setAttribute('aria-label', 'Înapoi sus')
@@ -72,9 +82,10 @@
 .carousel{position:relative}
 .cbtn{position:absolute;top:50%;transform:translateY(-60%);width:44px;height:44px;border-radius:50%;border:0;background:#fffffff0;color:#111;box-shadow:0 2px 10px #0003;display:grid;place-items:center;cursor:pointer;z-index:2}
 .cbtn.prev{left:8px}.cbtn.next{right:8px}
-.cdots{display:flex;justify-content:center;gap:8px;margin-top:10px}
-.cdots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:currentColor;opacity:.25;cursor:pointer;transition:width .25s,opacity .25s}
-.cdots button[aria-current=true]{width:22px;opacity:.85}
+.cdots{display:flex;justify-content:center;gap:0;margin-top:4px}
+.cdots button{min-width:24px;height:24px;padding:0 4px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.cdots button::before{content:"";display:block;width:8px;height:8px;border-radius:99px;background:currentColor;opacity:.25;transition:width .25s,opacity .25s}
+.cdots button[aria-current=true]::before{width:22px;opacity:.85}
 .lb{position:fixed;inset:0;z-index:1000;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}
 .lb.on{opacity:1}
 .lb img{max-width:100vw;max-height:100vh;max-height:100dvh;width:auto;height:auto;object-fit:contain;transform:scale(.92);transition:transform .3s cubic-bezier(.2,.8,.2,1);touch-action:pinch-zoom}

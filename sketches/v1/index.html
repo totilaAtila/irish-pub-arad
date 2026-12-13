@@ -4,7 +4,23 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Irish Pub Arad – schiță site</title>
+<title>Irish Pub Arad · The Irish PUBlic House</title>
+<meta name="description" content="Pub irlandez pe Str. Blajului 2, în spatele bisericii din Arad: Guinness la draft, burgeri, cartofi de casă și terasă liniștită. Rezervări online, livrare prin Just Eat.">
+<link rel="canonical" href="https://irishpubarad.pages.dev/v1/">
+<meta name="theme-color" content="#0e3b2c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Irish PUBlic House">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:title" content="Irish Pub Arad · The Irish PUBlic House">
+<meta property="og:description" content="Pub irlandez pe Str. Blajului 2, în spatele bisericii din Arad: Guinness la draft, burgeri, cartofi de casă și terasă liniștită. Rezervări online, livrare prin Just Eat.">
+<meta property="og:url" content="https://irishpubarad.pages.dev/">
+<meta property="og:image" content="https://irishpubarad.pages.dev/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Burger cu inele de ceapă și cartofi wedges la Irish Pub Arad">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Date pentru Google (program de confirmat cu barul; la lansare se schimbă domeniul) -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BarOrPub", "name": "The Irish PUBlic House", "alternateName": "Irish Pub Arad", "url": "https://irishpubarad.pages.dev/", "image": "https://irishpubarad.pages.dev/assets/img/og.jpg", "telephone": "+40728247474", "address": {"@type": "PostalAddress", "streetAddress": "Strada Blajului 2", "addressLocality": "Arad", "addressRegion": "Arad", "addressCountry": "RO"}, "servesCuisine": ["Irlandeză", "Burgeri", "Gustări"], "acceptsReservations": "True", "hasMenu": "https://irishpubarad.pages.dev/v1/#meniu", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:00", "closes": "23:59"}], "sameAs": ["https://www.facebook.com/irishpubarad", "https://www.instagram.com/irish_pub_arad/"]}</script>
 <meta name="claude:search" content="Schiță de site pentru un pub irlandez din Arad: prezentare cu poze, program, meniu cu prețuri, gramaje și alergeni, evenimente, formular de rezervare și buton de livrare. Design pe verde închis cu accente aurii, gândit întâi pentru telefon. Prototip de website de restaurant / bar.">
 <link rel="stylesheet" href="/assets/fonts/v1.css">
 <style>
@@ -45,7 +61,7 @@ nav b span{color:var(--gold)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
 .btn.gold{background:var(--gold);color:#1b1404}
 .btn.ghost{background:transparent;color:#fff;border:2px solid #ffffff55}
-.btn.je{background:#ff8000;color:#fff}
+.btn.je{background:#ff8000;color:#1a1a1a}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:760px){.hero .w{grid-template-columns:1fr;padding-top:20px}.pics{order:-1;height:62vw}}
 /* info strip */
@@ -104,10 +120,10 @@ label.chk input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;pad
 .steps li::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700}
 @media(max-width:760px){.res .w{grid-template-columns:1fr}form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* delivery */
-.del{background:#ff8000;color:#fff;padding:36px 0}
+.del{background:#ff8000;color:#1a1a1a;padding:36px 0}
 .del .w{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .del h2{margin:0}
-.del .btn{background:#fff;color:#c25e00}
+.del .btn{background:#fff;color:#a34e00}
 /* contact */
 .ct .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px}
 .hours{width:100%;border-collapse:collapse;font-size:16px}
@@ -156,6 +172,7 @@ input::-webkit-date-and-time-value{text-align:left}
   <b>The Irish <span>PUB</span>lic House</b>
   <div class="links"><a href="#meniu">Meniu</a><a href="#evenimente">Evenimente</a><a href="#rezervari">Rezervări</a><a href="#livrare">Livrare</a><a href="#contact">Contact</a></div>
 </div></nav>
+<main>
 
 <header class="hero"><div class="w">
   <div>
@@ -168,9 +185,9 @@ input::-webkit-date-and-time-value{text-align:left}
     </div>
   </div>
   <div class="pics">
-    <img src="img/hero.jpg" alt="Burger cu inele de ceapă și cartofi wedges pe platou de lemn">
-    <img src="img/chips.jpg" alt="Turn de bere și nachos pe terasă">
-    <img src="img/shots.jpg" alt="Shot-uri colorate pe bar">
+    <img src="img/hero.webp" width="1000" height="700" fetchpriority="high" alt="Burger cu inele de ceapă și cartofi wedges pe platou de lemn">
+    <img src="img/chips.webp" width="640" height="911" alt="Turn de bere și nachos pe terasă">
+    <img src="img/shots.webp" width="344" height="448" alt="Shot-uri colorate pe bar">
   </div>
 </div></header>
 
@@ -247,6 +264,7 @@ input::-webkit-date-and-time-value{text-align:left}
   </a>
 </div></section>
 
+</main>
 <footer><div class="w">
   <div>© The Irish PUBlic House, Arad<br><small class="legal-id"><mark>DE COMPLETAT: firma</mark> · CUI <mark>…</mark> · <mark>J02/…</mark></small></div>
   <div><a href="https://www.facebook.com/irishpubarad" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/irish_pub_arad/" target="_blank" rel="noopener">Instagram</a> · <a href="/termeni/">Termeni și confidențialitate</a></div>
@@ -343,6 +361,6 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
 </script>
 <script src="/assets/config.js"></script>
 <script src="/assets/pub.js?v=mph3" defer></script>
-<script src="/assets/ui.js?v=vt1" defer></script>
+<script src="/assets/ui.js?v=vt2" defer></script>
 </body>
 </html>
